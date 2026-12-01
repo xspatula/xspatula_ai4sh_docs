@@ -56,3 +56,45 @@ search: false
   font-style: italic;
   color: $muted-text-color;
 }
+
+/* Inline UI markers used in the step-by-step text, e.g.
+   <span class='app'>Terminal</span>, <span class='tab'>Request Form</span>,
+   <span class="terminal_cmd">python</span>, <span class="file">.netrc</span>.
+   Scoped to span so they never collide with theme classes. */
+
+/* An application name: bold, in the theme's text colour. */
+span.app {
+  font-weight: bold;
+}
+
+/* A tab, button or menu item to click: drawn like a small UI button. */
+span.tab {
+  padding: 0.05em 0.45em;
+  font-size: 0.9em;
+  white-space: nowrap;
+  background-color: mix($background-color, $light-gray, 70%);
+  border: 1px solid $light-gray;
+  border-radius: $border-radius;
+  box-shadow: 0 1px 0 rgba($light-gray, 0.5);
+}
+
+/* A command typed in a terminal: monospace, light text on a dark background. */
+span.terminal_cmd {
+  padding: 0.1em 0.4em;
+  font-family: $monospace;
+  font-size: 0.85em;
+  white-space: nowrap;
+  color: #f2f2f2;
+  background-color: #2b2b2b;
+  border-radius: $border-radius;
+}
+
+/* A file or folder name: monospace and italic, on a light background. */
+span.file {
+  padding: 0.1em 0.3em;
+  font-family: $monospace;
+  font-size: 0.85em;
+  font-style: italic;
+  background-color: mix($background-color, $light-gray, 75%);
+  border-radius: $border-radius;
+}
