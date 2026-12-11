@@ -4,14 +4,14 @@ layout: single
 sidebar:
   nav: "observation"
   nav2: "loading_data"
-excerpt: "Cell 3.2.9 of insert_ai4sh_data.ipynb inserts the aggregate stability observation log and the aggregate stability index per sample from the Slakes smartphone app."
+excerpt: "Cell 3.2.10 of insert_ai4sh_data.ipynb inserts the aggregate stability observation log and the aggregate stability index per sample from the Slakes smartphone app."
 permalink: /observation/insert_aggregate_stability/
 author_profile: false
 date: 2026-10-17 08:00:00 +0200
 last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-Cell **3.2.9 Load aggregate stability data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads soil aggregate stability measured with the smartphone app [Slakes](https://soilhealthinstitute.org/app/uploads/2023/12/SHI-Slakes_App_One-Pager-v2.pdf). The app photographs dry soil aggregates submerged in water and computes a stability index from how fast they slake (fall apart).
+Cell **3.2.10 Load aggregate stability data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads soil aggregate stability measured with the smartphone app [Slakes](https://soilhealthinstitute.org/app/uploads/2023/12/SHI-Slakes_App_One-Pager-v2.pdf). The app photographs dry soil aggregates submerged in water and computes a stability index from how fast they slake (fall apart).
 
 The cell follows the common pattern of block 3.2 — an observation log, then one row of indicator values per sample. See [Load observation data][observation].
 
@@ -25,7 +25,7 @@ The cell follows the common pattern of block 3.2 — an observation log, then on
 
 ## Notebook cell
 
-In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.9** runs:
+In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.10** runs:
 
 ```python
 process_file = 'import_data/aggstab/insert_process/insert_aggstab_observation_log+observation.json'

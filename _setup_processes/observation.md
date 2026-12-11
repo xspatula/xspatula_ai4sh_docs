@@ -150,7 +150,7 @@ The figure follows one row of the Agrolab wetlab file through `manage_observatio
 
 ### Slakes, aggregate app and Beerkan observations
 
-`manage_app_aggregate_stability_observation` (slakes), `manage_aggregate_app_observation` and `manage_beerkan_observation` leave `observation_log_id__observation_log_name` as `auto`. It is composed as `<sampling log tag>@slakes` or `<sampling log tag>@beerkan` and looked up among the existing observation logs. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
+`manage_app_aggregate_stability_observation` (slakes), `manage_aggregate_app_observation` and `manage_beerkan_observation` leave `observation_log_id__observation_log_name` as `auto`. It is composed as `<sampling log tag>@<provision tag>[.<preparation alias>]` from `provision_id__provision_name` and the optional `preparation_id__preparation_name` (default `none`), and looked up among the existing observation logs. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
 
 ### manage_geolocation and manage_sample_geotag
 

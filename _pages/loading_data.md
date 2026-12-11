@@ -7,7 +7,7 @@ excerpt: "Overview of the seven data-loading stages for the AI4SoilHealth databa
 permalink: /loading_data/
 author_profile: false
 date: 2026-06-15 08:00:00 +0200
-last_modified_at: 2026-10-18 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 **Shortcut with a premade database:** if an AI4SoilHealth partner gives you a dump of a loaded AI4SH database, restore it instead of running the load data notebook (`insert_ai4sh_data.ipynb`). See [Dump once, restore in minutes][ai4sh_dump]. The AI4SH data may only be shared within the project partners.
@@ -59,7 +59,7 @@ Notebook block: **3. Load AI4SH data**, cell 3.1
 
 All observations except spectra and eDNA: wet laboratory soil properties (pH, organic carbon, nitrogen, texture, ions and more), enzymatic activity, field infiltration, microbial biomass and aggregate stability. Every source is loaded the same way — an observation log that links each sampling log to the provision, then one row of indicator values per sample.
 
-Notebook block: **3.2**, cells 3.2.1 (Agrolab) and 3.2.6–3.2.9 (Digit Soil, BEST infiltration, Microbiometer, aggregate stability). Cells 3.2.2–3.2.5 (other wet laboratories) are pending.
+Notebook block: **3.2**, cells 3.2.1 (Agrolab) and 3.2.6–3.2.10 (Digit Soil, soil cylinder, BEST infiltration, Microbiometer, aggregate stability). Cells 3.2.2–3.2.5 (other wet laboratories) are pending.
 
 ### 5. [Spectral data]
 

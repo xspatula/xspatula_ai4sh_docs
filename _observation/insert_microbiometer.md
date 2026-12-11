@@ -4,14 +4,14 @@ layout: single
 sidebar:
   nav: "observation"
   nav2: "loading_data"
-excerpt: "Cell 3.2.8 of insert_ai4sh_data.ipynb inserts the Microbiometer observation logs and the microbial carbon, nitrogen and fungi/bacteria shares per sample, from the classic and the pro test kit."
+excerpt: "Cell 3.2.9 of insert_ai4sh_data.ipynb inserts the Microbiometer observation logs and the microbial carbon, nitrogen and fungi/bacteria shares per sample, from the classic and the pro test kit."
 permalink: /observation/insert_microbiometer/
 author_profile: false
 date: 2026-10-17 08:00:00 +0200
 last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-Cell **3.2.8 Load Microbiometer observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads results from the [Microbiometer](https://microbiometer.com) test kit, a smartphone-read colour test of soil microbial biomass. Two kit versions were used: **classic** (all sites) and **pro** (Zazari 2025), which also reports microbial nitrogen.
+Cell **3.2.9 Load Microbiometer observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads results from the [Microbiometer](https://microbiometer.com) test kit, a smartphone-read colour test of soil microbial biomass. Two kit versions were used: **classic** (all sites) and **pro** (Zazari 2025), which also reports microbial nitrogen.
 
 The cell follows the common pattern of block 3.2, with one difference: there is one observation log file but **two** observation files, one per kit. See [Load observation data][observation].
 
@@ -22,7 +22,7 @@ The cell follows the common pattern of block 3.2, with one difference: there is 
 
 ## Notebook cell
 
-In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.8** runs:
+In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.9** runs:
 
 ```python
 process_file = 'import_data/microbiometer/insert_process/insert_microbiometer_observation_log+observation.json'

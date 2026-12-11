@@ -151,6 +151,8 @@ observation:
         url: /observation/manage_agrolab_obs/
       - title: "Insert Digit Soil data"
         url: /observation/insert_digitsoil/
+      - title: "Insert soil cylinder data"
+        url: /observation/insert_soil_cylinder/
       - title: "Insert BEST infiltration"
         url: /observation/insert_best_infiltration/
       - title: "Insert Microbiometer data"

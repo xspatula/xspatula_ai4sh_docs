@@ -4,7 +4,7 @@ layout: single
 sidebar:
   nav: "observation"
   nav2: "loading_data"
-excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spectra and eDNA — wet laboratory, enzymatic activity, infiltration, microbiometer and aggregate stability. Every source is loaded the same way, with an observation log and a table of indicator values."
+excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spectra and eDNA — wet laboratory, enzymatic activity, soil cylinder, infiltration, microbiometer and aggregate stability. Every source is loaded the same way, with an observation log and a table of indicator values."
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
@@ -14,7 +14,7 @@ last_modified_at: 2026-12-11 08:00:00 +0100
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
 
 ```
-./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.9
+./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.10
 ```
 
 ## One pattern for all sources
@@ -36,9 +36,10 @@ Soil texture classes are derived during any observation load whose provision has
 | 3.2.1 | Agrolab wet laboratory | `ai4sh-agrolab` | 15 (pH, EC, organic C, total N, cations, CEC, P, texture fractions) | [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) |
 | 3.2.2–3.2.5 | Veltia, iBEC, SLU, Neiker wet laboratories | — | — | pending, see below |
 | 3.2.6 | Digit Soil enzymatic activity | `digit soil sear bob` | 5 enzyme activity rates | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
-| 3.2.7 | BEST infiltration | `best infiltration` | 10 soil hydraulic properties | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
-| 3.2.8 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
-| 3.2.9 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
+| 3.2.7 | Soil cylinder | `soil cylinder` | water content, bulk density, porosity | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
+| 3.2.8 | BEST infiltration | `best infiltration` | 10 soil hydraulic properties | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
+| 3.2.9 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
+| 3.2.10 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>

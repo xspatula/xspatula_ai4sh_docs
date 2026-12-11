@@ -9,10 +9,10 @@ excerpt: "select_observations saves numeric indicators unaggregated, one row per
 permalink: /project_digit_soil/select_observations/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-09 08:00:00 +0100
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is not meant for machine learning.
+The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is not meant for machine learning. With `exclude_below_dl` and `exclude_uncertain` it can also save a screened selection with only the "good" values.
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_observations_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `_Select_observations` in `src/ai4sh/select.py`, `_Retrieve_observations_for_scope` in `src/postgres/pg_ai4sh.py`
@@ -61,6 +61,8 @@ The process `select_observations` (root `select_data`, stratum 1) saves numeric 
 }
 ```
 
+This is the first of the two blocks in the job file. The second block repeats all parameters, with `output_name` `bob_enzymes_good` and `exclude_below_dl` and `exclude_uncertain` set to `true`; see [Two sets per cell][two_sets].
+
 Without `overwrite`, an existing output file is left alone (`Subset already exists, skipping`).
 
 ## Parameters
@@ -77,21 +79,44 @@ The scope is the same as for the ML select processes: `dataset` (required), `cam
 | `output_sub_fp` | `default` | `observation/{provision tag}/{scope tag}`, or `observation/{scope tag}` without `provision` |
 | `output_name` | `default` | `{indicator aliases joined by -}_{min_profile}-{max_profile}` |
 | `output_suffix` | `default` | Appended as `__{output_suffix}`; default = the class filter, `none` = nothing |
+| `exclude_below_dl` | `false` | Leave out values that replace a below-detection-limit recording (`<DL`, `<number`) |
+| `exclude_uncertain` | `false` | Leave out uncertain values (negative recordings stored as absolute values) |
 
 There is no `aggregate` parameter: nothing is aggregated.
 
-The values are first translated to the target unit and screened for missing-value codes and invalid ranges, as in the other select processes (see [Parquet files → Invalid values][parquet_invalid]). Then, in this order: the depth filter drops observations whose sample lies outside `min_profile`–`max_profile` (only where the sample has profile data); `data_range` sets a value outside its range to missing; an observation with no value left is dropped.
+The output name does not change with `exclude_below_dl` or `exclude_uncertain`. Give an excluded selection its own `output_name`, or it overwrites the full one.
+{: .notice--warning}
+
+The values are first translated to the target unit and screened for missing-value codes and invalid ranges, as in the other select processes (see [Parquet files → Invalid values][parquet_invalid]). Then, in this order:
+
+1. **Exclude flagged values** (only with `exclude_below_dl` or `exclude_uncertain`): a flagged value is set to missing and its flag is cleared. The exclusion is per value, not per observation: the other indicators of the observation are kept. The log prints `Excluded by <parameter>: <n> values`.
+2. The depth filter drops observations whose sample lies outside `min_profile`–`max_profile` (only where the sample has profile data).
+3. `data_range` sets a value outside its range to missing.
+4. An observation with no value left is dropped.
+
+On the Digit Soil selection:
+
+| `exclude_below_dl` | `exclude_uncertain` | Values left | Observations left |
+|---|---|---|---|
+| false | false | 1498 | 300 |
+| true | false | 902 | 292 |
+| false | true | 1483 | 300 |
+| true | true | 887 | 292 |
+
+Most of the excluded values are below the detection limit (596 of 611); leu loses the most.
 
 ## Output
 
-The job file above saves
+The job file saves both selections in the same folder:
 
 ```
 project_digit_soil/data/observation/digit-soil-bob/ai4sh/bob_enzymes.parquet
 project_digit_soil/data/observation/digit-soil-bob/ai4sh/bob_enzymes.json
+project_digit_soil/data/observation/digit-soil-bob/ai4sh/bob_enzymes_good.parquet
+project_digit_soil/data/observation/digit-soil-bob/ai4sh/bob_enzymes_good.json
 ```
 
-and registers the Parquet file as the latest ("previous") dataframe, like the other selections (see [The previous dataframe][parquet_previous]). The log reports the number of observations and samples, the distinct values per group column and the number of below-detection-limit (and uncertain) values per indicator.
+Each block registers its Parquet file as the latest ("previous") dataframe, like the other selections (see [The previous dataframe][parquet_previous]); after the cell, "previous" is `bob_enzymes_good`. The log reports the number of observations and samples, the distinct values per group column and the number of below-detection-limit (and uncertain) values per indicator.
 
 ### Parquet columns
 
@@ -116,14 +141,17 @@ Besides the scope and parameters (`dataset_tag`, `provision_tag`, `min_profile`,
 | `group_counts` | Distinct values of `provision_serial_nr`, `observation_log_tag`, `sampling_log_tag` and `campaign_tag` |
 | `below_dl_columns`, `uncertain_columns` | The flag column names |
 | `n_observations`, `n_samples` | Number of rows and of distinct samples |
+| `exclude_below_dl`, `exclude_uncertain` | The exclude parameters |
+| `n_values_excluded` | Values left out per exclude parameter, e.g. `{"exclude_below_dl": 596, "exclude_uncertain": 15}` |
 
-Current result for `bob_enzymes`: 300 observations of 300 samples, 10 serial nrs, 10 observation logs, 10 sampling logs and 10 campaigns.
+Current result for `bob_enzymes`: 300 observations of 300 samples, 10 serial nrs, 10 observation logs, 10 sampling logs and 10 campaigns. `bob_enzymes_good` has 292 observations.
 
 ## Next step
 
 Plot the selection with [plot_group_scatter][plot_group_scatter].
 
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
+[two_sets]: {{ site.baseurl }}/project_digit_soil/#two-sets-per-cell-all-and-good
 [select_data]: {{ site.baseurl }}/machine_learning/select_data/
 [select_scope]: {{ site.baseurl }}/machine_learning/select_data/#scope
 [select_filters]: {{ site.baseurl }}/machine_learning/select_data/#class-filters

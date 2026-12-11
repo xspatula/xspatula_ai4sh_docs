@@ -109,19 +109,30 @@ The format string must be in single quotes. Arguments named `<table>_id__<table>
 
 ## Slakes, aggregate app and Beerkan observations
 
-The app-based observation processes do not compose a new name; they use auto naming to **find** the observation log for each row from the sampling log tag and a fixed provision tag:
+The app-based observation processes do not compose a new name; with `observation_log_id__observation_log_name` left as `auto` they use auto naming to **find** the observation log for each row. All three use the same concat, which mirrors the observation log tag without the rescan nr:
+
+```
+'%s@%s.%s' %(sampling_log_id__sampling_log_tag, provision_id__provision_tag, preparation_id__preparation_alias?)
+```
 
 {% capture notice-2 %}
-| Process | File | Concat on `observation_log_id__observation_log_name` |
-|---|---|---|
-| `manage_app_aggregate_stability_observation` | `slakes_v10_sql.json` | `'%s@slakes' %(sampling_log_id__sampling_log_tag)` |
-| `manage_aggregate_app_observation` | `aggregate_app_observation_v10_sql.json` | `'%s@slakes' %(sampling_log_id__sampling_log_tag)` |
-| `manage_beerkan_observation` | `beerkan_infiltration_v10_sql.json` | `'%s@beerkan' %(sampling_log_id__sampling_log_tag)` |
+| Process | File | Default `provision_id__provision_name` | Composed tag (preparation `none`) |
+|---|---|---|---|
+| `manage_app_aggregate_stability_observation` | `slakes_v10_sql.json` | `slakes` | `<sampling log tag>@slakes` |
+| `manage_aggregate_app_observation` | `aggregate_app_observation_v10_sql.json` | `slakes` | `<sampling log tag>@slakes` |
+| `manage_beerkan_observation` | `beerkan_infiltration_v10_sql.json` | `beerkan estimation of soil hydraulic properties` | `<sampling log tag>@best-infiltration` |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
 
-The composed value is looked up as name, tag or alias of an existing observation log. It therefore only resolves if the observation log was auto named with a provision whose tag is exactly `slakes` or `beerkan`, and without a preparation alias or rescan nr (preparation `none`, rescan nr `0`); otherwise the tag ends with `.<alias>` and the lookup fails. In `provision.xlsx` the slakes app has the tag `slakes`, but the Beerkan method (`beerkan estimation of soil hydraulic properties`) has the tag `best-infiltration`. **PLACEHOLDER:** either the provision tag or the Beerkan concat must change before `manage_beerkan_observation` can find its observation log.
+- The provision part is the tag of the provision given in `provision_id__provision_name` (name, alias or tag), so it follows `provision.xlsx` instead of a fixed text.
+- `preparation_id__preparation_name` (default `none`) gives the preparation of the observation log. It is only used for the lookup. If the observation log has a preparation, e.g. `dagg` in `AI4SH_observation_log_slakes.xlsx`, give the same preparation here, or the composed tag lacks `.dagg` and the lookup fails.
+- An observation log with a rescan nr is not found by `auto`. Give its name or tag in `observation_log_id__observation_log_name` instead.
+
+The composed value is looked up as name, tag or alias of an existing observation log.
+
+The AI4SH loading notebook does not use these three processes. Aggregate stability and Beerkan infiltration are loaded with `manage_observation`, with the observation log named in the Excel file (see [Insert aggregate stability data][insert_aggstab] and [Insert BEST infiltration data][insert_best]).
+{: .notice--info}
 
 ## Reserved separators and the geolocation exception
 
@@ -169,4 +180,6 @@ separator_exempt_D = {'manage_geolocation': ['name']}
 [core_worked_example]: https://xspatula.github.io/xspatula_core_docs/setup_processes/auto_naming/#worked-example
 [core_errors]: https://xspatula.github.io/xspatula_core_docs/setup_processes/auto_naming/#errors
 [core_requirements]: https://xspatula.github.io/xspatula_core_docs/setup_processes/auto_naming/#requirements
+[insert_aggstab]: {{ site.baseurl }}/observation/insert_aggregate_stability/
+[insert_best]: {{ site.baseurl }}/observation/insert_best_infiltration/
 [setup_process_schema_conventions]: {{ site.baseurl }}/setup_process/schema_conventions/

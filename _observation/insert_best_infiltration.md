@@ -4,18 +4,18 @@ layout: single
 sidebar:
   nav: "observation"
   nav2: "loading_data"
-excerpt: "Cell 3.2.7 of insert_ai4sh_data.ipynb inserts the BEST (Beerkan Estimation of Soil Transfer parameters) field infiltration observation log and ten soil hydraulic properties per sample."
+excerpt: "Cell 3.2.8 of insert_ai4sh_data.ipynb inserts the BEST (Beerkan Estimation of Soil Transfer parameters) field infiltration observation log and ten soil hydraulic properties per sample."
 permalink: /observation/insert_best_infiltration/
 author_profile: false
 date: 2026-10-17 08:00:00 +0200
 last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-Cell **3.2.7 Load BEST infiltration observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads field infiltration results. Water infiltration is measured in the field with the Beerkan ring method, and the BEST algorithm (Beerkan Estimation of Soil Transfer parameters) derives the soil hydraulic properties from the infiltration curve and the soil texture. Only the derived properties are loaded, not the raw infiltration times.
+Cell **3.2.8 Load BEST infiltration observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads field infiltration results. Water infiltration is measured in the field with the Beerkan ring method, and the BEST algorithm (Beerkan Estimation of Soil Transfer parameters) derives the soil hydraulic properties from the infiltration curve and the soil texture. Only the derived properties are loaded, not the raw infiltration times.
 
 The cell follows the common pattern of block 3.2 — an observation log, then one row of indicator values per sample. See [Load observation data][observation].
 
-**Not yet run:** cell 3.2.7 is switched off in the notebook (`%%script false`). The Excel column `@porosity` has no matching provision indicator; the catalogue names it `porspace`. One of them must be renamed before the cell can run.
+**Not yet run:** cell 3.2.8 is switched off in the notebook (`%%script false`). The Excel column `@porosity` has no matching provision indicator; the catalogue names it `porspace`. One of them must be renamed before the cell can run.
 {: .notice--warning}
 
 ## Prerequisites
@@ -25,7 +25,7 @@ The cell follows the common pattern of block 3.2 — an observation log, then on
 
 ## Notebook cell
 
-In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.7** runs:
+In `insert_ai4sh_data.ipynb`, block **3.2**, cell **3.2.8** runs:
 
 ```python
 %%script false --no-raise-error
