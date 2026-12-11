@@ -52,10 +52,11 @@ if structured_process_D is not None:
 manage_provision.json
 manage_provision_indicator.json
 manage_provision_serial_nr.json
+manage_detection_limit_solve.json
+manage_detection_limit.json
 ```
 
-**Missing in the pilot file:** `manage_observation_utility_inherit.txt` does not yet list `manage_detection_limit_solve.json` and `manage_detection_limit.json`, although the translate step writes them. Add the two lines at the end (in that order) before running this step, or the detection limits are not loaded and every `<DL` value is skipped. The single-step route (`insert_observation_utility_inherit.txt`, cell 1.3) already includes them.
-{: .notice--warning}
+The solve catalogue comes before the limits, which reference it.
 
 ## Manage process file structure
 
