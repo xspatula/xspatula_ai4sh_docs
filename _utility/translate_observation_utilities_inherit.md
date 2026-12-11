@@ -4,14 +4,14 @@ layout: single
 sidebar:
   nav: "utility"
   nav2: "loading_data"
-excerpt: "Translating provision, provision_indicator, and provision_serial_nr Excel files to JSON process files. These tables use an inheritance code for resolving parent-child relations as defined in the respective processes to set the entries of some records."
+excerpt: "Translating provision, provision_indicator, provision_serial_nr, detection_limit_solve and detection_limit Excel files to JSON process files. These tables use an inheritance code for resolving parent-child relations as defined in the respective processes to set the entries of some records."
 permalink: /utility/translate_observation_utilities_inherit/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-06-10 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-The fifth utility step translates the three inheritance-dependent observation utility tables: `provision`, `provision_indicator`, and `provision_serial_nr`. These tables link records together and use a special `__` notation in parameter keys for foreign key resolution and apply an inheritance code for resolving parent-child relations as defined in the respective processes.
+The fifth utility step translates the five inheritance-dependent observation utility tables: `provision`, `provision_indicator`, `provision_serial_nr`, `detection_limit_solve` and `detection_limit`. These tables link records together and use a special `__` notation in parameter keys for foreign key resolution and apply an inheritance code for resolving parent-child relations as defined in the respective processes.
 
 ## Prerequisite
 
@@ -64,6 +64,8 @@ if structured_process_D is not None:
 provision.json
 provision_indicator.json
 provision_serial_nr.json
+detection_limit_solve.json
+detection_limit.json
 ```
 
 | File | Database table | Requires |
@@ -71,6 +73,10 @@ provision_serial_nr.json
 | `provision.json` | `observation_utility.provision` | `apparatus`, `provider`, `method_tier` |
 | `provision_indicator.json` | `observation_utility.provision_indicator` | `provision`, `indicator`, `analysis_method`, `unit` |
 | `provision_serial_nr.json` | `observation_utility.provision_serial_nr` | `provision` |
+| `detection_limit_solve.json` | `observation_utility.detection_limit_solve` | — |
+| `detection_limit.json` | `observation_utility.detection_limit` | `provision`, `provision_serial_nr`, `indicator`, `unit`, `detection_limit_solve` |
+
+`detection_limit_solve` has no foreign keys, but it is listed here because `detection_limit` references it.
 
 ## Translate process file structure
 
@@ -107,16 +113,22 @@ In addition, the 'inherit' class of observation utilities (also implemented for 
 | `provision.xlsx` | Combinations of apparatus + provider + method tier (e.g. a specific spectrometer operated by a specific lab at a specific professionality level) |
 | `provision_indicator.xlsx` | Links each provision to the indicators it can deliver, with method and unit |
 | `provision_serial_nr.xlsx` | Optional serial numbers for distinguishing individual instruments within the same provision |
+| `detection_limit_solve.xlsx` | Functions for replacing values recorded below the detection limit (`dl`, `dl/2`, `dl/3`, `dl/4`) |
+| `detection_limit.xlsx` | Detection limit per provision (optionally per serial nr), indicator and unit, with the solve function to apply |
+
+The detection limits and how `<DL` values are replaced are described on [Insert Digit Soil data → Below the detection limit][dl].
 
 Source directory: `./ai4sh/import_data/utility/observation/excel/`
 
 ## Output
 
-Three manage process files are written to `./ai4sh/import_data/utility/observation/manage_process/`:
+Five manage process files are written to `./ai4sh/import_data/utility/observation/manage_process/`:
 
 - `manage_provision.json`
 - `manage_provision_indicator.json`
 - `manage_provision_serial_nr.json`
+- `manage_detection_limit_solve.json`
+- `manage_detection_limit.json`
 
 ## Next step
 
@@ -124,4 +136,5 @@ Proceed to [Manage observation utilities with inheritance] to insert these recor
 
 [Manage observation utilities]: {{ site.baseurl }}/utility/manage_observation_utilities/
 [Manage observation utilities with inheritance]: {{ site.baseurl }}/utility/manage_observation_utilities_inherit/
+[dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [setup_process_path_resolution]: {{ site.baseurl }}/setup_process/path_resolution/

@@ -8,7 +8,7 @@ excerpt: "Cell 3.2.8 of insert_ai4sh_data.ipynb inserts the Microbiometer observ
 permalink: /observation/insert_microbiometer/
 author_profile: false
 date: 2026-10-17 08:00:00 +0200
-last_modified_at: 2026-10-17 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 Cell **3.2.8 Load Microbiometer observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads results from the [Microbiometer](https://microbiometer.com) test kit, a smartphone-read colour test of soil microbial biomass. Two kit versions were used: **classic** (all sites) and **pro** (Zazari 2025), which also reports microbial nitrogen.
@@ -87,7 +87,7 @@ Source directory: `./ai4sh/import_data/microbiometer/excel/`
 | `sampling_log_id__sampling_log_name` | FK lookup: the sampling log (name or tag) |
 | `provision_id__provision_name` | FK lookup: the provision (name, alias or tag), here `microbiometer-classic` or `microbiometer-pro` |
 | `contact_name`, `contact_email` | The person responsible for the observations |
-| `name` | `auto` composes `<sampling log>@<provision>`, see [Automatic naming and tags][auto_naming] |
+| `name` | `auto` composes `<sampling log>@<provision>[#<preparation alias>]`, see [Automatic naming and tags][auto_naming] |
 | `abstract` | Optional free text |
 | `preparation_id__preparation_name`, `preservation_id__preservation_name`, `storage_id__storage_name`, `transportation_id__transportation_name` | FK lookups: sample handling; `none` if not applicable |
 | `field` | Method tier flag, `true` |

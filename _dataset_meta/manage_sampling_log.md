@@ -8,7 +8,7 @@ excerpt: "Inserting sampling log records into the AI4SH database. A sampling log
 permalink: /dataset_meta/manage_sampling_log/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-10-17 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 A sampling log is one sampling of a campaign at a given time. The [campaign][Manage campaign] is the place (territory and site); the sampling log adds the time, as a `datetime_tag`, together with the tools used, the date range and the responsible contacts. A pilot site sampled in 2024 and again in 2025 has two sampling logs under the same campaign. Individual samples (with geolocations) are later linked to a sampling log.
@@ -94,7 +94,7 @@ For the example above (campaign `ai4sh-se-loennstorp`, campaign tag `ai4sh_se_lo
 | `tag` | `ai4sh_se_loennstorp_2024` |
 | `display_name` | `AI4SH SE Loennstorp 2024` |
 
-A `datetime_tag` that is not `0` or one of the four date formats is rejected. A hand-written `name` or `tag` containing `_` or `@` is rejected unless it equals the auto name. If a campaign name exists in more than one dataset, give the campaign tag in `campaign_id__campaign_name` instead. The sampling log tag is in turn the first part of the observation log tag (`<sampling log tag>@<provision tag>`). See [Automatic naming and tags][auto_naming].
+A `datetime_tag` that is not `0` or one of the four date formats is rejected. A hand-written `name` or `tag` containing `_`, `@` or `#` is rejected unless it equals the auto name. If a campaign name exists in more than one dataset, give the campaign tag in `campaign_id__campaign_name` instead. The sampling log tag is in turn the first part of the observation log tag (`<sampling log tag>@<provision tag>`). See [Automatic naming and tags][auto_naming].
 
 ## The `sampling_tool_array` field
 

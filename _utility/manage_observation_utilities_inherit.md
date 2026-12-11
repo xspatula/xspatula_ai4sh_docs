@@ -4,14 +4,14 @@ layout: single
 sidebar:
   nav: "utility"
   nav2: "loading_data"
-excerpt: "Inserting provision, provision_indicator, and provision_serial_nr into the AI4SH database. Parameter keys use __ notation to resolve foreign keys by name at insert time."
+excerpt: "Inserting provision, provision_indicator, provision_serial_nr, detection_limit_solve and detection_limit into the AI4SH database. Parameter keys use __ notation to resolve foreign keys by name at insert time."
 permalink: /utility/manage_observation_utilities_inherit/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-06-10 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-The sixth and final utility step inserts the inheritance-dependent observation utility records: `provision`, `provision_indicator`, and `provision_serial_nr`. After this step, the full controlled vocabulary is in place and dataset metadata loading can begin.
+The sixth and final utility step inserts the inheritance-dependent observation utility records: `provision`, `provision_indicator`, `provision_serial_nr`, `detection_limit_solve` and `detection_limit`. After this step, the full controlled vocabulary is in place and dataset metadata loading can begin.
 
 ## Prerequisite
 
@@ -53,6 +53,9 @@ manage_provision.json
 manage_provision_indicator.json
 manage_provision_serial_nr.json
 ```
+
+**Missing in the pilot file:** `manage_observation_utility_inherit.txt` does not yet list `manage_detection_limit_solve.json` and `manage_detection_limit.json`, although the translate step writes them. Add the two lines at the end (in that order) before running this step, or the detection limits are not loaded and every `<DL` value is skipped. The single-step route (`insert_observation_utility_inherit.txt`, cell 1.3) already includes them.
+{: .notice--warning}
 
 ## Manage process file structure
 
@@ -123,6 +126,8 @@ This means: look up the `provider` record where `provider_name = "foss"`, then u
 | `manage_provision.json` | `observation_utility.provision` |
 | `manage_provision_indicator.json` | `observation_utility.provision_indicator` |
 | `manage_provision_serial_nr.json` | `observation_utility.provision_serial_nr` |
+| `manage_detection_limit_solve.json` | `observation_utility.detection_limit_solve` |
+| `manage_detection_limit.json` | `observation_utility.detection_limit` |
 
 ## Next step
 

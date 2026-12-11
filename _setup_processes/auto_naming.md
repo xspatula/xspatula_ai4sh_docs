@@ -7,13 +7,10 @@ excerpt: "Datasets, campaigns, sampling logs, provisions and observation logs ca
 permalink: /setup_process/auto_naming/
 author_profile: false
 date: 2026-10-11 08:00:00 +0200
-last_modified_at: 2026-10-17 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 This page summarises automatic naming (`auto_name`) as it applies to AI4SH. The rules are shared with all Xspatula projects and are described in full in the core documentation, [Automatic naming and tags][core_auto_naming]. Each section below links to the matching part of that page.
-
-**Status:** the code, process definitions and AI4SH Excel sources are updated (campaign = place, sampling log = time), but the AI4SH database has not yet been rebuilt with them. The AI4SH examples below are composed from the concat rules and the Excel files; values marked **PLACEHOLDER** are to be confirmed after the rebuild.
-{: .notice--warning}
 
 ## Name and tag
 
@@ -58,12 +55,12 @@ Each level builds its name and tag from the level above:
 |---|---|---|
 | campaign | `'%s %s %s' %(dataset_id__dataset_alias, territory_id__territory_name, site?)` | `'%s_%s_%s' %(dataset_id__dataset_tag, territory_id__territory_iso_code_a2_ext, site?)` |
 | sampling_log | `'%s %s' %(campaign_id__campaign_name, datetime_tag)` | `'%s_%s' %(campaign_id__campaign_tag, datetime_tag)` |
-| observation_log | `'%s@%s' %(sampling_log_id__sampling_log_name, provision_id__provision_name)` | `'%s@%s' %(sampling_log_id__sampling_log_tag, provision_id__provision_tag)` |
+| observation_log | `'%s@%s#%s#%s' %(sampling_log_id__sampling_log_name, provision_id__provision_name, preparation_id__preparation_alias?, rescan_nr?)` | `'%s@%s.%s.%s' %(sampling_log_id__sampling_log_tag, provision_id__provision_tag, preparation_id__preparation_alias?, rescan_nr?)` |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
 
-`site?` is optional: if it is empty, it is dropped together with the separator before it. A missing territory gives `no location` in a name and `0` in a tag; a missing `datetime_tag` gives `no date` / `0`. The territory is a normal foreign key argument: `territory_id__territory_iso_code_a2_ext` returns the `iso_code_a2_ext` of the territory given in `territory_id__territory_name`. The earlier special argument `campaign_territory_id`, which read the territory from `observation.campaign_location`, is gone. ([Full description][core_concat_arguments])
+`site?` is optional: if it is empty, it is dropped together with the separator before it. The same holds for the observation log's `preparation_id__preparation_alias?` and `rescan_nr?`: a preparation `none` and a rescan nr `0` are dropped with their separator. The observation log name uses `#` before the preparation alias and the rescan nr, the tag uses `.`. Two observation logs of the same sampling log and provision, but with different sample preparation (e.g. sieved and milled) or a rescan, therefore get different names and tags. A missing territory gives `no location` in a name and `0` in a tag; a missing `datetime_tag` gives `no date` / `0`. The territory is a normal foreign key argument: `territory_id__territory_iso_code_a2_ext` returns the `iso_code_a2_ext` of the territory given in `territory_id__territory_name`. The earlier special argument `campaign_territory_id`, which read the territory from `observation.campaign_location`, is gone. ([Full description][core_concat_arguments])
 
 The pattern, as run in the LUCAS project:
 
@@ -76,19 +73,21 @@ observation_log  tag lucas_eu_2009@foss-xds-rca
 
 LUCAS 2009 and LUCAS 2015 are two sampling logs of the one campaign `lucas european union`.
 
-In AI4SH each pilot site is a campaign (dataset + territory + site) and each sampling year is a sampling log. The AI4SH campaigns give a hyphenated `name` by hand (e.g. `ai4sh-se-loennstorp`) and leave the tag to be composed. For Lönnstorp, sampled in 2024 and measured on the FOSS DS2500:
+In AI4SH each pilot site is a campaign (dataset + territory + site) and each sampling year is a sampling log. The AI4SH campaigns give a hyphenated `name` by hand (e.g. `ai4sh-se-loennstorp`) and leave the tag to be composed. For Lönnstorp, sampled in 2024, with the Agrolab wet laboratory (preparation `ds2`) and the Digit Soil reader (preparation `s4`, sieved < 4 mm), as stored in the database:
 
 ```
 dataset tag      ai4sh
-campaign         ai4sh-se-loennstorp                     / ai4sh_se_loennstorp
-sampling_log     ai4sh-se-loennstorp 2024                / ai4sh_se_loennstorp_2024
-observation_log  tag ai4sh_se_loennstorp_2024@foss-ds2500-l
+campaign         ai4sh-se-loennstorp        / ai4sh_se_loennstorp
+sampling_log     ai4sh-se-loennstorp 2024   / ai4sh_se_loennstorp_2024
+observation_log  ai4sh-se-loennstorp 2024@ai4sh agrolab#ds2
+                 / ai4sh_se_loennstorp_2024@ai4sh-agrolab.ds2
+observation_log  ai4sh-se-loennstorp 2024@digit soil enzymatic activity reader bob#s4
+                 / ai4sh_se_loennstorp_2024@digit-soil-bob.s4
 ```
 
 A site sampled in two years, e.g. Neretva in 2024 and 2025, has one campaign `ai4sh_hr_neretva` and the two sampling logs `ai4sh_hr_neretva_2024` and `ai4sh_hr_neretva_2025`. ([Worked example][core_worked_example])
 
-**PLACEHOLDER:** confirm the AI4SH names and tags against the database after the rebuild.
-{: .notice--warning}
+In an Excel file that refers to an observation log (e.g. `observation_log_id__observation_log_name` in the observation files), give the full composed name or tag, including the preparation part.
 
 ## Example: the sampling_log auto_name block
 
@@ -122,11 +121,11 @@ The app-based observation processes do not compose a new name; they use auto nam
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
 
-The composed value is looked up as name, tag or alias of an existing observation log. It therefore only resolves if the observation log was auto named with a provision whose tag is exactly `slakes` or `beerkan`. In `provision.xlsx` the slakes app has the tag `slakes`, but the Beerkan method (`beerkan estimation of soil hydraulic properties`) has the tag `best-infiltration`. **PLACEHOLDER:** either the provision tag or the Beerkan concat must change before `manage_beerkan_observation` can find its observation log.
+The composed value is looked up as name, tag or alias of an existing observation log. It therefore only resolves if the observation log was auto named with a provision whose tag is exactly `slakes` or `beerkan`, and without a preparation alias or rescan nr (preparation `none`, rescan nr `0`); otherwise the tag ends with `.<alias>` and the lookup fails. In `provision.xlsx` the slakes app has the tag `slakes`, but the Beerkan method (`beerkan estimation of soil hydraulic properties`) has the tag `best-infiltration`. **PLACEHOLDER:** either the provision tag or the Beerkan concat must change before `manage_beerkan_observation` can find its observation log.
 
 ## Reserved separators and the geolocation exception
 
-`_` and `@` join the parts of composed names, so that a composed name can be split back into its parts. A hand-written `name`, `alias` or `tag` that contains `_` or `@` is **rejected**, unless it exactly equals the auto name. Either leave the value as `auto`, or give your own value without separators; use a hyphen for word breaks (e.g. `ai4sh-agrolab`). ([Full description][core_reserved_separators])
+`_`, `@` and `#` join the parts of composed names, so that a composed name can be split back into its parts. A hand-written `name`, `alias` or `tag` that contains `_`, `@` or `#` is **rejected**, unless it exactly equals the auto name. Either leave the value as `auto`, or give your own value without separators; use a hyphen for word breaks (e.g. `ai4sh-agrolab`). ([Full description][core_reserved_separators])
 
 The one exception is the geolocation name in `manage_geolocation`, e.g. `<country>_<source>@<point id>`. This matters most for AI4SH:
 

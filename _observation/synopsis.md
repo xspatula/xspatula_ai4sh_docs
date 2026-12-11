@@ -8,7 +8,7 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-09 08:00:00 +0100
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
@@ -21,7 +21,7 @@ This collection covers block **3.2** of the single loading notebook (see [Load a
 
 Each cell runs one process file with two (or more) `insert_tabular_data` entries — see [Insert process][setup_process_insert]:
 
-1. **Observation log** — `manage_observation_log` reads an Excel file with one row per sampling log, linking it to the provision (instrument, kit, app or laboratory) and recording the sample handling (preparation, preservation, storage, transportation). The observation log name is composed automatically as `<sampling log>@<provision>`, see [Automatic naming and tags][auto_naming].
+1. **Observation log** — `manage_observation_log` reads an Excel file with one row per sampling log, linking it to the provision (instrument, kit, app or laboratory) and recording the sample handling (preparation, preservation, storage, transportation). The observation log name is composed automatically as `<sampling log>@<provision>`, followed by `#<preparation alias>` (and `#<rescan nr>`) unless the preparation is `none`, see [Automatic naming and tags][auto_naming].
 2. **Observations** — `manage_observation` reads an Excel file with one row per sample (or subsample). The identifier columns name the observation log and the sample; every column starting with `@` is an indicator value, e.g. `@ph-h2o`. Each `@` column must match an indicator registered for that provision in `observation_utility.provision_indicator`, see [the `@` prefix](#observation-values-the--prefix).
 
 The observation log must be loaded first, as the observation rows reference it by name. Both are INSERT-only and safe to re-run. The `@` convention and all columns are described in detail for Agrolab on [Translate Agrolab data][translate_agrolab]; the other sources only differ in folder, provision and indicators.

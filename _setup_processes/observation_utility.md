@@ -7,7 +7,7 @@ excerpt: "Observation utility processes register operations for managing all ref
 permalink: /setup_process/observation_utility/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-09-30 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 Observation utility processes register the operations for managing every reference catalogue in the `observation_utility` schema. Each process allows authorised users to insert, update, or delete records in a specific catalogue table. These processes must be registered before any observation data management processes, because observation processes depend on the utility catalogues being populated and manageable.
@@ -41,6 +41,7 @@ Process files are located at:
 | `provision_indicator_v10_sql.json` | `manage_provision_indicator` | `observation_utility.provision_indicator` | 4 |
 | `nominal_classification_v10_sql.json` | `manage_nominal_classification` | `observation_utility.nominal_classification` (`name`, `display_name`, `indicator_id__indicator_name`, `analysis_method_id__analysis_method_name`, `abstract`) | 4 |
 | `provision_serial_nr_v10_sql.json` | `manage_provision_serial_nr` | `observation_utility.provision_serial_nr` | 4 |
+| `detection_limit_v10_sql.json` | `manage_detection_limit_solve`, `manage_detection_limit` | `observation_utility.detection_limit_solve`, `detection_limit` (`provision_id__provision_name`, `provision_serial_nr_id__provision_serial_nr_name` default `0`, `indicator_id__indicator_name`, `unit_id__unit_name`, `detection_limit`, `detection_limit_solve_id__detection_limit_solve_name` default `half`) | 4 |
 | `quantity_v10_sql.json` | `manage_quantity` | `observation_utility.quantity` | 4 |
 | `quantity_default_unit_v10_sql.json` | `manage_quantity_default_unit` | `observation_utility.quantity_default_unit` | 4 |
 | `setting_system_v10_sql.json` | `manage_setting_system` | `observation_utility.setting_system` | 4 |

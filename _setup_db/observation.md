@@ -7,7 +7,7 @@ excerpt: "The observation schema stores actual soil property data, organised hie
 permalink: /setup_db/observation/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-09-30 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 The `observation` schema stores actual soil property data. Data is organised in a strict hierarchy: an observation belongs to a sample, a sample belongs to a sampling log, a sampling log belongs to a campaign, a campaign belongs to a dataset. Every step in this chain must exist before the next can be created. All observation values link to reference records in `observation_utility`, and taxon-resolved records (macrofauna, eDNA ASVs) also to `organism_utility.taxon`.
@@ -28,7 +28,7 @@ The `observation` schema stores actual soil property data. Data is organised in 
 | `observation/observation_log_v10_sql.json` | `observation_log`, `observation_log_meta`, `observation_log_method_tier`, `observation_log_provision` | Links a sampling log directly to a provision; companion tables record the logistics (preparation, preservation, storage, transportation), method-tier flags, and — since a log's main `provision_id` is one column — any additional provisions used |
 | `observation/observation_v10_sql.json` | `observation`, `observation_temperature`, `observation_provision_serial_nr` | One observation event for a specific sample and provision, plus companion tables for temperature context and the specific provision serial number used |
 | `observation/spectra_v10_sql.json` | `spectra_scan` | Spectral scan metadata — signal statistics, spectroscopy method, and quality flags linked to an observation |
-| `observation/measurement_v10_sql.json` | `observation_measurement`, `observation_measurement_array`, `observation_classification` | Indicator values per observation (`observation_id`, `indicator_id`, `value`, `standard_deviation`, `n_repeat`); `observation_measurement` is the table filled by `manage_observation`, the `_array` variant holds array values, and `observation_classification` holds nominal classes (`value_id` → `observation_utility.nominal_classification`). Bulk tables: audited on `UPDATE`/`DELETE` only |
+| `observation/measurement_v10_sql.json` | `observation_measurement`, `observation_measurement_array`, `observation_classification` | Indicator values per observation (`observation_id`, `indicator_id`, `value`, `standard_deviation`, `n_repeat`, and the flags `below_dl` and `uncertain`, both default false — see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) and [Negative values]({{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain)); `observation_measurement` is the table filled by `manage_observation`, the `_array` variant holds array values, and `observation_classification` holds nominal classes (`value_id` → `observation_utility.nominal_classification`). Bulk tables: audited on `UPDATE`/`DELETE` only |
 | `observation/microbiometer_measurement_v10_sql.json` | `microbiometer_measurement` | Microbiometer carbon content measurements linked to an observation |
 | `observation/infiltration_beerkan_v10_sql.json` | `infiltration_beerkan`, `infiltration_beerkan_time` | BeerKan ring infiltration measurements and their time intervals |
 | `observation/slakes_v10_sql.json` | `app_aggregate_stability` | Aggregate stability measurements from the SLAKES app |
@@ -125,7 +125,7 @@ A sampling log is one sampling of a campaign at a given time, covering one or mu
 
 ### observation_log and observation
 
-`observation_log` links directly to `sampling_log` (not to `sample`) and to a provision (instrument + service + method tier); its companion tables record the sample handling chain (preparation, preservation, storage, transportation via `observation_log_meta`), method-tier flags, and any additional provisions used beyond the log's own `provision_id`. Its `tag` (`<sampling log tag>@<provision tag>`) is unique per sampling log.
+`observation_log` links directly to `sampling_log` (not to `sample`) and to a provision (instrument + service + method tier); its companion tables record the sample handling chain (preparation, preservation, storage, transportation via `observation_log_meta`), method-tier flags, and any additional provisions used beyond the log's own `provision_id`. Its `tag` (`<sampling log tag>@<provision tag>`, plus `.<preparation alias>` and `.<rescan nr>` when given) is unique per sampling log.
 
 `sample` and `observation_log` are **siblings**, both children of `sampling_log` — `observation_log` is not a child of `sample`. `observation` itself carries three foreign keys — `sample_id`, `observation_log_id`, and `provision_id` — converging both branches: it's the actual numeric or text result for a specific sample, recorded under a specific observation log, from a specific provision. There is no `provision_indicator` column on `observation` itself; which indicator a value represents is determined by the `provision_id` in context of that provision's registered `provision_indicator` records.
 

@@ -7,7 +7,7 @@ excerpt: "Observation processes register all data management operations for the 
 permalink: /setup_process/observation/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-10-11 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 Observation processes register the operations for managing data in the `observation` schema. These processes follow the same data hierarchy as the tables themselves: you must be able to manage datasets before campaigns, campaigns before sampling logs, and so on down to individual observations.
@@ -140,7 +140,9 @@ Registers an individual physical sample under a `sampling_log`. There is no sing
 
 ### manage_observation_log and manage_observation
 
-`manage_observation_log` registers the connection between a sampling log and the provision used to analyse its samples, along with sample handling logistics (preservation, storage, transportation). Its `name` and `tag` are auto named as `<sampling log>@<provision>` unless given. `manage_observation` then registers one observation per sample and stores its indicator values in `observation_measurement`. Indicator columns are named `@<indicator alias>` in the source file; each value must be consistent with the unit defined in the matching `provision_indicator`.
+`manage_observation_log` registers the connection between a sampling log and the provision used to analyse its samples, along with sample handling logistics (preservation, storage, transportation). Its `name` and `tag` are auto named as `<sampling log>@<provision>`, extended by the preparation alias and the rescan nr when given (`#` in the name, `.` in the tag, e.g. `ai4sh_se_loennstorp_2024@digit-soil-bob.s4`), see [Automatic naming and tags]({{ site.baseurl }}/setup_process/auto_naming/). `manage_observation` then registers one observation per sample and stores its indicator values in `observation_measurement`. Indicator columns are named `@<indicator alias>` in the source file; each value must be consistent with the unit defined in the matching `provision_indicator`.
+
+Other `manage_observation` parameters: `provision_serial_nr_id__provision_serial_nr_name` (the instrument, default `0` = none, stored in `observation_provision_serial_nr`), `subsample` (default `a`), `replicate` (default `0`), `observed_at`, `n_repeat` (the number of repeats a value is based on, default `1`) and `absolute` (default false: when true, a negative `@` value is stored as its absolute value and flagged `uncertain`, see [Negative values]({{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain)). A value recorded as `<DL` is replaced using the registered detection limit and flagged `below_dl`, see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl).
 
 The figure follows one row of the Agrolab wetlab file through `manage_observation`. The process writes to two tables: `observation` (the main table, written first) and `observation_measurement` (the child table). Foreign keys given by name are confirmed and replaced by ids — the sample is looked up within the sampling log of the given observation log. The new `observation.id` is then passed to the child table, where every `@indicator` column becomes its own row. For the general mechanism, see [How Excel columns reach the database]({{ "/setup_process/utility/#how-excel-columns-reach-the-database" | relative_url }}).
 

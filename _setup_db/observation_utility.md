@@ -7,7 +7,7 @@ excerpt: "The observation_utility schema holds all reference catalogues needed f
 permalink: /setup_db/observation_utility/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-10-26 08:00:00 +0200
+last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
 The `observation_utility` schema holds all reference catalogues needed for FAIR-compliant soil observations. Think of it as the controlled vocabulary layer of the database: every instrument, method, unit, spatial reference etc. used in an observation must first exist here. The `observation` schema tables cannot be populated until the relevant `observation_utility` records exist.
@@ -61,6 +61,7 @@ These tables reference other `observation_utility` tables and must be created af
 | `provision_v10_sql.json` | `provision`, `provision_method_tier`, `provision_serial_nr`, `provision_calibration` | `apparatus`, `provider`, `method_tier` — combines these three into a single instrument+service+tier record, plus companion tables for method tier flags, serial numbers, and calibration |
 | `provision_indicator_v10_sql.json` | `provision_indicator` | `provision`, `indicator`, `analysis_method`, `unit` — the tangible observation values delivered by a specific provision |
 | `spectrometer_v10_sql.json` | `spectrometer` | `provision`, `provision_serial_nr` — registers a spectral sensor with its full wavelength axis array |
+| `detection_limit_v10_sql.json` | `detection_limit_solve`, `detection_limit` | `provision`, `provision_serial_nr`, `indicator`, `unit` — `detection_limit_solve` is a catalogue of replacement functions (`name`, `alias`, `function`, e.g. `dl/2`); `detection_limit` holds the limit per provision, serial nr (default 0 = all instruments), indicator and unit with the function to apply, UNIQUE (provision, serial nr, indicator, unit). Used to replace `<DL` recordings, see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) |
 | `quantity_default_unit_v10_sql.json` | `quantity_default_unit` | `quantity`, `species`, `unit` |
 | `nominal_classification_v10_sql.json` | `nominal_classification` | `indicator`, `analysis_method` — nominal classes derived from numeric observations (e.g. soil texture classes); `name` is unique per indicator and analysis method. Referenced by `observation.observation_classification` |
 | `unit_translate_v10_sql.json` | `unit_translate` | `unit` — mathematical conversion between units (`factor`, `addon`, `exponent`), plus a `process` column (default `'None'`) naming a special conversion process where a plain formula is not enough |
