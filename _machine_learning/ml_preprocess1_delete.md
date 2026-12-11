@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Delete Dataframes"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Deleting the redundant pre-processed dataframes left by exploring pre-processing options, while keeping the raw datasets and the pipelines you need."
 permalink: /machine_learning/ml_preprocess1/delete/
 author_profile: false

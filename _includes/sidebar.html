@@ -16,7 +16,7 @@
     {% endif %}
     {% if page.sidebar.nav2 %}
       <hr style="margin: 1em 0;">
-      <p style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5em;">Data sections</p>
+      <p style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5em;">{{ page.sidebar.nav2_title | default: "Data sections" }}</p>
       {% include nav_list nav=page.sidebar.nav2 %}
     {% endif %}
   {% endif %}

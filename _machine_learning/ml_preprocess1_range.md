@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Indicator Range"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Setting indicator values outside a [min, max] range to missing, interactively from the plotted distributions or with fixed ranges, e.g. organic carbon above 10 % for a model of agricultural soils."
 permalink: /machine_learning/ml_preprocess1/range/
 author_profile: false

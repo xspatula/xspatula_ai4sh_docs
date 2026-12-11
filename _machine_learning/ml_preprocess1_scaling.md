@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Variable Scaling"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Per-band variable scaling of spectra: meancentring, autoscaling, Pareto scaling and Poisson scaling, what each computes and when to use it."
 permalink: /machine_learning/ml_preprocess1/scaling/
 author_profile: false
@@ -68,7 +70,7 @@ The centre and scale depend on the samples. In a model they are recomputed from 
 
 All four scalings are applied and plotted under the raw spectra:
 
-![Raw spectra and four variable scalings]({{ "/assets/media/ml_preprocesses_separate/2-4-1-select-variable-scaling.png" | relative_url }})
+[![Raw spectra and four variable scalings]({{ "/assets/media/ml_preprocesses_separate/2-4-1-select-variable-scaling.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-4-1-select-variable-scaling.png" | relative_url }})
 
 - **meancentring**: the average spectrum is subtracted. The spectra lie around 0, and the absorption
   features show only where samples differ from the average.
@@ -110,7 +112,7 @@ suffix: `.mc`, `.as`, `.ps` or `.poi` for the selected variable scaling
 
 One scaling, set in `method`. Meancentring of the raw spectra:
 
-![Meancentring]({{ "/assets/media/ml_preprocesses_separate/2-4-2-apply-meancentring.png" | relative_url }})
+[![Meancentring]({{ "/assets/media/ml_preprocesses_separate/2-4-2-apply-meancentring.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-4-2-apply-meancentring.png" | relative_url }})
 
 ```
     Accept and save mc result? [y/n]:

@@ -1,0 +1,52 @@
+---
+title: "Projects"
+layout: single
+sidebar:
+  nav: "projects"
+excerpt: "Projects that use the AI4SoilHealth database: each has its own folder of notebooks, job files and output in the code repo, and shares the generic select, plot and settings processes."
+permalink: /projects/
+author_profile: false
+date: 2026-12-09 08:00:00 +0100
+last_modified_at: 2026-12-09 08:00:00 +0100
+---
+
+Once the database is loaded (see [Loading data][loading_data]), the data is used in projects. Each project has its own folder in the code repo `xspatula_ai4sh/ai4sh/`:
+
+```
+ai4sh/project_<name>/
+    *.ipynb      notebooks; set scheme_file = '../scheme_ai4sh.json'
+    process/     job files (process JSON), one subfolder per process family (select, plot, ...)
+    data/        output of the job files (Parquet + JSON, plots, models)
+```
+
+A project does not change the loaded observations; what it writes back to the database is limited to ML settings and registered models.
+
+## Projects
+
+| Project | Folder | Purpose |
+|---|---|---|
+| [Project NeoSpectra][neospectra] | `project_neospectra/` | Predict soil indicators from NeoSpectra near-infrared spectra with machine learning |
+| [Project Digit Soil][digit_soil] | `project_digit_soil/` | Compare Digit Soil enzymatic activity readers by instrument serial nr (instrument bias) |
+
+## Shared processes
+
+These processes are generic and used by every project. The first four pages use Project NeoSpectra files as examples, the last two Project Digit Soil files.
+
+| Page | Content |
+|---|---|
+| [Select data][select_data] | Select spectra, indicators and covariates from the database |
+| [Parquet files][parquet_files] | What a selection saves: Parquet file, companion JSON, the previous dataframe |
+| [Plot data][plot_data] | Plot indicators, class distributions and spectra |
+| [ML settings][ml_settings] | Named, versioned ML parameter sets in the database |
+| [Select observations][select_observations] | Numeric indicators unaggregated, one row per observation, with instrument serial nr and detection-limit flags (introduced with Project Digit Soil) |
+| [Group scatter plot][plot_group_scatter] | Observations coloured by instrument, observation log, sampling log, campaign or dataset (introduced with Project Digit Soil) |
+
+[loading_data]: {{ site.baseurl }}/loading_data/
+[neospectra]: {{ site.baseurl }}/machine_learning/
+[digit_soil]: {{ site.baseurl }}/project_digit_soil/
+[select_data]: {{ site.baseurl }}/machine_learning/select_data/
+[parquet_files]: {{ site.baseurl }}/machine_learning/parquet_files/
+[plot_data]: {{ site.baseurl }}/machine_learning/plot_data/
+[ml_settings]: {{ site.baseurl }}/machine_learning/ml_settings/
+[select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
+[plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/

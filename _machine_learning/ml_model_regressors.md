@@ -3,6 +3,8 @@ title: "ML Modeling 2.2: Regressors"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "The regressors of regression_modeling and their hyper-parameters: the standard set, PLSR components and their cap, and PLSR, SVR, Cubist, random forest and MLP on the full pre-processed spectra with a tuned parameter file."
 permalink: /machine_learning/ml_model/regressors/
 author_profile: false
@@ -143,7 +145,7 @@ Every figure has one row per indicator, train/test on the left and k-fold on the
 
 ### 2.2.1 PLSR
 
-![PLSR on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-1_plsr.png" | relative_url }})
+[![PLSR on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-1_plsr.png" | relative_url }})]({{ "/assets/media/ml_model/2-2-1_plsr.png" | relative_url }})
 
 - Do not end the chain with PCA. PLSR builds its own components, chosen for the indicator; after `pca5` it is a
   regression on 5 PCA scores (plus the covariate columns).
@@ -153,7 +155,7 @@ Every figure has one row per indicator, train/test on the left and k-fold on the
 
 ### 2.2.2 SVR
 
-![SVR on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-2_svr.png" | relative_url }})
+[![SVR on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-2_svr.png" | relative_url }})]({{ "/assets/media/ml_model/2-2-2_svr.png" | relative_url }})
 
 - `C` sets how hard errors are penalised; higher values fit the training samples closer. Test 1, 10, 100.
 - `epsilon` is in the unit of the indicator: errors smaller than epsilon are ignored. Keep it well below the
@@ -163,7 +165,7 @@ Every figure has one row per indicator, train/test on the left and k-fold on the
 
 ### 2.2.3 Cubist
 
-![Cubist on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-3_cubist.png" | relative_url }})
+[![Cubist on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-3_cubist.png" | relative_url }})]({{ "/assets/media/ml_model/2-2-3_cubist.png" | relative_url }})
 
 - `n_committees` (an ensemble of rule sets) of 10 was clearly better than the default 1.
 - `neighbors` (1–9) corrects predictions with the nearest training samples; it did not help here.
@@ -171,7 +173,7 @@ Every figure has one row per indicator, train/test on the left and k-fold on the
 
 ### 2.2.4 Random forest
 
-![Random forest on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-4_randfor.png" | relative_url }})
+[![Random forest on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-4_randfor.png" | relative_url }})]({{ "/assets/media/ml_model/2-2-4_randfor.png" | relative_url }})
 
 - The most stable model across the indicators here.
 - More trees (`n_estimators: 300` instead of 30) give more stable predictions, at the cost of time.
@@ -181,7 +183,7 @@ Every figure has one row per indicator, train/test on the left and k-fold on the
 
 ### 2.2.5 MLP
 
-![MLP on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-5_mlp.png" | relative_url }})
+[![MLP on the full pre-processed spectra]({{ "/assets/media/ml_model/2-2-5_mlp.png" | relative_url }})]({{ "/assets/media/ml_model/2-2-5_mlp.png" | relative_url }})
 
 - Not recommended for a dataset of this size; it was the weakest and least stable model, and its k-fold results
   fall far below its train/test results.

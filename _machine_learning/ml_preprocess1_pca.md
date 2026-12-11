@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Decomposition"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Decomposition of spectra: Principal Component Analysis (components, scores, explained variance, comparing inputs) and the discrete wavelet transform (denoising, wavelet coefficients as features)."
 permalink: /machine_learning/ml_preprocess1/pca/
 author_profile: false
@@ -70,7 +72,7 @@ The plot shows the input spectra and the scores of every sample on the 5 compone
 The title gives the share of the total spectral variance the components explain: the sum of the score
 variances divided by the sum of the band variances.
 
-![PCA of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-1-pca.png" | relative_url }})
+[![PCA of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-1-pca.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-6-1-pca.png" | relative_url }})
 
 For raw spectra a few components explain nearly all the variance, and most of it is in pc1. Raw spectra
 differ mainly in brightness (the scatter effect described in [scatter correction][pp1_scatter]), and one
@@ -108,7 +110,7 @@ With two or more entries in `dataframe_array` the PCA of every input is computed
 with its explained variance. The inputs here are the raw spectra, the snv + detrend corrected spectra of
 [2.2.2][pp1_scatter] and the 40 Ward clusters of [2.5.2][pp1_bands]:
 
-![PCA of three inputs]({{ "/assets/media/ml_preprocesses_separate/2-6-2-compare-pca.png" | relative_url }})
+[![PCA of three inputs]({{ "/assets/media/ml_preprocesses_separate/2-6-2-compare-pca.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-6-2-compare-pca.png" | relative_url }})
 
 - **raw** and **wc40**: nearly all variance in pc1. The Ward cluster means keep the brightness differences
   of the raw spectra, so the PCA looks the same with fewer input columns.
@@ -183,7 +185,7 @@ approximation and the shrunk details. The threshold is the universal threshold o
 Details smaller than the threshold are taken as noise and removed; larger ones, real absorption features, are
 kept but reduced by the threshold.
 
-![Wavelet denoise of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-3-wavelet-denoise.png" | relative_url }})
+[![Wavelet denoise of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-3-wavelet-denoise.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-6-3-wavelet-denoise.png" | relative_url }})
 
 The output has the same bands as the input. Compared with a smoothing filter ([Filters][pp1_filter]), the
 wavelet removes noise where the spectrum is flat and keeps sharp features where it changes. The 10 nm
@@ -204,7 +206,7 @@ The approximation coefficients at `level`, plus `details` levels of detail coeff
 replace the bands as the columns `wt1 … wtn`. Like PCA this compresses the spectrum, but each coefficient still
 belongs to a wavelength region.
 
-![Wavelet coefficients of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-4-wavelet-coefficients.png" | relative_url }})
+[![Wavelet coefficients of the raw spectra]({{ "/assets/media/ml_preprocesses_separate/2-6-4-wavelet-coefficients.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-6-4-wavelet-coefficients.png" | relative_url }})
 
 With 116 bands, `db4` and level 3 there are 20 approximation coefficients (`wt1`–`wt20`), a smoothed and
 shortened copy of the spectrum, and 20 detail coefficients of level 3 (`wt21`–`wt40`). On raw spectra the

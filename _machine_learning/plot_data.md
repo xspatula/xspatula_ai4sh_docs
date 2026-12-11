@@ -2,13 +2,16 @@
 title: "Plot Data"
 layout: single
 sidebar:
-  nav: "machine_learning"
+  nav: "projects"
 excerpt: "Plotting selected AI4SoilHealth indicators, class distributions and spectra before machine learning preprocessing."
 permalink: /machine_learning/plot_data/
 author_profile: false
 date: 2026-10-19 08:00:00 +0200
-last_modified_at: 2026-11-11 08:00:00 +0100
+last_modified_at: 2026-12-09 08:00:00 +0100
 ---
+
+**Shared process:** the plot processes described here are used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
+{: .notice--info}
 
 Look at the selection before preprocessing: the distribution of each indicator, the class counts of a
 filter, and the spectra under different filters and scalers. The plots help decide which transformation,

@@ -3,6 +3,8 @@ title: "ML Pre-processing 2: Wavelet coefficients"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Wavelet coefficients of compiled spectra in a chemometric chain, and band selection on the coefficients instead of the wavelengths."
 permalink: /machine_learning/ml_preprocess2/wavelet/
 author_profile: false
@@ -44,7 +46,7 @@ The chain starts from the compiled dataset and ends with the wavelet item
 ([chemometrics_array syntax][pp1_chain_syntax]). The 115 bands after the derivative become 40 coefficients:
 20 approximation coefficients (`wt1`–`wt20`) and 20 detail coefficients of level 3 (`wt21`–`wt40`).
 
-![Chain snv, derivative, meancentring and wavelet coefficients]({{ "/assets/media/ml_preprocesses_compiled/2-1-1-chain-wavelet-coefficients.png" | relative_url }})
+[![Chain snv, derivative, meancentring and wavelet coefficients]({{ "/assets/media/ml_preprocesses_compiled/2-1-1-chain-wavelet-coefficients.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/2-1-1-chain-wavelet-coefficients.png" | relative_url }})
 
 The bottom panel marks the blocks: `A3` the approximation coefficients, `D3` the detail coefficients of level 3,
 with a dashed line between them. After the derivative the spectrum has no baseline left, so the detail coefficients are no longer close to zero
@@ -60,7 +62,7 @@ other samples.
 the RFE selection of [1.2.1][pp2_imp] with `"dataframe": "neospectra_10nm_olif_texture.snv.d1.mc.wt"`,
 `"selector_array": ["rfe"]`, `"n_features": 20` and `"n_top_features_in_plot": 40`.
 
-![RFE ranking of the wavelet coefficients, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/2-2-1-rfe-wavelet-coefficients-c-org-plsr.png" | relative_url }})
+[![RFE ranking of the wavelet coefficients, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/2-2-1-rfe-wavelet-coefficients-c-org-plsr.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/2-2-1-rfe-wavelet-coefficients-c-org-plsr.png" | relative_url }})
 
 The plot shows all 40 coefficients, ranked as in [1.2.1][pp2_imp]; the selection keeps the top 20:
 `neospectra_10nm_olif_texture.snv.d1.mc.wt.c-org-plsr-rfe`. The axis shows coefficient numbers instead of

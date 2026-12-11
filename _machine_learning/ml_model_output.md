@@ -3,6 +3,8 @@ title: "ML Modeling 5: Output and manifest"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "What regression_modeling saves: the fitted pipelines and their manifests, the results JSON, plots and permutation data, the names with the covariate tag, and the fitted hyper-parameters."
 permalink: /machine_learning/ml_model/output/
 author_profile: false

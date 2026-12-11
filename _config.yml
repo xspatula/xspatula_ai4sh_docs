@@ -200,6 +200,8 @@ collections:
     output: true
   machine_learning:
     output: true
+  project_digit_soil:
+    output: true
 
 # Defaults
 defaults:
@@ -289,6 +291,12 @@ defaults:
   - scope:
       path: ""
       type: machine_learning
+    values:
+      layout: single
+      author_profile: false
+  - scope:
+      path: ""
+      type: project_digit_soil
     values:
       layout: single
       author_profile: false

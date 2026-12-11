@@ -3,6 +3,8 @@ title: "Predict and Register"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Applying saved AI4SoilHealth models to new spectra with predict_independent, and keeping final models in the ml_model registry with register_model and retire_model."
 permalink: /machine_learning/ml_predict/
 author_profile: false

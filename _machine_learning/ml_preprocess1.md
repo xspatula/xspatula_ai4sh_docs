@@ -3,6 +3,8 @@ title: "ML Pre-processing 1"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Machine learning pre-processes that work on indicators or spectra separately: what they are for, how to run them, how outputs are named, what the companion JSON and .previous_dataframe record, and the recommended order."
 permalink: /machine_learning/ml_preprocess1/
 author_profile: false

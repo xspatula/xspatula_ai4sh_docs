@@ -2,13 +2,16 @@
 title: "Parquet Files"
 layout: single
 sidebar:
-  nav: "machine_learning"
+  nav: "projects"
 excerpt: "What an AI4SoilHealth selection saves: Parquet file and companion JSON, output names, columns, units, invalid values, the .previous_dataframe history and inspecting a dataset."
 permalink: /machine_learning/parquet_files/
 author_profile: false
 date: 2026-10-19 08:00:00 +0200
-last_modified_at: 2026-11-05 14:00:00 +0100
+last_modified_at: 2026-12-09 08:00:00 +0100
 ---
+
+**Shared process:** the Parquet and JSON output described here is used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
+{: .notice--info}
 
 Every [select process][select_data] saves its result locally as a Parquet file. This page explains what
 is in it, how it is named, and how to inspect it. Joining selections into one dataset is described under

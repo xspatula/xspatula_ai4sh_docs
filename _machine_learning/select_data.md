@@ -2,13 +2,16 @@
 title: "Select Data"
 layout: single
 sidebar:
-  nav: "machine_learning"
+  nav: "projects"
 excerpt: "Selecting AI4SoilHealth spectra, indicators and covariates from the database for machine learning: scope, sample counts with identify_indicator, class filters on the sample setting, and reusing a selection's samples."
 permalink: /machine_learning/select_data/
 author_profile: false
 date: 2026-10-19 08:00:00 +0200
-last_modified_at: 2026-11-05 18:00:00 +0100
+last_modified_at: 2026-12-09 08:00:00 +0100
 ---
+
+**Shared process:** the select processes described here are used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
+{: .notice--info}
 
 The first step of the machine learning pipeline: decide which samples and which data you need, check
 that there are enough of them, and pull them out of the database onto local disk. This page covers the

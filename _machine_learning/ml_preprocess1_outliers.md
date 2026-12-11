@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Indicator Outliers"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Detecting outlying indicator values with isolation forest, elliptic envelope, local outlier factor or one-class SVM, comparing the detectors, and setting the outliers to missing."
 permalink: /machine_learning/ml_preprocess1/outliers/
 author_profile: false
@@ -87,7 +89,7 @@ printed and plotted in a grid (row = indicator, column = detector, outliers in r
     1csvm  n-tot: <n>  c-org: <n>
 ```
 
-![Outlier detectors compared]({{ "/assets/media/ml_preprocesses_separate/1-1-1-compare-outlier-detectors.png" | relative_url }})
+[![Outlier detectors compared]({{ "/assets/media/ml_preprocesses_separate/1-1-1-compare-outlier-detectors.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/1-1-1-compare-outlier-detectors.png" | relative_url }})
 
 For a skewed indicator the detectors usually agree on the long tail. Where they differ, look at which
 values each one flags: ee assumes a normal distribution, lof also flags isolated values inside the range,
@@ -126,7 +128,7 @@ suffix: `.olif`, `.olee`, `.ollof` or `.ol1csvm` for the chosen detector (+ opti
 One detector, set in the process file. The outliers are printed and plotted, one panel per indicator
 (the points are spread vertically only to make them visible):
 
-![Isolation forest outliers]({{ "/assets/media/ml_preprocesses_separate/1-1-2-apply-outlier-detection.png" | relative_url }})
+[![Isolation forest outliers]({{ "/assets/media/ml_preprocesses_separate/1-1-2-apply-outlier-detection.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/1-1-2-apply-outlier-detection.png" | relative_url }})
 
 Then two prompts:
 

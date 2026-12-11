@@ -3,6 +3,8 @@ title: "ML Modeling 1: Pre-processing effects"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "The first regression models: OLS and Huber on raw, range-limited and pre-processed data, the train and test samples, the pre-processing refitted inside the model, and how to read r², RMSE and RPIQ."
 permalink: /machine_learning/ml_model/preprocessing/
 author_profile: false
@@ -46,7 +48,7 @@ points to a JSON file that holds the same hyper-parameters as the `standard` reg
 ([Available regressors][ml_model_avail]); `"model_parameters_fp": "default"` gives the same results. The file is
 there to copy and edit.
 
-![OLS and Huber on raw data, train/test]({{ "/assets/media/ml_model/1-1-1_raw_tt.png" | relative_url }})
+[![OLS and Huber on raw data, train/test]({{ "/assets/media/ml_model/1-1-1_raw_tt.png" | relative_url }})]({{ "/assets/media/ml_model/1-1-1_raw_tt.png" | relative_url }})
 
 Each panel plots the predicted against the observed values of the test samples, with r², RMSE, RPIQ and the
 number of training and test samples. The dashed line is the 1:1 line.
@@ -66,7 +68,7 @@ number of training and test samples. The dashed line is the 1:1 line.
 `"dataframe": "neospectra_10nm.ir"`: the compiled dataset after the [indicator range][pp1_range] (cell 1.1.3 of
 `compile_dataframe.ipynb`, see [Indicator steps before or after compiling][compile_ind]).
 
-![OLS and Huber on range-limited indicators]({{ "/assets/media/ml_model/1-1-2_range_tt.png" | relative_url }})
+[![OLS and Huber on range-limited indicators]({{ "/assets/media/ml_model/1-1-2_range_tt.png" | relative_url }})]({{ "/assets/media/ml_model/1-1-2_range_tt.png" | relative_url }})
 
 The values outside the range are missing, so the axes span only the range. Huber now fits the bulk of the
 samples; OLS still overfits the raw spectra.
@@ -79,7 +81,7 @@ samples; OLS still overfits the raw spectra.
 spectra after SNV, first derivative, meancentring and PCA to 5 components (see
 [Pre-process the compiled dataset][compile_chain]).
 
-![OLS and Huber on pre-processed data]({{ "/assets/media/ml_model/1-1-3_pre-processed_tt.png" | relative_url }})
+[![OLS and Huber on pre-processed data]({{ "/assets/media/ml_model/1-1-3_pre-processed_tt.png" | relative_url }})]({{ "/assets/media/ml_model/1-1-3_pre-processed_tt.png" | relative_url }})
 
 With 5 components instead of 116 bands OLS no longer overfits, and the two regressors give similar results:
 the pre-processing, not the regressor, made the difference.

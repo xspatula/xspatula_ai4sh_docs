@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Derivatives"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Converting spectra to finite-difference derivatives, comparing derivatives of differently pre-processed inputs, and the Savitzky-Golay derivative that smooths and differentiates in one step."
 permalink: /machine_learning/ml_preprocess1/derivative/
 author_profile: false
@@ -73,7 +75,7 @@ times:
 A `dataframe_array` with one entry is the same as `"dataframe": "raw"`. The first derivative of the raw
 spectra:
 
-![First derivative]({{ "/assets/media/ml_preprocesses_separate/2-3-1-first-derivative.png" | relative_url }})
+[![First derivative]({{ "/assets/media/ml_preprocesses_separate/2-3-1-first-derivative.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-3-1-first-derivative.png" | relative_url }})
 
 The brightness differences of the raw spectra are gone: all derivatives lie around zero. What remains are
 the absorption features, e.g. water near 1400 and 1900 nm (a negative then a positive swing) and clay
@@ -116,7 +118,7 @@ plotted together. The list should represent different levels of pre-processing; 
 snv + detrend corrected spectra of [2.2.2][scatter] and the LOWESS-filtered spectra (filter preset `lowess`, 21
 points, saved earlier with [2.1.1][filter]). All entries must exist in `project_root_fp`.
 
-![First derivative of three inputs]({{ "/assets/media/ml_preprocesses_separate/2-3-3-compare-derivatives.png" | relative_url }})
+[![First derivative of three inputs]({{ "/assets/media/ml_preprocesses_separate/2-3-3-compare-derivatives.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-3-3-compare-derivatives.png" | relative_url }})
 
 - `snvdt → derivative 1` has the same features as the raw derivative but on the SNV scale. Because SNV
   removed the differences in brightness and slope between the spectra before differencing, the curves of
@@ -173,7 +175,7 @@ smooth local fit, not of two noisy neighbours, so noise is amplified much less t
 difference of 2.3.1. Unlike the finite difference, no band is lost: the output has the same wavelength
 columns as the input.
 
-![Savitzky-Golay first derivative]({{ "/assets/media/ml_preprocesses_separate/2-3-4-savitzky-golay-derivative.png" | relative_url }})
+[![Savitzky-Golay first derivative]({{ "/assets/media/ml_preprocesses_separate/2-3-4-savitzky-golay-derivative.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-3-4-savitzky-golay-derivative.png" | relative_url }})
 
 Compared with 2.3.1 the curves are smoother and the extremes somewhat lower, because the 5-band window
 averages the slope over 40 nm.

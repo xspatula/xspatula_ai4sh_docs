@@ -8,7 +8,7 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-10-19 08:00:00 +0200
+last_modified_at: 2026-12-09 08:00:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
@@ -67,7 +67,9 @@ For any other source in block 3.2, use the same three steps with that source's f
 Every column (or process-file parameter) whose name starts with `@` is an observation value, not a column of `observation.observation`. The full description is on [Translate Agrolab data → The @ prefix][at_prefix]. In short:
 
 - The text after `@` must be the **name or alias** of an indicator registered for the observation's provision in `observation_utility.provision_indicator` (`provision_indicator.xlsx`). An unregistered `@` key **stops the import** with `No indicator found for name/alias: <key>`.
-- A number is stored as is. A below-detection string such as `"<0.10"` is stored as **half the limit**, `0.05` (a number). Any other non-numeric string gives the warning `⚠️ Value for indicator … is not a number` and is skipped. A missing or empty value stores nothing.
+- A number is stored as is. A below-detection string such as `"<0.10"` is stored as **half the limit**, `0.05` (a number), flagged `below_dl`. Any other non-numeric string gives the warning `⚠️ Value for indicator … is not a number` and is skipped. A missing or empty value stores nothing.
+- `<DL` (case and spaces ignored) is replaced by the detection limit registered for the provision, run through its solve function (e.g. `dl/2`), and flagged `below_dl`. Without a registered limit the value is skipped with a warning. See [Below the detection limit][dl].
+- With the `manage_observation` parameter `absolute` set to true, a negative value is stored as its absolute value and flagged `uncertain`. Use it only for indicators that cannot be negative. See [Negative values][absolute].
 - A single value is stored in `observation.observation_measurement` (one row per observation × indicator), a list (spectra) in `observation.observation_measurement_array`.
 - The unit is not in the observation record. It comes from the provision's `provision_indicator` row.
 
@@ -215,5 +217,7 @@ The derived classes are what class-filtered selection uses: `texture_class_array
 [Load sample data]: {{ site.baseurl }}/sample/
 [dataset_meta]: {{ site.baseurl }}/dataset_meta/
 [Load utility data]: {{ site.baseurl }}/utility/
+[dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
+[absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [at_prefix]: {{ site.baseurl }}/observation/translate_agrolab/#the--prefix-for-observation-values
 [select_texture]: {{ site.baseurl }}/machine_learning/select_data/#texture

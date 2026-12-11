@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Scatter Correction"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Per-spectrum scatter correction with L1, L2 or max normalisation, Standard Normal Variate (SNV), Multiplicative Scatter Correction (MSC) or detrending, alone or in sequence."
 permalink: /machine_learning/ml_preprocess1/scatter/
 author_profile: false
@@ -118,7 +120,7 @@ reduction. After a derivative the baseline and slope that SNV, MSC and detrend m
 
 All six single corrections are applied and plotted under the input spectra:
 
-![Raw spectra and six scatter corrections]({{ "/assets/media/ml_preprocesses_separate/2-2-1-select-scatter-correction.png" | relative_url }})
+[![Raw spectra and six scatter corrections]({{ "/assets/media/ml_preprocesses_separate/2-2-1-select-scatter-correction.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-2-1-select-scatter-correction.png" | relative_url }})
 
 - **l1, l2, max** remove the brightness differences between the spectra. What remains are differences in
   shape: slope, curvature and the depth of the absorption features.
@@ -156,7 +158,7 @@ suffix: `.l1`, `.l2`, `.max`, `.snv`, `.msc` or `.dt` for the selected scatter c
 
 One correction, or a sequence, set in `scaler`. Input and output are plotted:
 
-![SNV + detrend]({{ "/assets/media/ml_preprocesses_separate/2-2-2-apply-snv-detrend.png" | relative_url }})
+[![SNV + detrend]({{ "/assets/media/ml_preprocesses_separate/2-2-2-apply-snv-detrend.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-2-2-apply-snv-detrend.png" | relative_url }})
 
 After SNV and detrend the spectra share a flat baseline, and the absorption features (water, clay minerals,
 organic matter) are what differs between them.

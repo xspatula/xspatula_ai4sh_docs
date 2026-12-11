@@ -2,13 +2,16 @@
 title: "ML Settings"
 layout: single
 sidebar:
-  nav: "machine_learning"
+  nav: "projects"
 excerpt: "Machine learning settings as named, versioned parameter sets in the ml_setting schema: categories, families, how to name a set in a process file, new indicators, custom sets and frozen sets."
 permalink: /machine_learning/ml_settings/
 author_profile: false
 date: 2026-10-26 08:00:00 +0200
-last_modified_at: 2026-11-11 08:00:00 +0100
+last_modified_at: 2026-12-09 08:00:00 +0100
 ---
+
+**Shared process:** the ML settings (schema `ml_setting`) are used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
+{: .notice--info}
 
 Every machine learning step reads settings: which transformation an indicator gets, the filter window,
 the regressor hyper-parameters, the plot symbols. These settings live in the database as named, versioned

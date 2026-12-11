@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Chemometric Chain"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Running a complete spectral pre-processing pipeline in one process with chemometric_chain: the chemometrics_array syntax, a simple and a complete pipeline, and rerunning a saved chain with chain_from."
 permalink: /machine_learning/ml_preprocess1/chain/
 author_profile: false
@@ -87,7 +89,7 @@ The same syntax is used for `chemometrics_array` in the spectra plots ([Plot dat
 Four method names with default settings: SNV, first derivative, meancentring and PCA with 5 components. Every
 step is plotted under the one before:
 
-![Simple chain: snv, derivative, meancentring, PCA]({{ "/assets/media/ml_preprocesses_separate/2-7-1-simple-chain.png" | relative_url }})
+[![Simple chain: snv, derivative, meancentring, PCA]({{ "/assets/media/ml_preprocesses_separate/2-7-1-simple-chain.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-7-1-simple-chain.png" | relative_url }})
 
 The plot shows what each step does to the spectra. SNV removes the brightness differences. The derivative
 leaves the absorption features as swings around zero. Meancentring shows how each sample differs from the
@@ -133,7 +135,7 @@ A complete pipeline in the [recommended order][order]:
 raw → scatter correction (snv) → Savitzky-Golay derivative (window 5, D1) → meancentring → Ward clustering (40) → PCA (5)
 ```
 
-![Complete pipeline]({{ "/assets/media/ml_preprocesses_separate/2-7-2-complete-pipeline.png" | relative_url }})
+[![Complete pipeline]({{ "/assets/media/ml_preprocesses_separate/2-7-2-complete-pipeline.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-7-2-complete-pipeline.png" | relative_url }})
 
 Compared with 2.7.1, the Savitzky-Golay derivative is smoother than the plain derivative. Ward clustering
 reduces the meancentred derivative to 40 cluster means (x-axis = cluster number) and keeps the swings of

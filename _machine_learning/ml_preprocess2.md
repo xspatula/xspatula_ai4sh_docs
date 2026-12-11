@@ -3,6 +3,8 @@ title: "ML Pre-processing 2"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Supervised pre-processing of compiled dataframes: band selection by univariate F-test, permutation importance, recursive feature elimination and tree-based importance, on the training samples only, and how regression_modeling replays a selection."
 permalink: /machine_learning/ml_preprocess2/
 author_profile: false

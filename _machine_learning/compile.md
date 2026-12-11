@@ -3,6 +3,8 @@ title: "Compile Dataframe"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Compiling AI4SoilHealth indicators with spectra and/or covariates into one dataset, from saved selections or directly from the database: the order of the steps, what each input may have been through, the companion JSON, covariates, indicator steps before or after compiling, and pre-processing the compiled dataset."
 permalink: /machine_learning/compile/
 author_profile: false

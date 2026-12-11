@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Filters"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Smoothing spectra with moving average, Gaussian, Savitzky-Golay, LOWESS or LOESS filters, comparing filter settings, and region-wise multi-filters that also trim the spectral range."
 permalink: /machine_learning/ml_preprocess1/filter/
 author_profile: false
@@ -116,7 +118,7 @@ The example mixes files (`moving-average_5.json`, `savitzky-golay`) with preset 
 `lowess`). Without `filter_array` the five presets are compared. Every filter is applied to the input and
 plotted under the raw spectra:
 
-![Four filters compared]({{ "/assets/media/ml_preprocesses_separate/2-1-1-select-filter.png" | relative_url }})
+[![Four filters compared]({{ "/assets/media/ml_preprocesses_separate/2-1-1-select-filter.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-1-select-filter.png" | relative_url }})
 
 Compare how much each filter lowers and broadens the absorption features, e.g. the water features at 1400
 and 1900 nm. A filter that removes noise but leaves the features intact is the one to choose; one that
@@ -161,7 +163,7 @@ suffix: `.ma<kernel length>`, `.gf<sigma>`, `.sg<window_length>`, `.lw<n_points>
 The same process as 2.1.1, but comparing one filter at different strengths: moving averages over 5, 11 and
 15 bands (40, 100 and 140 nm).
 
-![Moving averages of 5, 11 and 15 bands]({{ "/assets/media/ml_preprocesses_separate/2-1-2-compare-custom-filters.png" | relative_url }})
+[![Moving averages of 5, 11 and 15 bands]({{ "/assets/media/ml_preprocesses_separate/2-1-2-compare-custom-filters.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-2-compare-custom-filters.png" | relative_url }})
 
 The wider the window, the more the narrow absorption features are broadened and lowered. Choose the
 narrowest window that removes the noise you see.
@@ -192,7 +194,7 @@ If two filters of the same kind and length differ only in their weights, they ge
 0, i.e. smoothing; the derivative variant is a separate file (`savitzky-golay_d1.json`, see
 [2.3.4][sg_derivative]).
 
-![Savitzky-Golay smoothing]({{ "/assets/media/ml_preprocesses_separate/2-1-3-apply-savitzky-golay-filter.png" | relative_url }})
+[![Savitzky-Golay smoothing]({{ "/assets/media/ml_preprocesses_separate/2-1-3-apply-savitzky-golay-filter.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-3-apply-savitzky-golay-filter.png" | relative_url }})
 
 ```
     Accept and save sg5 result? [y/n]:
@@ -255,7 +257,7 @@ The same select process as 2.1.1, set up for two comparisons:
   weighted straight line in each window, Savitzky-Golay an unweighted second-order polynomial and LOESS
   (the `loess` preset) a tricube-weighted second-order polynomial.
 
-![LOWESS 21 and 7 points, Savitzky-Golay 7 and LOESS 7 compared]({{ "/assets/media/ml_preprocesses_separate/2-1-4-lowess-loess-vs-savitzky-golay.png" | relative_url }})
+[![LOWESS 21 and 7 points, Savitzky-Golay 7 and LOESS 7 compared]({{ "/assets/media/ml_preprocesses_separate/2-1-4-lowess-loess-vs-savitzky-golay.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-4-lowess-loess-vs-savitzky-golay.png" | relative_url }})
 
 - With 21 points LOWESS flattens and broadens the absorption features. With 7 points the features are
   kept, and the spectra are only smoothed.
@@ -272,7 +274,7 @@ The same select process as 2.1.1, set up for two comparisons:
 The labels are the preset names and the file names. The chosen filter is plotted against the input and
 saved directly; here `4` saves `1350-2500_10.lo7`. `0` saves nothing.
 
-![LOESS 7 applied]({{ "/assets/media/ml_preprocesses_separate/2-1-4-apply-loess-filter.png" | relative_url }})
+[![LOESS 7 applied]({{ "/assets/media/ml_preprocesses_separate/2-1-4-apply-loess-filter.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-4-apply-loess-filter.png" | relative_url }})
 
 suffix: `.lw<n_points>`, `.sg<window_length>` or `.lo<n_points>`, e.g. `.lw21`, `.lw7`, `.sg7`, `.lo7` (+ optional `#<name_extension>`)
 
@@ -314,7 +316,7 @@ name, and the second would not be computed ([Overwrite][overwrite]). `"name_exte
 `#12321` to the suffix and keeps them apart. The extension is 1–6 letters, digits or `-`
 ([Name extension][name_extension]).
 
-![Weighted moving average]({{ "/assets/media/ml_preprocesses_separate/2-1-5-moving-average-name-extension.png" | relative_url }})
+[![Weighted moving average]({{ "/assets/media/ml_preprocesses_separate/2-1-5-moving-average-name-extension.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-5-moving-average-name-extension.png" | relative_url }})
 
 ```
     Accept and save ma5#12321 result? [y/n]:
@@ -385,7 +387,7 @@ The example applies a 5-band moving average to 1350–1440 nm, Savitzky-Golay (w
 1450–2390 nm and gauss (sigma 2) to 2400–2500 nm. Together the regions cover the full range, so no band
 is dropped:
 
-![Multi-filter]({{ "/assets/media/ml_preprocesses_separate/2-1-6-multi-filter.png" | relative_url }})
+[![Multi-filter]({{ "/assets/media/ml_preprocesses_separate/2-1-6-multi-filter.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-1-6-multi-filter.png" | relative_url }})
 
 ```
     Accept and save mf result? [y/n]:

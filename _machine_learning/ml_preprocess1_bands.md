@@ -3,6 +3,8 @@ title: "ML Pre-processing 1: Band Reduction"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Reducing the number of spectral bands without the target indicator: discarding low-variance bands with a variance threshold, and merging similar neighbouring bands with Ward clustering."
 permalink: /machine_learning/ml_preprocess1/bands/
 author_profile: false
@@ -77,7 +79,7 @@ The minimum, median and maximum are printed:
     Band variance (minmax scaled): min <min>   median <median>   max <max>
 ```
 
-![Band variance, first plot]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-initial.png" | relative_url }})
+[![Band variance, first plot]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-initial.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-initial.png" | relative_url }})
 
 ```
     Variance threshold (0 = skip) [min <min>, max <max>]:
@@ -91,7 +93,7 @@ The minimum, median and maximum are printed:
 - `0`, or a value below the minimum, skips: nothing is saved.
 - A value at or above the maximum would discard every band, and is refused.
 
-![Band variance with a threshold]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-set.png" | relative_url }})
+[![Band variance with a threshold]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-set.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-5-1-variance-threshold-set.png" | relative_url }})
 
 Look at where the discarded bands lie before you accept. Bands next to the water absorption features
 (1400 and 1900 nm) are not necessarily noise: water absorption relates to clay content and organic matter,
@@ -184,7 +186,7 @@ interpreted and replayed.
 
 The tuning plot shows the MSE of every candidate, with the elbow marked (`elbow n_clusters = <n>`):
 
-![Ward tuning curve]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-tuning.png" | relative_url }})
+[![Ward tuning curve]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-tuning.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-tuning.png" | relative_url }})
 
 ```
     Number of clusters to save (0 = no clustering, Enter = <n>) [1-<bands − 1>]:
@@ -195,12 +197,12 @@ directly (no further y/n), e.g. as `1350-2500_10.wc40.parquet` for 40 clusters.
 
 Two more plots follow. The cluster means against the input (x-axis = cluster number):
 
-![Input spectra and Ward clusters]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-clusters.png" | relative_url }})
+[![Input spectra and Ward clusters]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-clusters.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-clusters.png" | relative_url }})
 
 And the clusters on the wavelength axis: every band replaced by its cluster mean, with the cluster borders as
 thin vertical lines:
 
-![Ward clusters on the wavelength axis]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-wavelength.png" | relative_url }})
+[![Ward clusters on the wavelength axis]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-wavelength.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_separate/2-5-2-ward-wavelength.png" | relative_url }})
 
 With `connectivity: true` the clusters are narrow where the spectra change fast, e.g. around the water
 absorption features, and wide in smooth regions. The absorption features are preserved with far fewer

@@ -3,6 +3,8 @@ title: "ML Pre-processing 2: Model the selections"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Comparing band selections and wavelet coefficients with regression_modeling: one regression block per dataframe, train/test, and how to read the result."
 permalink: /machine_learning/ml_preprocess2/model/
 author_profile: false
@@ -57,19 +59,19 @@ Each block gives one row of observed-versus-predicted plots, one per regressor, 
 box holds the test metrics and the number of training and test samples; all rows have the same test samples.
 The metrics are also printed per block.
 
-![All 115 bands (reference), c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-all-bands.png" | relative_url }})
+[![All 115 bands (reference), c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-all-bands.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-all-bands.png" | relative_url }})
 
-![Univariate selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-uv-c-org.png" | relative_url }})
+[![Univariate selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-uv-c-org.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-uv-c-org.png" | relative_url }})
 
-![Permutation selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-pms.png" | relative_url }})
+[![Permutation selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-pms.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-pms.png" | relative_url }})
 
-![RFE selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-rfe.png" | relative_url }})
+[![RFE selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-rfe.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-plsr-rfe.png" | relative_url }})
 
-![Tree-based selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-tree.png" | relative_url }})
+[![Tree-based selection, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-tree.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-c-org-tree.png" | relative_url }})
 
-![All 40 wavelet coefficients, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt.png" | relative_url }})
+[![All 40 wavelet coefficients, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt.png" | relative_url }})
 
-![RFE selection of 20 wavelet coefficients, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt-c-org-plsr-rfe.png" | relative_url }})
+[![RFE selection of 20 wavelet coefficients, c-org, train/test]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt-c-org-plsr-rfe.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/3-1-1-tt-wt-c-org-plsr-rfe.png" | relative_url }})
 
 
 ## Reading the result

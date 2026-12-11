@@ -3,6 +3,8 @@ title: "ML Modeling"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Training and evaluating regressors on AI4SoilHealth spectra and covariates with regression_modeling: how a run works, the notebook ml_model.ipynb, and every parameter with a link to the page that explains it."
 permalink: /machine_learning/ml_model/
 author_profile: false

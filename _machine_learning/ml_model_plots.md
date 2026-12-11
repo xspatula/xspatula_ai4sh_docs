@@ -3,6 +3,8 @@ title: "ML Modeling 3: Arrays and plot layouts"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Modeling many indicators or many regressors in one regression_modeling run, and plot layouts that compose the shown plots into grid figures: presets, the default rule, layout keys, partial and custom layout files."
 permalink: /machine_learning/ml_model/plots/
 author_profile: false
@@ -71,7 +73,7 @@ layout file `project_neospectra/plot_layout/scatter_kf_4-per-row.json`:
 
 With one regressor the indicators flow four per row, so the seven scatter plots fill two rows:
 
-![PLSR k-fold scatter plots of seven indicators]({{ "/assets/media/ml_model/3-1-1_all-indicators_plsr_kf5.png" | relative_url }})
+[![PLSR k-fold scatter plots of seven indicators]({{ "/assets/media/ml_model/3-1-1_all-indicators_plsr_kf5.png" | relative_url }})]({{ "/assets/media/ml_model/3-1-1_all-indicators_plsr_kf5.png" | relative_url }})
 
 The grid is saved as
 `plot/neospectra_10nm_olif_texture.snv.d1.mc_cv-soiltextureusda_grid/scatter_kf_4-per-row.png`. A figure like this
@@ -83,7 +85,7 @@ shows quickly which indicators the spectra predict at all, and which need more w
 the same as above with `"indicator_array": ["c-org"]` and `"regressor_array": ["randfor", "cubist", "mlp", "plsr"]`,
 and the same layout file. With several regressors the regressors of one indicator share a row:
 
-![Four regressors for c-org, k-fold]({{ "/assets/media/ml_model/3-2-1_many-regressors_c-org_kf5.png" | relative_url }})
+[![Four regressors for c-org, k-fold]({{ "/assets/media/ml_model/3-2-1_many-regressors_c-org_kf5.png" | relative_url }})]({{ "/assets/media/ml_model/3-2-1_many-regressors_c-org_kf5.png" | relative_url }})
 
 ## Plot layout
 

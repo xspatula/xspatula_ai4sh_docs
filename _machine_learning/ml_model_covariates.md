@@ -3,6 +3,8 @@ title: "ML Modeling 2.1: Covariates"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Covariates next to the spectra in regression_modeling: numeric covariates and classes such as soil texture, one-hot encoding, class grouping, standardisation, unseen classes, and models on covariates without spectra."
 permalink: /machine_learning/ml_model/covariates/
 author_profile: false
@@ -56,7 +58,7 @@ observation is imported ([Derived soil texture classes][obs_texture]).
 In the process file, soil texture is grouped into coarse, medium and fine. Both evaluation modes run, so every indicator and regressor gives a
 train/test and a k-fold panel:
 
-![OLS and random forest with texture on raw spectra]({{ "/assets/media/ml_model/2-1-1_texture_raw_tt-kf5.png" | relative_url }})
+[![OLS and random forest with texture on raw spectra]({{ "/assets/media/ml_model/2-1-1_texture_raw_tt-kf5.png" | relative_url }})]({{ "/assets/media/ml_model/2-1-1_texture_raw_tt-kf5.png" | relative_url }})
 
 On the raw spectra OLS overfits as in [cell 1.1.1][ml_model_pp]; random forest copes better. The k-fold results
 are lower than train/test: they score every sample, including the difficult ones a single test set may miss.
@@ -66,7 +68,7 @@ are lower than train/test: they score every sample, including the difficult ones
 **Process file**: `project_neospectra/process/ml_model/regression_modeling_texture_pre-processed_tt+kf5.json`,
 has the same model settings as the model above, but reads another dataframe with outlier-cleaned indicators and spectra pre-processing (SNV, first derivative, meancentring and 5 PCA components).
 
-![OLS and random forest with texture on pre-processed spectra]({{ "/assets/media/ml_model/2-1-2_texture_pre-processed_tt-kf5.png" | relative_url }})
+[![OLS and random forest with texture on pre-processed spectra]({{ "/assets/media/ml_model/2-1-2_texture_pre-processed_tt-kf5.png" | relative_url }})]({{ "/assets/media/ml_model/2-1-2_texture_pre-processed_tt-kf5.png" | relative_url }})
 
 Pre-processing improves both regressors far more than the covariate does. To see what the covariate adds,
 compare a model with covariates against a model of the **same** dataframe with `covariate_array` empty (cells

@@ -3,6 +3,8 @@ title: "ML Modeling 4: Feature importance"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Feature importance and permutation importance of regression models: what each regressor offers, train/test and k-fold permutation, importance_only for mapping importance without testing the models, PCA components, spectral bands and covariates, and importance next to the model results."
 permalink: /machine_learning/ml_model/importance/
 author_profile: false
@@ -132,7 +134,7 @@ With five components a feature importance panel needs no extra width (`importanc
 `max_permutation_bars: 5` shows every component (the default is 6, so set it to at least the number of
 components). Each indicator gets one row: feature and permutation importance of `ols`, then of `huber`.
 
-![Importance of five PCA components for OLS and Huber]({{ "/assets/media/ml_model/4-1-1_importance_pca5_tt.png" | relative_url }})
+[![Importance of five PCA components for OLS and Huber]({{ "/assets/media/ml_model/4-1-1_importance_pca5_tt.png" | relative_url }})]({{ "/assets/media/ml_model/4-1-1_importance_pca5_tt.png" | relative_url }})
 
 The absolute coefficient depends on the scale of the component: the first components have the largest
 variance, so a small coefficient can carry much of the prediction. Permutation importance does not depend on the
@@ -156,11 +158,11 @@ with the scatter column left out (`importance_only` makes no scatter plots). Eac
 over the spectrum (2 units wide, the texture classes in a panel of their own) and the 6 most important features by
 permutation:
 
-![Band importance for c-org]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_c-org.png" | relative_url }})
+[![Band importance for c-org]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_c-org.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_c-org.png" | relative_url }})
 
-![Band importance for n-tot]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_n-tot.png" | relative_url }})
+[![Band importance for n-tot]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_n-tot.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_n-tot.png" | relative_url }})
 
-![Band importance for clay]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_clay.png" | relative_url }})
+[![Band importance for clay]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_clay.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-1_importance_randfor-plsr_clay.png" | relative_url }})
 
 The two regressors measure importance differently, so compare the regions, not the values. Bands that are
 important in both, and among the top permutation features, are the robust ones.
@@ -183,7 +185,7 @@ The file changes one key of the preset `importance`: the permutation panels show
 instead of 6 ([Layout files][ml_model_layout_files]). Cubist is left out: it has neither kind of importance.
 MLP has no feature importance, so its row has only the permutation panel.
 
-![Band importance of four regressors for c-org]({{ "/assets/media/ml_model/4-2-2_importance_c-org_all-regressors.png" | relative_url }})
+[![Band importance of four regressors for c-org]({{ "/assets/media/ml_model/4-2-2_importance_c-org_all-regressors.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-2_importance_c-org_all-regressors.png" | relative_url }})
 
 ## Importance next to the model results
 
@@ -244,13 +246,13 @@ of a row in the order wanted:
 A row is 4 units wide (importance 2, permutation 1, scatter 1); `draw: run` draws one grid for both indicators at
 the end.
 
-![Random forest with texture: importance, permutation and k-fold scatter]({{ "/assets/media/ml_model/4-2-3_importance-scatter_randfor_texture.png" | relative_url }})
+[![Random forest with texture: importance, permutation and k-fold scatter]({{ "/assets/media/ml_model/4-2-3_importance-scatter_randfor_texture.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-3_importance-scatter_randfor_texture.png" | relative_url }})
 
 Cell 4.2.4 runs the same without the covariate
 (`regression_modeling_randfor_spectra_importance+scatter_snv-d1-mc_kf5.json`, no `covariate_array` and
 `class_grouping`):
 
-![Random forest without texture: importance, permutation and k-fold scatter]({{ "/assets/media/ml_model/4-2-4_importance-scatter_randfor_spectra.png" | relative_url }})
+[![Random forest without texture: importance, permutation and k-fold scatter]({{ "/assets/media/ml_model/4-2-4_importance-scatter_randfor_spectra.png" | relative_url }})]({{ "/assets/media/ml_model/4-2-4_importance-scatter_randfor_spectra.png" | relative_url }})
 
 Comparing the two shows what the covariate adds on the same samples: its share of the feature importance, whether
 a texture class reaches the top permutation features, and the change in the k-fold metrics. A covariate that adds

@@ -3,6 +3,8 @@ title: "ML Pre-processing 2: Band selection"
 layout: single
 sidebar:
   nav: "machine_learning"
+  nav2: "projects"
+  nav2_title: "Projects"
 excerpt: "Supervised band selection on compiled dataframes: univariate F-test (SelectKBest), permutation importance, recursive feature elimination with and without cross-validation (RFE, RFECV) and tree-based importance; parameters, plots and the number of bands kept."
 permalink: /machine_learning/ml_preprocess2/selection/
 author_profile: false
@@ -79,9 +81,9 @@ under the input panel mark kept (green) and discarded (red) bands; `valid` is th
 with a value for the indicator. The lines break where bands are left out, so each run of neighbouring bands
 shows as its own segment.
 
-![Univariate selection of 30 bands for c-org]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-c-org.png" | relative_url }})
+[![Univariate selection of 30 bands for c-org]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-c-org.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-c-org.png" | relative_url }})
 
-![Univariate selection of 30 bands for n-tot]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-n-tot.png" | relative_url }})
+[![Univariate selection of 30 bands for n-tot]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-n-tot.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-1-1-univariate-n-tot.png" | relative_url }})
 
 The two indicators keep largely the same regions: organic carbon and total nitrogen are related in soil.
 
@@ -164,20 +166,20 @@ With `n_features` set, the top bands are saved without asking. With `save: true`
 Three selections of 30 bands for c-org: `.c-org-plsr-pms`, `.c-org-plsr-rfe` and `.c-org-tree`. The
 plots show the 30 kept bands, the most important at the top.
 
-![Permutation importance, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-permutation-c-org-plsr.png" | relative_url }})
+[![Permutation importance, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-permutation-c-org-plsr.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-permutation-c-org-plsr.png" | relative_url }})
 
 Permutation importance is noisy on a small dataset: the standard deviation is often larger than the mean, and
 the order of the lower bands changes with the folds. More `permutation_repeats` and `folds` steady it, at the
 cost of time.
 
-![RFE ranking, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-rfe-c-org-plsr.png" | relative_url }})
+[![RFE ranking, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-rfe-c-org-plsr.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-rfe-c-org-plsr.png" | relative_url }})
 
 The RFE score is the number of elimination rounds a band survived. RFE removes bands until one is left, so with
 `step` 1 the 115 bands get the scores 1 to 115: the last band left scores highest. Bands still in the model at
 the end get a fraction (0–0.99) from the final regressor's |coefficient| or importance, which orders them. The
 score is an order, not a size: a bar twice as long does not mean a band twice as important.
 
-![Tree-based importance, c-org]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-tree-c-org.png" | relative_url }})
+[![Tree-based importance, c-org]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-tree-c-org.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-1-tree-c-org.png" | relative_url }})
 
 The three selectors agree only partly on the bands. They measure different things, and correlated bands can
 stand in for each other. Bands high in all three are the robust ones; which selection predicts best is decided
@@ -202,16 +204,16 @@ Each selection gives two plots. The bar plot ranks the bands as in 1.2.1, but wi
 few rounds: all bands RFECV keeps survived every round and are ordered by the fraction from the final
 regressor.
 
-![RFECV ranking, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-plsr.png" | relative_url }})
+[![RFECV ranking, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-plsr.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-plsr.png" | relative_url }})
 
 The curve shows the cross-validated r² (mean ± standard deviation of the folds) against the number of bands, with
 the chosen number marked (saved as `plot/selection_plot/<name>_rfecv.png`):
 
-![RFECV curve, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-plsr.png" | relative_url }})
+[![RFECV curve, c-org, plsr]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-plsr.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-plsr.png" | relative_url }})
 
-![RFECV ranking, c-org, random forest]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-randfor.png" | relative_url }})
+[![RFECV ranking, c-org, random forest]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-randfor.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-c-org-randfor.png" | relative_url }})
 
-![RFECV curve, c-org, random forest]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-randfor.png" | relative_url }})
+[![RFECV curve, c-org, random forest]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-randfor.png" | relative_url }})]({{ "/assets/media/ml_preprocesses_compiled/1-2-2-rfecv-curve-c-org-randfor.png" | relative_url }})
 
 Read the curve, not only the marked maximum. A flat curve means many band numbers predict about equally well,
 and a broad band of ± one standard deviation means the folds disagree: RFECV then picks the maximum of a noisy
