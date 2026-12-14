@@ -16,7 +16,7 @@ last_modified_at: 2026-12-14 08:00:00 +0100
 
 Soil enzymes drive the breakdown of organic matter and the release of nutrients (nitrogen, phosphorus, carbon) that plants and microbes can use. Measuring enzymatic activity therefore tells you how biologically "active" a soil is. Traditionally, such assays are expensive and done in a laboratory.
 
-[Digit Soil](https://www.digit-soil.com), a Swiss start-up (Schlieren, Zürich) and partner in AI4SH, has developed a rapid, laboratory-independent method: the **Soil Enzymatic Activity Reader (SEAR)**. The instrument itself is called **BOB**. A small reaction plate is pressed onto a fresh soil sample, the plate is placed in the reader, and after about 40 minutes the reader reports the activity of five enzyme groups. The system is simple enough to be used in the field, by farmers, advisers or citizen scientists.
+[Digit Soil](https://www.digit-soil.com), a Swiss start-up (Schlieren, Zürich) and partner in AI4SH, has developed a rapid, laboratory-independent method: the **Soil Enzymatic Activity Reader (SEAR)**. The version of the instrument used within AI4SH is called BOB. A small reaction plate is pressed onto a fresh soil sample, the plate is placed in the reader, and after about 40 minutes the reader reports the activity of five enzyme groups. The system is simple enough to be used in the field, by farmers, advisers or citizen scientists.
 
 The five enzymes (or enzyme groups) analysed:
 
