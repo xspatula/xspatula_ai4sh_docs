@@ -5,12 +5,56 @@ sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Comparing Digit Soil enzymatic activity readers (BOB) by instrument serial nr, to look for instrument bias: data flow, notebook and the confounding of instrument with site."
+excerpt: "Digit Soil and the SEAR method for soil enzymatic activity, the five enzymes analysed, and the comparison of the enzymatic activity readers (BOB) by instrument serial nr to look for instrument bias."
 permalink: /project_digit_soil/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-14 08:00:00 +0100
 ---
+
+## Digit Soil and the SEAR method
+
+Soil enzymes drive the breakdown of organic matter and the release of nutrients (nitrogen, phosphorus, carbon) that plants and microbes can use. Measuring enzymatic activity therefore tells you how biologically "active" a soil is. Traditionally, such assays are expensive and done in a laboratory.
+
+[Digit Soil](https://www.digit-soil.com), a Swiss start-up (Schlieren, Zürich) and partner in AI4SH, has developed a rapid, laboratory-independent method: the **Soil Enzymatic Activity Reader (SEAR)**. The instrument itself is called **BOB**. A small reaction plate is pressed onto a fresh soil sample, the plate is placed in the reader, and after about 40 minutes the reader reports the activity of five enzyme groups. The system is simple enough to be used in the field, by farmers, advisers or citizen scientists.
+
+The five enzymes (or enzyme groups) analysed:
+
+| Abbreviation | Enzyme | What it does in the soil |
+|---|---|---|
+| GLA | β-glucosaminidase (chitinase) | breaks down chitin (fungal cell walls, insect shells) → nitrogen and carbon |
+| GLS | β-glucosidase | breaks down cellulose fragments (sugars) → carbon |
+| PHO | phosphatase (phosphomonoesterase) | releases phosphate from organic compounds → phosphorus |
+| XYL | β-xylosidase | breaks down hemicellulose (xylans) → carbon |
+| LEU | leucine aminopeptidase | breaks down proteins and peptides → nitrogen |
+
+Activity is reported as the rate at which the enzymes convert a substrate, in pmol min<sup>-1</sup>. In the AI4SH database the indicators are named `gla activity rate`, `gls activity rate`, `pho activity rate`, `xyl activity rate` and `leu activity rate`. Values below the detection limit are recorded as `<DL` (see [Insert Digit Soil data][insert_digitsoil]).
+
+{% capture notice-1 %}
+#### Method details
+
+Extracellular enzymatic activity of the 5 enzyme groups is measured with the SEAR (Digit Soil, Zürich, Switzerland). The measurement is based on the reaction of soil enzymes with enzyme-specific fluorogenic substrates. When an enzyme cleaves its substrate, a fluorescent product is released: 4-methylumbelliferone (MUF) or 7-amino-4-methylcoumarin (AMC). The reader excites the plate with UV light and a digital camera records the fluorescence. The increase in fluorescence over time (a 40 minute period) gives the rate of enzymatic activity for the given time period and soil sample surface. Each membrane (reaction plate) contains MUF and AMC standards that calibrate the measurement.
+
+Each reaction plate has 5 x 5 = 25 wells: 15 for the enzymes (three technical replicates for each of the five enzymes) and 10 for blanks (null) and the MUF/AMC reference standards. The reported activity is the mean of the three replicates (n = 3).
+
+| Substrate abbreviation | Substrate (full chemical name) | Reaction product | Target enzyme group | Equivalent natural substrate |
+|---|---|---|---|---|
+| MU-NAG | 4-Methylumbelliferyl N-acetyl-β-D-glucosaminide (CAS 37067-30-4) | MUF | β-glucosaminidase (GLA) | hydrolysis of chitin |
+| MU-GLU | 4-Methylumbelliferyl β-D-glucopyranoside (CAS 18997-57-4) | MUF | β-glucosidase (GLS) | β-D-glucosides and oligosaccharides |
+| MU-PHO | 4-Methylumbelliferyl phosphate (CAS 3368-04-5) | MUF | phosphatases (phosphomonoesterases) (PHO) | compounds with phosphate monoester |
+| MU-XYL | 4-Methylumbelliferyl β-D-xylopyranoside (CAS 6734-33-4) | MUF | β-xylosidase (XYL) | hydrolysis of hemicellulose (β-D-xylans and xylobiose) |
+| AM-LEU | L-Leucine-7-amido-4-methylcoumarin hydrochloride | AMC | leucine aminopeptidase (LEU) | hydrolysis of leucine at the N-terminus of polypeptides and proteins |
+
+**Sample handling.** The enzymes are measured in fresh soil: analysed in the field, or stored cold (4°C) and transported for at most a few days. For gr-zazari 2025, for example, the samples were stored at 4°C, sieved to 4 mm and measured at 23-24°C.
+
+**Reference.** Fetzer, J., Meller, S., Iven, H., Baur, D., García Rivera, P., Meller, A. & Luster, J. (2025). Novel, laboratory-independent device to measure extracellular enzymatic activity in soils. *Frontiers in Environmental Science*, 13, 1663635. [doi:10.3389/fenvs.2025.1663635](https://doi.org/10.3389/fenvs.2025.1663635)
+
+An earlier description of the method and the AI4SH data format: [Enzymatic activity](https://ai4sh.github.io/in-situ_data_docs/docs/in-situ_methods/digitsoil/) in the AI4SH in-situ data docs.
+{% endcapture %}
+
+<div class="notice">{{ notice-1 | markdownify }}</div>
+
+## Instrument bias
 
 Project Digit Soil compares the Digit Soil enzymatic activity readers (BOB) by instrument serial nr, to look for instrument bias. Eleven readers, `bob-01` … `bob-11`, were used across the AI4SH pilot sites. Each reading carries the serial nr of the instrument that made it, so the activity rates of the five enzymes can be plotted per instrument. Each step is run twice, on all values and on only the "good" values (above the detection limit and not uncertain), to see how much the screening changes the picture.
 
@@ -34,7 +78,7 @@ Observations per site and instrument (the selection described below, 300 observa
 
 The sites suited for comparing instruments are fi-jokioinen (6 readers), gr-zazari (7), se-loennstorp (5) and dk-foulum (4); gr-ktima-gerovassiliou has two. `bob-10` is registered but not used.
 
-## Data flow
+### Data flow
 
 ```
 AI4SH_SEAR_tg_bob-id.xlsx          one row per sample, with the serial nr of the reader
@@ -45,11 +89,11 @@ AI4SH_SEAR_tg_bob-id.xlsx          one row per sample, with the serial nr of the
   → plot_group_scatter             coloured and marked by serial nr, one figure per selection
 ```
 
-## Prerequisites
+### Prerequisites
 
 The Digit Soil data is loaded as described on [Insert Digit Soil data][insert_digitsoil], with the instrument serial nrs, the detection limits (so that `<DL` recordings are stored and flagged `below_dl`) and `absolute` (negative recordings stored as absolute values, flagged `uncertain`).
 
-## Project folder and notebook
+### Project folder and notebook
 
 ```
 xspatula_ai4sh/ai4sh/project_digit_soil/
@@ -72,7 +116,7 @@ The notebook `instrument_bias.ipynb` has an init cell, the cell `scheme_file = '
 
 Each run cell starts with the line `#%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip a cell, e.g. the selection once the Parquet file exists. For another site, edit `observation_log_array` in both blocks of `plot_bob_serial_loennstorp.json` (or a copy of it).
 
-## Two sets per cell: all and good
+### Two sets per cell: all and good
 
 A job file's `"process"` list can hold several process blocks, run in order. The project uses this to compare a full and a screened dataset without doubling the notebook: block 1 works on all values, block 2 on the good values only. The select job file:
 
@@ -132,7 +176,7 @@ For leu, most values are gone in the good set (300 → 41):
 
 [![Strip plot, good values]({{ "/assets/media/project_digit_soil/bob_strip_serial_all_good.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_strip_serial_all_good.png" | relative_url }})
 
-## Generic processes
+### Generic processes
 
 Both processes are generic: `select_observations` works for any provision with numeric indicators, and `plot_group_scatter` also compares observation logs, sampling logs, campaigns or datasets.
 
