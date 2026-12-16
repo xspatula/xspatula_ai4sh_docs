@@ -8,20 +8,18 @@ excerpt: "Cell 3.2.7 of insert_ai4sh_data.ipynb inserts the soil cylinder observ
 permalink: /observation/insert_soil_cylinder/
 author_profile: false
 date: 2026-12-11 08:00:00 +0100
-last_modified_at: 2026-12-14 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 Cell **3.2.7 Load soil cylinder observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads the results of undisturbed soil samples taken in the field with a cylinder of known volume. The cylinder is dried at 105 °C and weighed: the weight loss divided by the volume gives the volumetric water content, the dry weight divided by the volume the bulk density, and the porosity is calculated from the bulk density with a mineral density of 2.65 g·cm⁻³.
 
 The cell follows the common pattern of block 3.2 — an observation log, then one row of indicator values per sample. See [Load observation data][observation].
 
-**Not yet run:** the soil cylinder data is not in the database yet. See [Checks before the first run](#checks-before-the-first-run).
-{: .notice--warning}
-
 ## Prerequisites
 
 - [Load sample data] (cell 3.1) must be complete.
 - The provision `soil cylinder bulk density and volumetric water content` (alias `soil cylinder`, tag `soil-cylinder`, method tier `field`), its three provision indicators and their analysis methods must exist from [Load utility data] (block 1).
+- The porosity indicator was added on 2026-12-16: the analysis method `soil cylinder porosity` (`analysis_method.xlsx`) and the provision indicator `soil cylinder` / `porosity` / `volume percent` (`provision_indicator.xlsx`). In a database loaded before that date, run the observation utility cells of block 1 again before cell 3.2.7; otherwise the `@porosity` column has no provision indicator.
 
 ## Notebook cell
 
@@ -67,7 +65,7 @@ if structured_process_D is not None:
 
 ## Source files
 
-Source directory: `./ai4sh/import_data/soil_cylinder/excel/`. The per-site files (`AI4SH_Bulkdensity_<site>.xlsx`, `.ods`, `.csv`) and `AI4SH_Bulkdensity_all_results.xlsx` are the delivered results; only the two files below are loaded.
+Source directory: `./ai4sh/import_data/soil_cylinder/excel/`. The folder is in `.gitignore` (as for the other import folders), so the source files are not in the repo: place them in `excel/` before running the cell. The staging folder `insert_process/staging/` is also ignored. The per-site files (`AI4SH_Bulkdensity_<site>.xlsx`, `.ods`, `.csv`) and `AI4SH_Bulkdensity_all_results.xlsx` are the delivered results; only the two files below are loaded.
 
 **`AI4SH_observation_log_bulk-density+sm.xlsx`** — 12 rows, one per sampling log (twelve pilot sites, 2023–2025, including fr-estrees-mons and ch-lens). Columns:
 
@@ -81,7 +79,7 @@ Source directory: `./ai4sh/import_data/soil_cylinder/excel/`. The per-site files
 
 There are no sample handling columns, so preparation, preservation, storage and transportation default to `none` and the observation log name has no preparation part.
 
-**`AI4SH_Bulkdensity_all_results_tg.xlsx`** — 397 rows, one per sample, over 12 observation logs (fi-jokioinen 93, gr-zazari 70, nl-boermarke-zeijen 56, se-loennstorp 43, gr-ktima-gerovassiliou 28, gb-eng-woodoaks 27, hr-neretva 24, fr-estrees-mons 22, es-arkaute 12, dk-foulum 11, gb-wls-plynlimon 10, ch-lens 1). Columns:
+**`AI4SH_Bulkdensity_all_results_tg.xlsx`** — 397 rows, one per sample, over 12 observation logs (fi-jokioinen 94, gr-zazari 70, nl-boermarke-zeijen 56, se-loennstorp 42, gr-ktima-gerovassiliou 28, gb-eng-woodoaks 27, hr-neretva 24, fr-estrees-mons 22, es-arkaute 12, dk-foulum 11, gb-wls-plynlimon 10, ch-lens 1). Columns:
 
 | Column | Description |
 |---|---|
@@ -101,17 +99,34 @@ There is no `observed_at` column.
 
 The indicator, unit and analysis method of each `@` column come from `provision_indicator.xlsx` (block 1); the Excel file only carries the values. Each sample becomes one row in `observation.observation` and up to three rows in `observation.observation_measurement`.
 
-## Checks before the first run
+## Data notes
 
-Checked against the database on 2026-12-14 (not by running the cell):
+The data was imported on 2026-12-16. Stored in the database: **396 observations and 1147 values**, i.e. the 397 rows of the observation file minus the ch-lens row, with 3 values per observation minus 41 empty water contents.
 
-- The provision, its three provision indicators and all 12 sampling logs exist.
-- Water content and porosity are in volume percent (0–100), as the provision unit. 41 water contents are empty and are skipped.
-- Sample names are lower-cased at insert, so `191-C5@0-20` finds `191-c5@0-20`.
-- The cylinders were taken at other depths than the soil samples (e.g. 0–5 cm at gb-wls-plynlimon, 8–12 cm at dk-foulum). They are linked to the soil sample of the same point at 0–20 cm.
-- `lens@0-20` (ch-lens) has no sample: the ch-lens samples are `lens@0-5`, `lens@5-10`, `lens@10-20` and deeper. That row is skipped unless a matching sample is added.
+| Sampling log | Observations |
+|---|---|
+| ch-lens 2025 | 0 (skipped, see below) |
+| dk-foulum 2024 | 11 |
+| es-arkaute 2024 | 12 |
+| fi-jokioinen 2024 | 94 |
+| fr-estrees-mons 2025 | 22 |
+| gb-eng-woodoaks 2025 | 27 |
+| gb-wls-plynlimon 2025 | 10 |
+| gr-ktima-gerovassiliou 2023 | 28 |
+| gr-zazari 2025 | 70 |
+| hr-neretva 2024 | 24 |
+| nl-boermarke-zeijen 2025 | 56 |
+| se-loennstorp 2024 | 42 |
 
-Bulk densities below 0.5 g·ml⁻¹ (gb-wls-plynlimon 0–5 cm, nl-boermarke-zeijen 20–50 cm) fit organic or peaty soils. Porosity from a mineral density of 2.65 g·cm⁻³ overestimates the porosity of such soils.
+- **Missing water content.** No water content was delivered for es-arkaute (all 12 samples), gr-ktima-gerovassiliou (all 28) and one dk-foulum sample. Bulk density and porosity are stored for these samples.
+- **Sample depth.** The cylinders were taken at other depths than the soil samples (e.g. 8–12 cm at dk-foulum). They are linked to the soil sample of the same point, mostly at 0–20 cm.
+- **ch-lens.** `lens@0-20` has no sample in the database (the ch-lens samples are `lens@0-5`, `lens@5-10`, `lens@10-20` and deeper), so the row is skipped.
+- **Under inquiry.** Two dk-foulum samples have a volumetric water content above their porosity: `307-c5@0-20` (water 72.2 %, porosity 54.0 %) and `256-c5@0-20` (water 56.3 %, porosity 41.9 %). The data provider has been asked; the values are stored as delivered.
+- **Organic soils.** Nine of the ten gb-wls-plynlimon samples (all `@0-20`) have bulk densities of 0.10–0.47 g·ml⁻¹, and six of the 28 nl-boermarke-zeijen samples at 20–50 cm have 0.23–0.67 g·ml⁻¹. These fit organic or peaty soils. The porosity of these samples, calculated with a mineral density of 2.65 g·cm⁻³, is 75–96 %, which overestimates the porosity of organic soil. The values are kept as stored.
+
+## Checking the stored values
+
+To check what is stored for a sample, use [search_sample_observations][search_sample_observations] (Project DB CRUD). Its example, `57@20-50` and `58@20-50` at gr-zazari, lists the soil cylinder values of two samples.
 
 ## Two-step route
 
@@ -123,3 +138,4 @@ The two-step route (translate, then manage) works as described for Agrolab on [T
 [Load sample data]: {{ site.baseurl }}/sample/
 [Load utility data]: {{ site.baseurl }}/utility/
 [all_data]: {{ site.baseurl }}/all_data/
+[search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
