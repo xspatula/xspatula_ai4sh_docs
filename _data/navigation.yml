@@ -241,6 +241,8 @@ projects:
         url: /machine_learning/
       - title: "Project Digit Soil"
         url: /project_digit_soil/
+      - title: "Project DB CRUD"
+        url: /project_db_crud/
   - title: Shared processes
     children:
       - title: "Select data"
@@ -265,6 +267,16 @@ project_digit_soil:
         url: /project_digit_soil/select_observations/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
+
+project_db_crud:
+  - title: Project DB CRUD
+    children:
+      - title: "Introduction"
+        url: /project_db_crud/
+  - title: Search (read)
+    children:
+      - title: "Search sample observations"
+        url: /project_db_crud/search_sample_observations/
 
 machine_learning:
   - title: Project NeoSpectra
@@ -347,6 +359,6 @@ main:
     description: "Loading AI4SoilHealth data into the database"
   - title: "Projects"
     url: /projects/
-    description: "Projects built on the AI4SoilHealth database: NeoSpectra soil spectroscopy ML, Digit Soil instrument comparison"
+    description: "Projects built on the AI4SoilHealth database: NeoSpectra soil spectroscopy ML, Digit Soil instrument comparison, DB CRUD examples"
   - title: "About"
     url: https://xspatula.github.io/about/
