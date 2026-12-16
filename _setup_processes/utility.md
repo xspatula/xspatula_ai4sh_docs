@@ -7,7 +7,7 @@ excerpt: "Utility schema processes register operations for managing foreign key 
 permalink: /setup_process/utility/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-10-01 08:00:00 +0200
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 The utility process files register operations for managing reference data in the `utility` schema. The two processes registered here give authorised users the ability to manage foreign key definitions and territory records — both of which underpin referential integrity and geographic attribution across the whole database.
@@ -31,7 +31,7 @@ Every tabular import — single-step `insert_tabular_data` or two-step translate
 
 ### A single table with a foreign key
 
-`organisation.xlsx` loaded with `manage_organisation` (see [Community processes][setup_process_community]). The territory is given by **name** in a column called `territory_id__territory_name`. The part before `__` is the target column; the framework confirms that the name exists in the referenced table and writes its `id` instead. This is also where `manage_foreign_key` comes in: when a column name does not match a table (e.g. `src_unit_id` and `dst_unit_id` in `unit_translate` → `unit`), the lookup is defined in `utility.foreign_key`.
+`organisation.xlsx` loaded with `manage_organisation` (see [Community processes][setup_process_community]). The territory is given by **name** in a column called `territory_id__territory_name`. The part before `__` is the target column; the framework confirms that the name exists in the referenced table and writes its `id` instead. When the prefix is not a table but holds a role, the table is taken from the suffix (since 2026-12-16): `dst_unit_id__unit_name` or `bulk_density_unit_id__unit_name` → `unit`. Only when neither the prefix nor the suffix names a table does `manage_foreign_key` come in: the lookup is then defined in `utility.foreign_key`. See [How the target table is found][setup_db_fk].
 
 [![Excel columns to community.organisation with a foreign key lookup]({{ "/assets/media/process_mapping/organisation.png" | relative_url }})]({{ "/assets/media/process_mapping/organisation.png" | relative_url }})
 
@@ -74,3 +74,4 @@ Both processes require a minimum user stratum of 5. This is the highest operatio
 
 [setup_process_community]: {{ site.baseurl }}/setup_process/community/
 [setup_process_observation_manage]: {{ site.baseurl }}/setup_process/observation/#manage_observation_log-and-manage_observation
+[setup_db_fk]: {{ site.baseurl }}/setup_db/utility/#how-the-target-table-is-found

@@ -7,7 +7,7 @@ excerpt: "Datasets, campaigns, sampling logs, provisions and observation logs ca
 permalink: /setup_process/auto_naming/
 author_profile: false
 date: 2026-10-11 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 This page summarises automatic naming (`auto_name`) as it applies to AI4SH. The rules are shared with all Xspatula projects and are described in full in the core documentation, [Automatic naming and tags][core_auto_naming]. Each section below links to the matching part of that page.
@@ -107,9 +107,9 @@ The `auto_name` block sits on the parameter in the process definition (`sampling
 
 The format string must be in single quotes. Arguments named `<table>_id__<table>_<column>` return that column of the record given by `<table>_id__<table>_name`; any other argument (here `datetime_tag`) is taken from the process parameters as given. An argument ending in `?` is optional. ([Full description][core_concat_arguments])
 
-## Slakes, aggregate app and Beerkan observations
+## Slakes and aggregate app observations
 
-The app-based observation processes do not compose a new name; with `observation_log_id__observation_log_name` left as `auto` they use auto naming to **find** the observation log for each row. All three use the same concat, which mirrors the observation log tag without the rescan nr:
+The app-based observation processes do not compose a new name; with `observation_log_id__observation_log_name` left as `auto` they use auto naming to **find** the observation log for each row. Both use the same concat, which mirrors the observation log tag without the rescan nr:
 
 ```
 '%s@%s.%s' %(sampling_log_id__sampling_log_tag, provision_id__provision_tag, preparation_id__preparation_alias?)
@@ -120,7 +120,6 @@ The app-based observation processes do not compose a new name; with `observation
 |---|---|---|---|
 | `manage_app_aggregate_stability_observation` | `slakes_v10_sql.json` | `slakes` | `<sampling log tag>@slakes` |
 | `manage_aggregate_app_observation` | `aggregate_app_observation_v10_sql.json` | `slakes` | `<sampling log tag>@slakes` |
-| `manage_beerkan_observation` | `beerkan_infiltration_v10_sql.json` | `beerkan estimation of soil hydraulic properties` | `<sampling log tag>@best-infiltration` |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
@@ -131,7 +130,9 @@ The app-based observation processes do not compose a new name; with `observation
 
 The composed value is looked up as name, tag or alias of an existing observation log.
 
-The AI4SH loading notebook does not use these three processes. Aggregate stability and Beerkan infiltration are loaded with `manage_observation`, with the observation log named in the Excel file (see [Insert aggregate stability data][insert_aggstab] and [Insert BEST infiltration data][insert_best]).
+The AI4SH loading notebook does not use these two processes. Aggregate stability is loaded with `manage_observation`, with the observation log named in the Excel file (see [Insert aggregate stability data][insert_aggstab]).
+
+`manage_beerkan_observation` (raw Beerkan infiltration) has no `auto` lookup since 2026-12-16: the observation log is given by name or tag in `observation_log_id__observation_log_name`, see [Insert Beerkan raw infiltration data][insert_beerkan].
 {: .notice--info}
 
 ## Reserved separators and the geolocation exception
@@ -156,7 +157,7 @@ separator_exempt_D = {'manage_geolocation': ['name']}
 
 - **A parent can be given by its name, tag or alias.** `dataset_id__dataset_name` accepts any of the three; the concat still returns the column it asks for. ([Record lookup][core_record_lookup])
 - **Ambiguous names.** If a name matches more than one record (e.g. the same campaign name in two datasets), give the tag instead, or add the parent parameter to the call. A tag always resolves to one record. ([Record lookup][core_record_lookup])
-- **Load order.** Parents must exist, with tags, before children are auto named: dataset → campaign → sampling_log → observation_log → slakes / aggregate app / Beerkan observations. Provisions must be registered before the observation logs that use them. ([Requirements][core_requirements])
+- **Load order.** Parents must exist, with tags, before children are auto named: dataset → campaign → sampling_log → observation_log → slakes / aggregate app observations. Provisions must be registered before the observation logs that use them. ([Requirements][core_requirements])
 - **Errors stop the process.** Every failed lookup logs an `❌ ERROR auto_name: ...` message and nothing is written. The core page lists each message with its fix. ([Errors][core_errors])
 
 ## Full description
@@ -182,4 +183,5 @@ separator_exempt_D = {'manage_geolocation': ['name']}
 [core_requirements]: https://xspatula.github.io/xspatula_core_docs/setup_processes/auto_naming/#requirements
 [insert_aggstab]: {{ site.baseurl }}/observation/insert_aggregate_stability/
 [insert_best]: {{ site.baseurl }}/observation/insert_best_infiltration/
+[insert_beerkan]: {{ site.baseurl }}/observation/insert_beerkan_infiltration/
 [setup_process_schema_conventions]: {{ site.baseurl }}/setup_process/schema_conventions/

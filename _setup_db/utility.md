@@ -7,7 +7,7 @@ excerpt: "The utility schema holds general support tables used across the entire
 permalink: /setup_db/utility/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-03-31 08:00:00 +0200
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 The `utility` schema holds general support tables shared across the entire database. It is one of the default Xspatula framework schemas and must be populated before the `community` schema, because the `community.user` table references `utility.territory`.
@@ -55,7 +55,17 @@ For example, to find the foreign key for the column _dataset_id_, the parameter:
 
 will search the table _dataset_ column _name_ (and _alias_ for tables with an alias column) for the value _AI4SH_ and return the _id_ of that records, and the _id_ will be used as the foreign key. This syntax is not possible to use in all cases, for instance when a process requires more than one foreign key from the same destination table.
 
-The `foreign_key` table holds information on which schema, table and column to use for searching foreign keys that can not be resolved with the default syntax. Most foreign keys are constructed such that the name of the parameter reveals the foreign key to look for, but there are exceptions. For these exceptions, the python scripts looks for the correct foreign key in the utility.foreign_key table.
+#### How the target table is found
+
+`_Check_get_foreign_key` (`src/postgres/pg_common.py`) finds the table of a key `<x>_id__<y>` in three steps (since 2026-12-16):
+
+1. **From the prefix**: `observation_log_id__observation_log_name` → table `observation_log`.
+2. **From the suffix**, when the prefix holds a role and is not a table: `dst_unit_id__unit_name`, `bulk_density_unit_id__unit_name`, `ring_diameter_unit_id__unit_name` → table `unit`; `parent_landuse_id__landuse_alias` → table `landuse`. The trailing `_<column>` is dropped, and the longest name that is an existing table wins.
+3. **From `utility.foreign_key`**, for keys whose suffix names no table.
+
+In steps 1 and 2 the value is searched in the unique text columns of the table (e.g. `name`, `alias`, `tag`), then as a composed name. If the table is found but the value is not in it, the lookup stops with a warning that names the table and the searched columns; the later steps are not tried.
+
+A role-prefixed key, i.e. `<role>_<table>_id__<table>_<column>`, therefore needs **no** row in `foreign_key.xlsx`. The `foreign_key` table is still needed when neither the prefix nor the suffix names a table.
 
 Key columns:
 
@@ -67,12 +77,13 @@ Key columns:
 | `dst_search_column` | TEXT | The column where the foreign key is found |
 | `dst_alt_search_column` | TEXT | Alternative columns where the foreign key is found |
 
-Two rows handle the self references of the ranked land classifications in `landscape_utility` (see [Landscape schema][setup_db_landscape]). A parameter such as `parent_landcover_id__landcover_alias` cannot resolve through the table name convention, because there is no table `parent_landcover`:
+The rows for the self references of the ranked land classifications in `landscape_utility` (see [Landscape schema][setup_db_landscape]) and for `src_unit_id` / `dst_unit_id` are still in `foreign_key.xlsx`. Since the suffix lookup (step 2) they are no longer needed for keys written as `parent_landcover_id__landcover_alias` or `dst_unit_id__unit_name`, but they do no harm:
 
 | `foreign_key` | `dst_schema` | `dst_table` | `dst_search_column` | `dst_alt_search_column` |
 |---|---|---|---|---|
 | `parent_landcover_id` | `landscape_utility` | `landcover` | `alias` | `tag` |
 | `parent_landuse_id` | `landscape_utility` | `landuse` | `alias` | `tag` |
+| `src_unit_id`, `dst_unit_id` | `observation_utility` | `unit` | `name` | `alias` |
 
 #### Empty and unresolved values
 

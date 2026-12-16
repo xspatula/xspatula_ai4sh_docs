@@ -9,7 +9,7 @@ excerpt: "Digit Soil and the SEAR method for soil enzymatic activity, the five e
 permalink: /project_digit_soil/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-14 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 ## Digit Soil and the SEAR method
@@ -114,7 +114,7 @@ The notebook `instrument_bias.ipynb` has an init cell, the cell `scheme_file = '
 | Values per serial nr (strip), all sites | `plot_group_scatter` (`strip`) | `process/plot/plot_bob_serial_strip.json` | same | same | same |
 | Indicator vs indicator, one site | `plot_group_scatter` (`indicator_scatter`, se-loennstorp) | `process/plot/plot_bob_serial_loennstorp.json` | same | same | same |
 
-Each run cell starts with the line `#%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip a cell, e.g. the selection once the Parquet file exists. For another site, edit `observation_log_array` in both blocks of `plot_bob_serial_loennstorp.json` (or a copy of it).
+Each run cell starts with the line `#%%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip a cell, e.g. the selection once the Parquet file exists. For another site, edit `observation_log_array` in both blocks of `plot_bob_serial_loennstorp.json` (or a copy of it).
 
 ### Two sets per cell: all and good
 

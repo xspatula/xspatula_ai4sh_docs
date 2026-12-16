@@ -7,7 +7,7 @@ excerpt: "Observation processes register all data management operations for the 
 permalink: /setup_process/observation/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 Observation processes register the operations for managing data in the `observation` schema. These processes follow the same data hierarchy as the tables themselves: you must be able to manage datasets before campaigns, campaigns before sampling logs, and so on down to individual observations.
@@ -40,13 +40,13 @@ Process files are located at:
 | `measurement_reference_v10_sql.json` | `manage_measurement_reference_array` / `manage_measurement_reference` | `observation.measurement` | 2 / 4 | no |
 | `observation_reference_v10_sql.json` | `manage_observation_reference` | `observation.observation` + reference tables | 2 | no |
 | `slakes_v10_sql.json` | `manage_app_aggregate_stability_observation` | `observation.app_aggregate_stability`, `observation` | 2 | no |
-| `beerkan_infiltration_v10_sql.json` | `manage_beerkan_observation` / `manage_beerkan_infiltration_interval` | `observation.infiltration_beerkan`, `infiltration_beerkan_time` | 2 | no |
+| `beerkan_infiltration_v10_sql.json` | `manage_beerkan_observation` | `observation.infiltration_beerkan` (one row per raw test), see [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) | 2 | yes |
 | `aggregate_app_observation_v10_sql.json` | `manage_aggregate_app_observation` | `observation.app_aggregate_stability`, `observation`, `observation_measurement` | 2 | no |
 
 Files marked *no* exist on disk but are not listed in `setup_processes.txt`, so `setup_processes.ipynb` does not register them.
 
 **Automatic naming:**
-Campaign, sampling log and observation log names and tags are composed automatically from their parents; the slakes, aggregate app and Beerkan processes use the same rules to find their observation log. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
+Campaign, sampling log and observation log names and tags are composed automatically from their parents; the slakes and aggregate app processes use the same rules to find their observation log. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
 {: .notice}
 
 **Side note:**
@@ -74,7 +74,7 @@ If any step in this chain is missing, the foreign key constraints prevent entry 
 Access levels reflect the operational role of each process:
 
 - Stratum 1: `manage_person` — minimal privilege for attributing data to individuals
-- Stratum 2: `manage_data_source`, `manage_sampling_log`, `manage_observation_log`, `manage_observation`, `manage_measurement_array`, `manage_beerkan_observation`, `manage_beerkan_infiltration_interval`, `manage_aggregate_app_observation`, `manage_app_aggregate_stability_observation` — regular data entry operations
+- Stratum 2: `manage_data_source`, `manage_sampling_log`, `manage_observation_log`, `manage_observation`, `manage_measurement_array`, `manage_beerkan_observation`, `manage_aggregate_app_observation`, `manage_app_aggregate_stability_observation` — regular data entry operations
 - Stratum 3: `manage_dataset`, `manage_campaign`, `manage_geolocation`, `manage_sample_geotag`, `manage_edna_asv` — campaign-level management and bulk loads
 - Stratum 4: `manage_*_sample`, `manage_dataset_tag`, `manage_campaign_tag`, `manage_sample_image_orientation`, `manage_quantity`, `manage_measurement` — elevated operations requiring administrative oversight
 {% endcapture %}
@@ -148,9 +148,11 @@ The figure follows one row of the Agrolab wetlab file through `manage_observatio
 
 [![Excel row to observation and observation_measurement]({{ "/assets/media/process_mapping/observation.png" | relative_url }})]({{ "/assets/media/process_mapping/observation.png" | relative_url }})
 
-### Slakes, aggregate app and Beerkan observations
+### Slakes and aggregate app observations
 
-`manage_app_aggregate_stability_observation` (slakes), `manage_aggregate_app_observation` and `manage_beerkan_observation` leave `observation_log_id__observation_log_name` as `auto`. It is composed as `<sampling log tag>@<provision tag>[.<preparation alias>]` from `provision_id__provision_name` and the optional `preparation_id__preparation_name` (default `none`), and looked up among the existing observation logs. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
+`manage_app_aggregate_stability_observation` (slakes) and `manage_aggregate_app_observation` leave `observation_log_id__observation_log_name` as `auto`. It is composed as `<sampling log tag>@<provision tag>[.<preparation alias>]` from `provision_id__provision_name` and the optional `preparation_id__preparation_name` (default `none`), and looked up among the existing observation logs. See [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}).
+
+`manage_beerkan_observation` takes the observation log by name or tag (no `auto`) and writes one row per raw Beerkan test to `observation.infiltration_beerkan`, see [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/).
 
 ### manage_geolocation and manage_sample_geotag
 

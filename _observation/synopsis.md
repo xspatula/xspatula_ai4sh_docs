@@ -8,13 +8,13 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
 
 ```
-./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.10
+./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.11
 ```
 
 ## One pattern for all sources
@@ -37,9 +37,10 @@ Soil texture classes are derived during any observation load whose provision has
 | 3.2.2–3.2.5 | Veltia, iBEC, SLU, Neiker wet laboratories | — | — | pending, see below |
 | 3.2.6 | Digit Soil enzymatic activity | `digit soil sear bob` | 5 enzyme activity rates | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Soil cylinder | `soil cylinder` | water content, bulk density, porosity | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
-| 3.2.8 | BEST infiltration | `best infiltration` | 10 soil hydraulic properties | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
-| 3.2.9 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
-| 3.2.10 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
+| 3.2.8 | Beerkan raw infiltration | `beerkan infiltration` | raw test (table `infiltration_beerkan`): pour times, ring, soil moisture, bulk density | [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
+| 3.2.9 | BEST infiltration results (fallback) | `best infiltration` | 10 soil hydraulic properties, 3 fallback infiltration indicators | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
+| 3.2.10 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
+| 3.2.11 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>

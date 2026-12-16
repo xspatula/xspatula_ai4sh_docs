@@ -153,6 +153,8 @@ observation:
         url: /observation/insert_digitsoil/
       - title: "Insert soil cylinder data"
         url: /observation/insert_soil_cylinder/
+      - title: "Insert Beerkan infiltration"
+        url: /observation/insert_beerkan_infiltration/
       - title: "Insert BEST infiltration"
         url: /observation/insert_best_infiltration/
       - title: "Insert Microbiometer data"

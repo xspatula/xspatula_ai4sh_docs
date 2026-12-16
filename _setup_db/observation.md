@@ -7,7 +7,7 @@ excerpt: "The observation schema stores actual soil property data, organised hie
 permalink: /setup_db/observation/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 The `observation` schema stores actual soil property data. Data is organised in a strict hierarchy: an observation belongs to a sample, a sample belongs to a sampling log, a sampling log belongs to a campaign, a campaign belongs to a dataset. Every step in this chain must exist before the next can be created. All observation values link to reference records in `observation_utility`, and taxon-resolved records (macrofauna, eDNA ASVs) also to `organism_utility.taxon`.
@@ -30,7 +30,7 @@ The `observation` schema stores actual soil property data. Data is organised in 
 | `observation/spectra_v10_sql.json` | `spectra_scan` | Spectral scan metadata — signal statistics, spectroscopy method, and quality flags linked to an observation |
 | `observation/measurement_v10_sql.json` | `observation_measurement`, `observation_measurement_array`, `observation_classification` | Indicator values per observation (`observation_id`, `indicator_id`, `value`, `standard_deviation`, `n_repeat`, and the flags `below_dl` and `uncertain`, both default false — see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) and [Negative values]({{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain)); `observation_measurement` is the table filled by `manage_observation`, the `_array` variant holds array values, and `observation_classification` holds nominal classes (`value_id` → `observation_utility.nominal_classification`). Bulk tables: audited on `UPDATE`/`DELETE` only |
 | `observation/microbiometer_measurement_v10_sql.json` | `microbiometer_measurement` | Microbiometer carbon content measurements linked to an observation |
-| `observation/infiltration_beerkan_v10_sql.json` | `infiltration_beerkan`, `infiltration_beerkan_time` | BeerKan ring infiltration measurements and their time intervals |
+| `observation/infiltration_beerkan_v10_sql.json` | `infiltration_beerkan` | Raw BeerKan single-ring infiltration tests, one row per test: soil moisture and bulk density before and after, ring diameter, water volume and the infiltration time of each pour (`INTEGER[]`); replaces the former `infiltration_beerkan` and `infiltration_beerkan_time` (2026-12-16), see [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
 | `observation/slakes_v10_sql.json` | `app_aggregate_stability` | Aggregate stability measurements from the SLAKES app |
 | `observation/macrofauna_v10_sql.json` | `monolith`, `macrofauna` | Excavated monoliths and the macrofauna counted in them; `macrofauna.taxon_id` references `organism_utility.taxon` |
 | `observation/macrofauna_image_v10_sql.json` | `observation_utility.macrofauna_image_setting` | Image settings for automated macrofauna detection (note: created in the `observation_utility` schema although the file sits here) |
@@ -143,7 +143,7 @@ signal array, not a single value:
 
 Additional tables cover other non-standard observation types:
 
-- **infiltration_beerkan** — BeerKan ring infiltration test results
+- **infiltration_beerkan** — raw BeerKan ring infiltration tests, one row per test with the pour times as an array
 - **monolith** and **macrofauna** — excavated monoliths and macrofauna counts and biomass, resolved to `organism_utility.taxon`
 - **observation_measurement** — indicator values per observation, for all scalar results (wet chemistry, eDNA summary indicators etc.)
 - **observation_classification** — nominal classes per observation and indicator (e.g. a soil texture class), referencing `observation_utility.nominal_classification`

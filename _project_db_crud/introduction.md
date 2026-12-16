@@ -46,7 +46,7 @@ The notebook `db_search_examples.ipynb`:
 | Scheme | `scheme_file = '../scheme_ai4sh.json'` | | |
 | Search individual samples and observed measurements | `search_sample_observations` | `process/search/search_sample_observations_zazari.json` | [Search sample observations][search_sample_observations] |
 
-The run cell starts with the line `#%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip the cell.
+The run cell starts with the line `#%%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip the cell.
 
 ## Prerequisites
 

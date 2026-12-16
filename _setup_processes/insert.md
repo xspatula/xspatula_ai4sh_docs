@@ -7,7 +7,7 @@ excerpt: "insert_tabular_data collapses the translate-then-manage 2-step route i
 permalink: /setup_process/insert/
 author_profile: false
 date: 2026-08-21 08:00:00 +0200
-last_modified_at: 2026-08-21 08:00:00 +0200
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 `insert_tabular_data` is a single-step alternative to the [translate][setup_process_translate] process: it reads a spreadsheet and inserts its rows into the database in one notebook cell, with no manual pilot-file hand-off. It's registered under the same `translate_data` root as `translate_tabular_data`, and shares the same 3 parameters — but where `translate_tabular_data` only ever writes a JSON file, `insert_tabular_data` writes that file and then immediately applies it to the database.
@@ -98,7 +98,7 @@ For `manage_taxon` and `manage_edna_asv` the output is not one process call per 
 
 When `insert_tabular_data` is called, the framework:
 
-1. Reads the tabular source file (CSV or Excel) at `tabular_data_path` — identical to `translate_tabular_data`.
+1. Reads the tabular source file (CSV or Excel) at `tabular_data_path` — identical to `translate_tabular_data`. Leading and trailing white space is stripped from the headers and text cells (since 2026-12-16), so a stray blank such as `infiltration depth ` no longer breaks a foreign key lookup.
 2. Writes a staging JSON file to `dst_path`, one process call per row — identical in shape to `translate_tabular_data`'s output, but this file is a **debug/audit trail, not something you're meant to hand-edit**. That's the key difference from the 2-step route: there, the generated JSON is the thing you're expected to inspect or fix by hand before it's applied; here, it's applied immediately, before you'd ever get the chance.
 3. **Immediately** loads and applies that staging file to the database, row by row, calling the same underlying insert logic the 2-step route's `manage_<table>` processes use — no separate cell, no pilot-file hand-off.
 4. Every row is generated with `overwrite: false, delete: false` — same as the 2-step route's generated JSON always is. But because this route applies the file immediately rather than waiting for a human to possibly hand-edit it, **INSERT-only is structural, not a checkbox you could accidentally flip**: if a row already exists (matched on its natural key, the same lookup the manage step uses), it's silently left alone — never updated, never duplicated. Re-running the same insert cell twice is safe.

@@ -57,7 +57,7 @@ Data is loaded in a mandatory sequence — each stage depends on records from th
 | [Utility data]({{ site.baseurl }}/utility/) | 1. Utilities | 1.1–1.4 | 8 |
 | [Dataset metadata]({{ site.baseurl }}/dataset_meta/) | 2. Dataset metadata | 2.1 | 8 |
 | [Sample data]({{ site.baseurl }}/sample/) | 3. Load AI4SH data | 3.1 | 5 |
-| [Observation data]({{ site.baseurl }}/observation/) | 3.2 Laboratory and field observations | 3.2.1, 3.2.6–3.2.10 (3.2.2–3.2.5 pending) | 10 |
+| [Observation data]({{ site.baseurl }}/observation/) | 3.2 Laboratory and field observations | 3.2.1, 3.2.6–3.2.11 (3.2.2–3.2.5 pending) | 11 |
 | [Spectral data]({{ site.baseurl }}/spectra/) | 3.3 AI4SH spectral data | 3.3.1–3.3.12 | 13 |
 | [eDNA metabarcoding]({{ site.baseurl }}/edna/) | 3.4 AI4SH eDNA data | 3.4.1–3.4.6 | 7 |
 {% endcapture %}

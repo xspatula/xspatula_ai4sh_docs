@@ -7,7 +7,7 @@ excerpt: "Two ways to get spreadsheet data into the AI4SH database: a single-ste
 permalink: /insert_vs_translate/
 author_profile: false
 date: 2026-08-21 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 Every collection under [Loading data][loading_data] that starts from an Excel or CSV
@@ -65,7 +65,7 @@ dual-step notebooks are kept in `./ai4sh/import_data/more_notebooks/`.
 | [Utility]({{ site.baseurl }}/utility/) | Cells 1.1–1.4 — see [Insert utility data]({{ site.baseurl }}/utility/insert_utility_data/) | `load_ai4sh_utility_data.ipynb` — [Translate general utilities]({{ site.baseurl }}/utility/translate_general_utilities/) etc. |
 | [Dataset metadata]({{ site.baseurl }}/dataset_meta/) | Cell 2.1 — see [Insert dataset metadata]({{ site.baseurl }}/dataset_meta/insert_dataset_meta/) | `load_ai4sh_dataset_meta.ipynb` — [Translate dataset]({{ site.baseurl }}/dataset_meta/translate_dataset/) etc. |
 | [Sample]({{ site.baseurl }}/sample/) | Cell 3.1 — see [Insert sample data]({{ site.baseurl }}/sample/insert_sample_data/) | `load_ai4sh_sample_data.ipynb` — [Translate geotag sample]({{ site.baseurl }}/sample/translate_geotag_sample/) etc. |
-| [Observation]({{ site.baseurl }}/observation/) | Cells 3.2.1, 3.2.6–3.2.10 — see [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) etc. | `load_ai4sh_wetlab_data.ipynb` — [Translate Agrolab data]({{ site.baseurl }}/observation/translate_agrolab/) etc. (Agrolab as the worked example) |
+| [Observation]({{ site.baseurl }}/observation/) | Cells 3.2.1, 3.2.6–3.2.11 — see [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) etc. | `load_ai4sh_wetlab_data.ipynb` — [Translate Agrolab data]({{ site.baseurl }}/observation/translate_agrolab/) etc. (Agrolab as the worked example) |
 | [Spectra]({{ site.baseurl }}/spectra/) | Cells 3.3.1–3.3.12 (manage-only) | Manage-only, no translate step at all |
 | [eDNA]({{ site.baseurl }}/edna/) | Cells 3.4.1–3.4.6 | `insert_ai4sh_taxon_data.ipynb` has disabled translate/manage cells for the taxa |
 | [All data]({{ site.baseurl }}/all_data/) | All blocks | `load_ai4sh_data.ipynb` |

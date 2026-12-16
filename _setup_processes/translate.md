@@ -7,7 +7,7 @@ excerpt: "Translate processes convert tabular data (CSV or Excel spreadsheets) i
 permalink: /setup_process/translate/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-04-07 08:00:00 +0200
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 Translate processes belong to the `translate_data` root process family. They convert externally held tabular data — CSV files or Excel spreadsheets — into the JSON process file format that the xSpatula framework uses for all data management operations. The generated JSON files can then be executed through the normal notebook workflow to insert or update records in the database.
@@ -97,7 +97,7 @@ For `manage_taxon` and `manage_edna_asv` the output is not one process call per 
 
 When `translate_tabular_data` is called, the framework:
 
-1. Reads the tabular source file (CSV or Excel) at `tabular_data_path`
+1. Reads the tabular source file (CSV or Excel) at `tabular_data_path`, stripping leading and trailing white space from the headers and text cells (since 2026-12-16)
 2. Maps each row to the parameter structure of the named `process`
 3. Writes a JSON file to `dst_path` containing one process call per row
 
