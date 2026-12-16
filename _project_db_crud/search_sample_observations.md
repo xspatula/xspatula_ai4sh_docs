@@ -38,7 +38,7 @@ The process `search_sample_observations` (root `search_data`, stratum 1) lists e
 | `indicator_array` | array | no | empty = all | Indicator names or aliases |
 | `provision_array` | array | no | empty = all | Provision names, aliases or tags |
 | `output_root_fp` | text | no | `./data` | Root of the csv output, relative to the project root |
-| `output_name` | text | no | `default` | Name of the csv; `default` = the sample names joined by `+`, with every run of characters other than `a-z0-9.-` replaced by one `-` (cut at 80 characters) |
+| `output_name` | text | no | `default` | Name of the csv; `default` = the sample names joined by `+`, followed by `__<indicators>` and `__<provisions>` when filters are set, see [Default csv name](#default-csv-name) |
 
 - The sample, indicator and provision values are lower-cased before the search, as the import stores them in lower case. `sampling_log` is passed as given.
 - `overwrite` (in the process block of the job file): an existing csv is kept unless `overwrite` is `true`. The table is printed either way.
@@ -97,7 +97,17 @@ Only the soil cylinder provision:
         "provision_array": ["soil cylinder bulk density and volumetric water content"],
 ```
 
-Give a filtered search its own `output_name`, or with `"overwrite": true` it replaces the csv of the unfiltered search (the default name depends only on the samples).
+With `"output_name": "default"` the filters are part of the csv name, so a filtered search does not overwrite the unfiltered one:
+
+| Search | Default csv name |
+|---|---|
+| No filter | `58-20-50-57-20-50.csv` |
+| `indicator_array: ["bulk density"]` | `58-20-50-57-20-50__bulk-density.csv` |
+| `provision_array` with the provision name | `58-20-50-57-20-50__soil-cylinder-bulk-density-and-volumetric-water-content.csv` |
+
+### Default csv name
+
+`<samples joined by +>[__<indicators joined by +>][__<provisions joined by +>]`, built from the values as given in the job file (lower-cased), not from the names found in the database. Every run of characters other than `a-z0-9._-` becomes one `-`, and the name is cut at 120 characters. A provision given by its alias or tag gives a shorter name than the full provision name.
 
 ## Output
 
@@ -121,8 +131,8 @@ Rows are sorted by sample, provision, indicator, subsample and replicate.
 
 - A summary line: n measurements, n samples, n observation logs, and the sampling log.
 - The table, without `sampling_log`, `sample_id` and `observed_at`.
-- A warning for requested samples with no measurements (or no such sample).
-- With a filter, and if anything is found: `indicator filter: [...] -> found [...]` (and the same for provisions), so you can see which of the requested values matched.
+- For requested samples with no measurements: `No measurements (or no such sample) in <sampling log> for: [...]`. With a filter set: `No measurements matching the filters (or no such sample) in <sampling log> for: [...]`.
+- With a filter: `indicator filter: [...] -> found [...]` (and the same for provisions), also when nothing is found (`found []`). A misspelt indicator or provision thus shows up as an empty `found`, not as "no data".
 
 **Saved:** `{output_root_fp}/observation/sample/{sampling log tag}/{output_name}.csv`, with all columns.
 
