@@ -63,7 +63,7 @@ will search the table _dataset_ column _name_ (and _alias_ for tables with an al
 2. **From the suffix**, when the prefix holds a role and is not a table: `dst_unit_id__unit_name`, `bulk_density_unit_id__unit_name`, `ring_diameter_unit_id__unit_name` → table `unit`; `parent_landuse_id__landuse_alias` → table `landuse`. The trailing `_<column>` is dropped, and the longest name that is an existing table wins.
 3. **From `utility.foreign_key`**, for keys whose suffix names no table.
 
-In steps 1 and 2 the value is searched in the unique text columns of the table (e.g. `name`, `alias`, `tag`), then as a composed name. If the table is found but the value is not in it, the lookup stops with a warning that names the table and the searched columns; the later steps are not tried.
+In steps 1 and 2 the value is searched in all unique text columns of the table (e.g. `name`, `alias`, `tag`), then as a composed name. The column part of the key (`_name`, `_alias`) does not choose the column: `parent_landuse_id__landuse_alias` also matches a land use name. The column part matters only in [auto naming][auto_naming] concat rules, where e.g. `provision_id__provision_tag` returns the tag of the record found. If the table is found but the value is not in it, the lookup stops with a warning that names the table and the searched columns; the later steps are not tried.
 
 A role-prefixed key, i.e. `<role>_<table>_id__<table>_<column>`, therefore needs **no** row in `foreign_key.xlsx`. The `foreign_key` table is still needed when neither the prefix nor the suffix names a table.
 
@@ -109,3 +109,4 @@ For the full table specification of the default utility schema, see the [core fr
 [setup_core_db_docs_schemas]: https://xspatula.github.io/xspatula_core_docs/setup_db/schemas_tables/
 [setup_db_landscape]: {{ site.baseurl }}/setup_db/landscape/
 [core_foreign_key]: https://xspatula.github.io/xspatula_core_docs/setup_db/foreign_key/
+[auto_naming]: {{ site.baseurl }}/setup_process/auto_naming/
