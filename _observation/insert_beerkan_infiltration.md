@@ -8,12 +8,12 @@ excerpt: "Cell 3.2.8 of insert_ai4sh_data.ipynb inserts the raw Beerkan single-r
 permalink: /observation/insert_beerkan_infiltration/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-17 08:00:00 +0100
 ---
 
 Cell **3.2.8 Load Beerkan raw infiltration data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads the raw Beerkan single-ring infiltration test. A ring (in the simplest case an empty beer can) is pressed into the soil, and a fixed volume of water is poured into it again and again. The time each pour takes to infiltrate is recorded. Ring diameter, initial and final soil moisture, and initial and final bulk density are stored with the times.
 
-The raw data are the input for the BEST calculation of soil hydraulic properties, which is **planned** in xspatula. Until then, ready-made BEST results can be loaded with the fallback cell 3.2.9, see [Insert BEST infiltration data][insert_best].
+The raw data are the input for the BEST calculation of soil hydraulic properties in xspatula (cells 3.2.9–3.2.10, see [Calculate BEST soil hydraulic properties][calc_best]). Where no raw data exist, ready-made BEST results can be loaded with the fallback cell 3.2.11, see [Insert BEST infiltration data][insert_best].
 
 - Texture, the other BEST input, comes from the wetlab data (e.g. [Insert Agrolab data][insert_agrolab]).
 - Bulk density and soil moisture are entered here for now. They may later come from elsewhere (e.g. [soil cylinder][insert_soil_cylinder]).
@@ -30,7 +30,6 @@ Unlike the other cells in block 3.2, the test is not stored as indicator values 
 | `provider.xlsx` | provider `beerkan`, full name "beerkan single ring infiltration" |
 | `apparatus.xlsx` | apparatus `beerkan` |
 | `provision.xlsx` | provision `beerkan infiltration` (alias and tag `beerkan`, method tier `field`) |
-| `analysis_method.xlsx` | analysis method `beerkan infiltration` (not referenced yet; kept for the planned BEST calculation) |
 
 - The table `observation.infiltration_beerkan` in its new layout (see below) and the process `manage_beerkan_observation`. A database set up before 2026-12-16 must be rebuilt; the old tables `infiltration_beerkan` (old layout) and `infiltration_beerkan_time` are replaced.
 
@@ -169,6 +168,7 @@ The two-step route (translate, then manage) works as described for Agrolab on [T
 
 [observation]: {{ site.baseurl }}/observation/
 [insert_best]: {{ site.baseurl }}/observation/insert_best_infiltration/
+[calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
 [insert_agrolab]: {{ site.baseurl }}/observation/insert_agrolab/
 [insert_soil_cylinder]: {{ site.baseurl }}/observation/insert_soil_cylinder/
 [translate_agrolab]: {{ site.baseurl }}/observation/translate_agrolab/

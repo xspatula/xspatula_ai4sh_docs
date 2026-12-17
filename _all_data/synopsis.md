@@ -49,9 +49,11 @@ Two setup cells must run first, every session:
 | 3.2.6 | Load Digit Soil enzymatic observation data | `digit_soil/insert_process/insert_digitsoil_observation_log+observation.json` | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Load soil cylinder observation data | `soil_cylinder/insert_process/insert_soil_cylinder_observation_log+observation.json` | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
 | 3.2.8 | Load Beerkan raw infiltration data | `infiltration/insert_process/insert_beerkan_observation_log+infiltration.json` | [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
-| 3.2.9 | Load infiltration and soil hydraulic observation data (BEST results, fallback) | `infiltration/insert_process/insert_infiltration_observation_log+observation.json` | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
-| 3.2.10 | Load Microbiometer observation data | `microbiometer/insert_process/insert_microbiometer_observation_log+observation.json` | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
-| 3.2.11 | Load aggregate stability data | `aggstab/insert_process/insert_aggstab_observation_log+observation.json` | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
+| 3.2.9 | Calculate BEST soil hydraulic properties from the raw Beerkan data (root `calculate_data`, nothing written to the DB) | `infiltration/process/calculate_best_steady_loennstorp.json` | [Calculate BEST soil hydraulic properties]({{ site.baseurl }}/observation/calculate_best_infiltration/) |
+| 3.2.10 | Load calculated BEST soil hydraulic properties | `infiltration/insert_process/insert_best_xspatula_observation_log+observation.json` | [Calculate BEST soil hydraulic properties]({{ site.baseurl }}/observation/calculate_best_infiltration/) |
+| 3.2.11 | Load infiltration and soil hydraulic observation data (BEST results, fallback) | `infiltration/insert_process/insert_infiltration_observation_log+observation.json` | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
+| 3.2.12 | Load Microbiometer observation data | `microbiometer/insert_process/insert_microbiometer_observation_log+observation.json` | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
+| 3.2.13 | Load aggregate stability data | `aggstab/insert_process/insert_aggstab_observation_log+observation.json` | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
 | **3.3** | **Spectral data** | | [Load spectral data]({{ site.baseurl }}/spectra/) |
 | 3.3.1 | Load FOSS DS2500 spectrometer | `DS2500_spectra/job_DS2500_spectrometer.json` | [FOSS DS2500 spectrometer]({{ site.baseurl }}/spectra/manage_foss_ds2500_spectrometer/) |
 | 3.3.2 | Load FOSS DS2500 observation log | `DS2500_spectra/job_DS2500_observation_log.json` | [FOSS DS2500 observation log]({{ site.baseurl }}/spectra/manage_foss_ds2500_obs_log/) |
@@ -98,7 +100,7 @@ Every loading cell starts with the line
 #%%script false --no-raise-error
 ```
 
-As shipped the line is commented out (`#`), so the cell runs. To switch a cell **off**, remove the `#`: the cell magic then skips the cell without raising an error. Some cells (e.g. the spectral cells and the BEST fallback 3.2.9) are shipped switched off (`%%script` without the `#`).
+As shipped the line is commented out (`#`), so the cell runs. To switch a cell **off**, remove the `#`: the cell magic then skips the cell without raising an error. Some cells (e.g. the spectral cells and the BEST fallback 3.2.11) are shipped switched off (`%%script` without the `#`).
 
 Use this to:
 

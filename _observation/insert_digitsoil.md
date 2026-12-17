@@ -8,7 +8,7 @@ excerpt: "Cell 3.2.6 of insert_ai4sh_data.ipynb inserts the Digit Soil enzymatic
 permalink: /observation/insert_digitsoil/
 author_profile: false
 date: 2026-10-17 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-16 08:00:00 +0100
 ---
 
 Cell **3.2.6 Load Digit Soil enzymatic observation data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads the soil enzymatic activity measured with the [Digit Soil](https://www.digit-soil.com) Soil Enzymatic Activity Reader (SEAR), model BOB. The reader measures the activity rate of five extracellular soil enzymes, which reflect the microbial turnover of carbon, nitrogen and phosphorus.
@@ -164,6 +164,8 @@ Some Digit Soil recordings are negative (e.g. leu activity at nl-boermarke-zeije
 - `manage_observation_reference` does not apply it; neither `<DL` nor `absolute` is handled there.
 
 Code: `_Apply_absolute` in `src/ai4sh/import_data/import_data.py`.
+
+A value can also be flagged uncertain in the source file itself: a value that starts with `?` (e.g. `?4.61`, `?<DL`) is stored without the `?` and with `uncertain = true`, for any `manage_observation` import (since 2026-12-16; `_Retrieve_quantity_indicator_id_from_provision` in `src/postgres/pg_ai4sh.py`).
 
 ### Result
 

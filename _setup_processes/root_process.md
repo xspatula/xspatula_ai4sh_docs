@@ -60,6 +60,7 @@ Further roots are registered at the top of the process files that use them, rath
 | Root process | Registered in | Processes |
 |---|---|---|
 | `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations` |
+| `calculate_data` | `calculate/calculate_best_infiltration_v10_sql.json` | `calculate_best_infiltration` (stratum 1): reads from the database, writes import-format Excel files plus a JSON sidecar, nothing to the database; the results are inserted with `insert_tabular_data` — see [Calculate BEST][calc_best] |
 | `search_data` | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` (stratum 1; read-only, printed and saved as csv) — see [Search sample observations][search_sample_observations] |
 | `pandas` | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` |
 | `plot` | `plot/plot_v10_sql.json`, `plot/plot_group_scatter_v10_sql.json` | `plot_indicators`, `plot_spectra` and two scatter correction comparison plots; `plot_group_scatter` (observations by serial nr, log, campaign or dataset, with an `observation_log_array` filter) |
@@ -78,3 +79,4 @@ The root process is part of the primary key structure for process lookup. When t
 [ml_settings]: {{ site.baseurl }}/machine_learning/ml_settings/
 [ml_predict]: {{ site.baseurl }}/machine_learning/ml_predict/
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
+[calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/

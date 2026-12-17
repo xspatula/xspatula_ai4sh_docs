@@ -14,7 +14,7 @@ last_modified_at: 2026-12-16 08:00:00 +0100
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
 
 ```
-./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.11
+./ai4sh/import_data/insert_ai4sh_data.ipynb   block 3.2, cells 3.2.1–3.2.13
 ```
 
 ## One pattern for all sources
@@ -38,9 +38,10 @@ Soil texture classes are derived during any observation load whose provision has
 | 3.2.6 | Digit Soil enzymatic activity | `digit soil sear bob` | 5 enzyme activity rates | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Soil cylinder | `soil cylinder` | water content, bulk density, porosity | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
 | 3.2.8 | Beerkan raw infiltration | `beerkan infiltration` | raw test (table `infiltration_beerkan`): pour times, ring, soil moisture, bulk density | [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
-| 3.2.9 | BEST infiltration results (fallback) | `best infiltration` | 10 soil hydraulic properties, 3 fallback infiltration indicators | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
-| 3.2.10 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
-| 3.2.11 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
+| 3.2.9, 3.2.10 | BEST calculated in xspatula from 3.2.8 (calculate, then insert) | `best-steady xspatula` | 10 soil hydraulic properties, 3 infiltration indicators | [Calculate BEST soil hydraulic properties]({{ site.baseurl }}/observation/calculate_best_infiltration/) |
+| 3.2.11 | BEST infiltration results (fallback) | `best infiltration` | 10 soil hydraulic properties, 3 fallback infiltration indicators | [Insert BEST infiltration data]({{ site.baseurl }}/observation/insert_best_infiltration/) |
+| 3.2.12 | Microbiometer | `microbiometer-classic`, `microbiometer-pro` | microbial carbon (and nitrogen), fungi and bacteria share | [Insert Microbiometer data]({{ site.baseurl }}/observation/insert_microbiometer/) |
+| 3.2.13 | Aggregate stability | `slakes` | aggregate stability index | [Insert aggregate stability data]({{ site.baseurl }}/observation/insert_aggregate_stability/) |
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
@@ -72,6 +73,7 @@ Every column (or process-file parameter) whose name starts with `@` is an observ
 - A number is stored as is. A below-detection string such as `"<0.10"` is stored as **half the limit**, `0.05` (a number), flagged `below_dl`. Any other non-numeric string gives the warning `⚠️ Value for indicator … is not a number` and is skipped. A missing or empty value stores nothing.
 - `<DL` (case and spaces ignored) is replaced by the detection limit registered for the provision, run through its solve function (e.g. `dl/2`), and flagged `below_dl`. Without a registered limit the value is skipped with a warning. See [Below the detection limit][dl].
 - With the `manage_observation` parameter `absolute` set to true, a negative value is stored as its absolute value and flagged `uncertain`. Use it only for indicators that cannot be negative. See [Negative values][absolute].
+- A value that starts with `?` (e.g. `?4.61`, also `?<DL` or `?<0.5`) is stored without the `?` and flagged `uncertain` (since 2026-12-16). The rest is parsed as any other value, so `?<DL` is also flagged `below_dl`. The BEST calculation uses it for the results of short tests, see [Calculate BEST][calc_best].
 - A single value is stored in `observation.observation_measurement` (one row per observation × indicator), a list (spectra) in `observation.observation_measurement_array`.
 - The unit is not in the observation record. It comes from the provision's `provision_indicator` row.
 
@@ -221,5 +223,6 @@ The derived classes are what class-filtered selection uses: `texture_class_array
 [Load utility data]: {{ site.baseurl }}/utility/
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
 [at_prefix]: {{ site.baseurl }}/observation/translate_agrolab/#the--prefix-for-observation-values
 [select_texture]: {{ site.baseurl }}/machine_learning/select_data/#texture

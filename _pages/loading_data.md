@@ -59,7 +59,7 @@ Notebook block: **3. Load AI4SH data**, cell 3.1
 
 All observations except spectra and eDNA: wet laboratory soil properties (pH, organic carbon, nitrogen, texture, ions and more), enzymatic activity, field infiltration, microbial biomass and aggregate stability. Every source is loaded the same way — an observation log that links each sampling log to the provision, then one row of indicator values per sample. The exception is the raw Beerkan infiltration test (3.2.8), stored as one row per test in its own table.
 
-Notebook block: **3.2**, cells 3.2.1 (Agrolab) and 3.2.6–3.2.11 (Digit Soil, soil cylinder, Beerkan raw infiltration, BEST infiltration results (fallback), Microbiometer, aggregate stability). Cells 3.2.2–3.2.5 (other wet laboratories) are pending.
+Notebook block: **3.2**, cells 3.2.1 (Agrolab) and 3.2.6–3.2.13 (Digit Soil, soil cylinder, Beerkan raw infiltration, BEST calculation and its insert, BEST infiltration results (fallback), Microbiometer, aggregate stability). Cells 3.2.2–3.2.5 (other wet laboratories) are pending.
 
 ### 5. [Spectral data]
 

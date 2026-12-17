@@ -52,7 +52,7 @@ This pilot file lists the process JSON files to execute, grouped by schema. The 
 6. `organism_utility/` — `manage_taxonomy_reference` and the bulk taxon loader `manage_taxon`
 7. `observation/` — processes for managing observation data, including the bulk eDNA loader `manage_edna_asv`
 8. `landscape_utility/` and `landscape/` — landscape processes (see [below](#landscape-processes))
-9. `select/`, `search/` and `pandas/` — processes for selecting and compiling data, searching (reading) the database, and inspecting the saved files (see [below](#select-compile-and-inspect))
+9. `select/`, `search/`, `calculate/` and `pandas/` — processes for selecting and compiling data, searching (reading) the database, calculating new observations, and inspecting the saved files (see [below](#select-compile-and-inspect))
 10. `plot/` — processes for plotting indicators and spectra
 11. `machine_learning/` — processes for spectral preprocessing, outlier detection, and regression
 {% endcapture %}
@@ -89,6 +89,7 @@ The `select_data` root holds the processes that read from the database and save 
 | `select/select_observations_v10_sql.json` | `select_observations` | Numeric indicators unaggregated, one row per observation, with group columns, provision serial nr and `below_dl`/`uncertain` flags (not for ML), see [Select observations][select_observations] |
 | `plot/plot_group_scatter_v10_sql.json` | `plot_group_scatter` | Plot a `select_observations` file coloured by serial nr, observation log, sampling log, campaign or dataset (root `plot`), see [Group scatter plot][plot_group_scatter] |
 | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` | List all stored measurements of samples in a sampling log, printed and saved as csv; root `search_data`, read-only, no Parquet file, see [Search sample observations][search_sample_observations] |
+| `calculate/calculate_best_infiltration_v10_sql.json` | `calculate_best_infiltration` | BEST soil hydraulic properties from the raw Beerkan tests and texture; root `calculate_data`, writes import-format Excel files and a JSON sidecar, nothing to the database, see [Calculate BEST][calc_best] |
 | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` | Show the structure and contents of a saved Parquet file |
 
 `compile_dataset_from_db` takes the parameters `dataset`, `campaign`, `sampling_log`, `indicator_array`, `spectra_provision` (optional), `spectra_preparation_name`, `output_spectra_signal`, `covariate_array` and `covariate_rank` (the land class rank to report a covariate at), among others. `plot_indicators` (in `plot/`) takes `covariate_array`, `max_classes`, `class_label`, `single_canvas_plot` and `individual_canvas_plot`. The pipeline is described with LUCAS examples in [Explore and select data][lucas_explore_select].
@@ -172,3 +173,4 @@ Key fields:
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
+[calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
