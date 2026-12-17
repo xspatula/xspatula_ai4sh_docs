@@ -251,6 +251,8 @@ All share the analysis method of the variant, `best-steady` (or `best-slope`). T
 
 [search_sample_observations][search_sample_observations] on `4-a@0-20` (se-loennstorp 2024) lists both `best infiltration` and `best-steady xspatula`. `5-a@0-20` shows the six BEST values with `uncertain` true.
 
+The BEST results are used further in [Project Soil Hydraulics][soil_hydraulics]: retention curves, field capacity, wilting point and plant available water with Monte Carlo uncertainty, compared to the euptfv2 pedotransfer functions.
+
 [observation]: {{ site.baseurl }}/observation/
 [insert_best]: {{ site.baseurl }}/observation/insert_best_infiltration/
 [insert_beerkan]: {{ site.baseurl }}/observation/insert_beerkan_infiltration/
@@ -258,3 +260,4 @@ All share the analysis method of the variant, `best-steady` (or `best-slope`). T
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
 [Load utility data]: {{ site.baseurl }}/utility/
 [all_data]: {{ site.baseurl }}/all_data/
+[soil_hydraulics]: {{ site.baseurl }}/project_soil_hydraulics/

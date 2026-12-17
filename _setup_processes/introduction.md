@@ -7,7 +7,7 @@ excerpt: "The second stage of seeding the AI4SH database registers all operation
 permalink: /setup_process/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-17 08:00:00 +0100
 ---
 
 After the database schemas and tables are created (see [Setup DB][setup_db]), the second stage registers all operational processes into the `process` schema. These process definitions tell the framework what operations are available, what parameters they accept, and what permissions apply.
@@ -88,8 +88,10 @@ The `select_data` root holds the processes that read from the database and save 
 | `select/compile_dataset_v10_sql.json` | `compile_dataset` | Join saved spectra/indicator/covariate files on `sample_id`, keeping samples present in all inputs |
 | `select/select_observations_v10_sql.json` | `select_observations` | Numeric indicators unaggregated, one row per observation, with group columns, provision serial nr and `below_dl`/`uncertain` flags (not for ML), see [Select observations][select_observations] |
 | `plot/plot_group_scatter_v10_sql.json` | `plot_group_scatter` | Plot a `select_observations` file coloured by serial nr, observation log, sampling log, campaign or dataset (root `plot`), see [Group scatter plot][plot_group_scatter] |
+| `plot/plot_soil_hydraulics_v10_sql.json` | `plot_soil_hydraulics` | Figures of the `soil_water_capacity` output: texture triangle, infiltration, Ksat, retention curves, FC/WP and PAW against euptfv2 (root `plot`), see [Plot soil hydraulics][plot_swc] |
 | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` | List all stored measurements of samples in a sampling log, printed and saved as csv; root `search_data`, read-only, no Parquet file, see [Search sample observations][search_sample_observations] |
 | `calculate/calculate_best_infiltration_v10_sql.json` | `calculate_best_infiltration` | BEST soil hydraulic properties from the raw Beerkan tests and texture; root `calculate_data`, writes import-format Excel files and a JSON sidecar, nothing to the database, see [Calculate BEST][calc_best] |
+| `calculate/soil_water_capacity_v10_sql.json` | `soil_water_capacity` | Retention curve, FC, WP and PAW from the raw Beerkan tests with Monte Carlo uncertainty, compared to euptfv2 (R); root `calculate_data` (registered by the file above), analysis files only, nothing to the database, see [Soil water capacity][swc] |
 | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` | Show the structure and contents of a saved Parquet file |
 
 `compile_dataset_from_db` takes the parameters `dataset`, `campaign`, `sampling_log`, `indicator_array`, `spectra_provision` (optional), `spectra_preparation_name`, `output_spectra_signal`, `covariate_array` and `covariate_rank` (the land class rank to report a covariate at), among others. `plot_indicators` (in `plot/`) takes `covariate_array`, `max_classes`, `class_label`, `single_canvas_plot` and `individual_canvas_plot`. The pipeline is described with LUCAS examples in [Explore and select data][lucas_explore_select].
@@ -174,3 +176,5 @@ Key fields:
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
 [calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
+[swc]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/
+[plot_swc]: {{ site.baseurl }}/project_soil_hydraulics/plot_soil_hydraulics/

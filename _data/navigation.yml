@@ -247,6 +247,8 @@ projects:
         url: /project_digit_soil/
       - title: "Project DB CRUD"
         url: /project_db_crud/
+      - title: "Project Soil Hydraulics"
+        url: /project_soil_hydraulics/
   - title: Shared processes
     children:
       - title: "Select data"
@@ -271,6 +273,18 @@ project_digit_soil:
         url: /project_digit_soil/select_observations/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
+
+project_soil_hydraulics:
+  - title: Project Soil Hydraulics
+    children:
+      - title: "Introduction"
+        url: /project_soil_hydraulics/
+      - title: "Setup: R and euptf2"
+        url: /project_soil_hydraulics/setup_r_euptf2/
+      - title: "Soil water capacity"
+        url: /project_soil_hydraulics/soil_water_capacity/
+      - title: "Plot soil hydraulics"
+        url: /project_soil_hydraulics/plot_soil_hydraulics/
 
 project_db_crud:
   - title: Project DB CRUD

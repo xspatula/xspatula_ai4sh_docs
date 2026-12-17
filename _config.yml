@@ -204,6 +204,8 @@ collections:
     output: true
   project_db_crud:
     output: true
+  project_soil_hydraulics:
+    output: true
 
 # Defaults
 defaults:
@@ -305,6 +307,12 @@ defaults:
   - scope:
       path: ""
       type: project_db_crud
+    values:
+      layout: single
+      author_profile: false
+  - scope:
+      path: ""
+      type: project_soil_hydraulics
     values:
       layout: single
       author_profile: false
