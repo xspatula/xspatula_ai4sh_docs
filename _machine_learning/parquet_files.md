@@ -274,6 +274,51 @@ It first names what it read, e.g.
 Set only one of the four `columns_*` views at a time. A name in `column_array` that isn't a column is
 skipped with a warning, and the available columns are listed.
 
+### Title line and several files in one job
+
+Every entry's output starts with a blank line and the title `##### {file name} #####`. It is printed
+first, so every entry gets one, also an entry that fails (unknown `project_root_fp`, missing file, or no
+previous dataframe). An empty `parquet_file` (or `none`, `previous`) is titled
+`##### previous dataframe #####`; the `Previous: …` line that follows names the file it resolved to.
+
+A job file may list several `inspect_pandas_dataset` entries, one per file. They run in order, so the
+outputs appear one after the other in one notebook cell, and the titles keep them apart. A made-up
+example:
+
+```json
+{
+  "process": [
+    {
+      "process": "inspect_pandas_dataset",
+      "parameters": {
+        "project_root_fp": "./project_x/data/search",
+        "parquet_file": "a.parquet"
+      }
+    },
+    {
+      "process": "inspect_pandas_dataset",
+      "parameters": {
+        "project_root_fp": "./project_x/data/search",
+        "parquet_file": "b.parquet"
+      }
+    }
+  ]
+}
+```
+
+Schematic of the output:
+
+```
+##### a.parquet #####
+    (columns, units, data and size of a.parquet)
+
+##### b.parquet #####
+    (columns, units, data and size of b.parquet)
+```
+
+All other parameters take their defaults here: `columns_units_data` true, `max_rows` 0 and `show_size`
+true. A real example is [Part 3 of Enzymes vs eDNA][enzyme_inspect], with seven files in one job.
+
 ## Compile
 
 Joining several selections into one dataset (`compile_dataset`) has its own page:
@@ -298,3 +343,4 @@ Joining several selections into one dataset (`compile_dataset`) has its own page
 [select_covariates]: {{ site.baseurl }}/machine_learning/select_data/#select-covariates
 [compile]: {{ site.baseurl }}/machine_learning/compile/
 [compiled_json]: {{ site.baseurl }}/machine_learning/compile/#the-compiled-companion-json
+[enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#part-3-optional-inspect-the-parquet-files
