@@ -7,7 +7,7 @@ excerpt: "Root processes are named families that group related processes togethe
 permalink: /setup_process/root_process/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-17 08:00:00 +0100
+last_modified_at: 2026-12-18 08:00:00 +0100
 ---
 
 Root processes are named families that group related processes. Every process in the `process` schema must belong to a root process. Root processes themselves are stored in `process.root_process` and registered before any other processes in the setup_processes workflow.
@@ -59,11 +59,11 @@ Further roots are registered at the top of the process files that use them, rath
 
 | Root process | Registered in | Processes |
 |---|---|---|
-| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations` |
+| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations`, `select_edna_asv` (eDNA ASV abundances in long format — see [Enzymes vs eDNA: select data][edna_select]) |
 | `calculate_data` | `calculate/calculate_best_infiltration_v10_sql.json` (root and process), `calculate/soil_water_capacity_v10_sql.json` | `calculate_best_infiltration` (stratum 1): reads from the database, writes import-format Excel files plus a JSON sidecar, nothing to the database; the results are inserted with `insert_tabular_data` — see [Calculate BEST][calc_best]. `soil_water_capacity` (stratum 1): BEST with Monte Carlo uncertainty compared to euptfv2; analysis files only, no import files — see [Soil water capacity][swc] |
 | `search_data` | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` (stratum 1; read-only, printed and saved as csv) — see [Search sample observations][search_sample_observations] |
 | `pandas` | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` |
-| `plot` | `plot/plot_v10_sql.json`, `plot/plot_group_scatter_v10_sql.json`, `plot/plot_soil_hydraulics_v10_sql.json` | `plot_indicators`, `plot_spectra` and two scatter correction comparison plots; `plot_group_scatter` (observations by serial nr, log, campaign or dataset, with an `observation_log_array` filter); `plot_soil_hydraulics` (figures of the `soil_water_capacity` output) — see [Plot soil hydraulics][plot_swc] |
+| `plot` | `plot/plot_v10_sql.json`, `plot/plot_group_scatter_v10_sql.json`, `plot/plot_soil_hydraulics_v10_sql.json`, `plot/plot_correlation_matrix_v10_sql.json`, `plot/correlate_features_v10_sql.json` | `plot_indicators`, `plot_spectra` and two scatter correction comparison plots; `plot_group_scatter` (observations by serial nr, log, campaign or dataset, with an `observation_log_array` filter); `plot_soil_hydraulics` (figures of the `soil_water_capacity` output) — see [Plot soil hydraulics][plot_swc]; `plot_correlation_matrix`; `correlate_features` (targets vs indicator features or eDNA taxa, with FDR and the top significant features per target) — see [Enzymes vs eDNA: correlations][edna_corr] |
 | `machine_learning` | each `machine_learning/*.json` file | spectral preprocessing, outlier detection, feature selection, regression and `predict_independent` (applies saved models to new spectra, stratum 3) |
 | `ml_setting` | `ml_setting/ml_setting_v10_sql.json` | `sync_indicator_parameter_sets` (stratum 4), `create_parameter_set` (stratum 4), `list_parameter_sets` (stratum 1) — see [ML settings][ml_settings] |
 | `ml_model` | `ml_model/ml_model_v10_sql.json` | `register_model`, `retire_model` (both stratum 4) — see [Predict and register][ml_predict] |
@@ -82,3 +82,5 @@ The root process is part of the primary key structure for process lookup. When t
 [calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
 [swc]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/
 [plot_swc]: {{ site.baseurl }}/project_soil_hydraulics/plot_soil_hydraulics/
+[edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
+[edna_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/

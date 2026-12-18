@@ -263,6 +263,10 @@ projects:
         url: /project_digit_soil/select_observations/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
+      - title: "Select eDNA ASV"
+        url: /project_digit_soil/enzyme_edna_select/#13-edna-asv-abundances-select_edna_asv
+      - title: "Correlate features"
+        url: /project_digit_soil/enzyme_edna_correlation/
 
 project_digit_soil:
   - title: Project Digit Soil
@@ -273,6 +277,10 @@ project_digit_soil:
         url: /project_digit_soil/select_observations/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
+      - title: "Enzymes vs eDNA: select data"
+        url: /project_digit_soil/enzyme_edna_select/
+      - title: "Enzymes vs eDNA: correlations"
+        url: /project_digit_soil/enzyme_edna_correlation/
 
 project_soil_hydraulics:
   - title: Project Soil Hydraulics

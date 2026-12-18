@@ -20,7 +20,7 @@ How much water a soil can hold for plants is set by its water retention curve: t
 - **Wilting point (WP)**, θ at h = 15 000 cm: below this, plants cannot extract the water;
 - **Plant available water (PAW)** = FC − WP.
 
-The retention curve is usually measured on cores in a laboratory, or estimated from texture with a pedotransfer function (PTF). The Beerkan infiltration test is a third route: a simple field test that, with the BEST method, gives the retention curve and the saturated hydraulic conductivity (Ksat) of the soil in place.
+The retention curve is usually measured on cores in a laboratory, or estimated from texture with a pedotransfer function (PTF). The Beerkan infiltration test is a third route: a simple field test that, with the BEST (Beerkan Estimation of Soil Transfer) method, gives the retention curve and the saturated hydraulic conductivity (Ksat) of the soil in place.
 
 Starting from the Beerkan tests and the BEST calculation already in the database (see [Calculate BEST soil hydraulic properties][calc_best]), the project:
 

@@ -5,11 +5,11 @@ sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Digit Soil and the SEAR method for soil enzymatic activity, the five enzymes analysed, and the comparison of the enzymatic activity readers (BOB) by instrument serial nr to look for instrument bias."
+excerpt: "Digit Soil and the SEAR method for soil enzymatic activity, the five enzymes analysed, the comparison of the enzymatic activity readers (BOB) by instrument serial nr to look for instrument bias, and the relation between enzymatic activity and eDNA."
 permalink: /project_digit_soil/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-18 08:00:00 +0100
 ---
 
 ## Digit Soil and the SEAR method
@@ -180,6 +180,23 @@ For leu, most values are gone in the good set (300 → 41):
 
 Both processes are generic: `select_observations` works for any provision with numeric indicators, and `plot_group_scatter` also compares observation logs, sampling logs, campaigns or datasets.
 
+## Enzymatic activity vs eDNA
+
+Is enzymatic activity related to the soil's microbial community as seen in eDNA? Project Digit Soil looks at three levels, for prokaryotes and fungi:
+
+- **eDNA diversity**: alpha diversity indexes (richness, evenness, Shannon, Simpson and others);
+- **eDNA functions**: predicted functional groups (e.g. nitrogen fixation, saprotrophs, mycorrhizal fungi);
+- **individual taxa**: ASVs, or taxa summed to genus or another rank.
+
+The work is in two parts, in the notebook `enzyme_edna_correlation.ipynb`:
+
+1. **Correlations** of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
+2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates (pending).
+
+The results will be published later.
+
 [insert_digitsoil]: {{ site.baseurl }}/observation/insert_digitsoil/
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
+[enzyme_edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
+[enzyme_edna_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
