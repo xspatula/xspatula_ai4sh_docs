@@ -98,7 +98,7 @@ The features come either from a wide indicator file or from an `edna_asv` file. 
 1. The abundance (`abundance`: `rel_abundance`, or the rarefied `read_count`) is summed to `taxon_rank` (`asv`, `species`, `genus`, `family`, `order`, `class` or `phylum`), using the lineage.
 2. An empty name at the rank becomes "unclassified", with the deepest named rank above it. A made-up example: `g: unclassified (f: examplaceae)`. Species are labelled with their genus. At ASV rank, the label is the ASV key followed by its deepest named rank.
 3. The sums are averaged over the observations of a sample. A taxon missing from an observation counts as 0.
-4. Only taxa present in at least `min_prevalence` (default 0.2) of the eDNA samples are tested. The eDNA samples counted here are those that also have an enzyme value and are not in the holdout.
+4. Only taxa present in at least `min_prevalence` (default 0.2) of the eDNA samples that also have a target value and are not in the holdout are tested.
 
 A sample without eDNA is treated as missing, not as zero abundance.
 
@@ -111,6 +111,8 @@ A small n makes a correlation less reliable, even after the FDR correction. With
 ### Holdout
 
 The `test_size` holdout (default 20 %) is left out before anything is correlated. It uses the same rule (`Holdout_test_mask`, a hash of the sample id) as `plot_correlation_matrix` and the regression processes. Features selected here for Part 2 have therefore never seen the test samples. `test_size: 0` uses all samples.
+
+The test sample ids are written to the json (key `holdout`), so that later modelling can use exactly the same test samples. The rule selects among the samples passed in, so another sample set would give another split; reusing the stored ids avoids that.
 
 ### Methods
 
@@ -174,7 +176,7 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 |---|---|
 | `{output_name}.png`, `.pdf`, `.svg` | The plot. `plot_format` takes one format or a list; default `png`. pdf and svg are vector graphics, for reports and papers. The project jobs save png and pdf |
 | `{output_name}.csv` | Every tested pair: `target`, `feature`, `r_`, `p_`, `q_` and `n_` per method, `label`, `significant`, `rank` and, for taxa, `lineage` (cut at the rank) |
-| `{output_name}.json` | Parameters and summary (taxa counts, the pseudocount used). Its `selected` key lists the top features per enzyme (feature, label, r, q, n) and is the input to Part 2 |
+| `{output_name}.json` | Parameters and summary (taxa counts, the pseudocount used). `holdout` holds the split: `rule`, `n_target_samples`, `n_test` and `test_sample_ids`. `selected` lists the top features per enzyme (feature, label, r, q, n). Both are the input to Part 2 |
 
 ## Parameters
 
@@ -188,7 +190,7 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 | `feature_array` | array | empty | Indicator features (names or glob patterns); empty = all numeric non-key columns; not used for taxa |
 | `taxon_rank` | text | `asv` | Taxa only: `asv`, `species`, `genus`, `family`, `order`, `class` or `phylum` |
 | `abundance` | text | `rel_abundance` | Taxa only: `rel_abundance` or `read_count` (rarefied) |
-| `min_prevalence` | float | 0.2 | Taxa only: tested when present in at least this fraction of the eDNA samples |
+| `min_prevalence` | float | 0.2 | Taxa only: tested when present in at least this fraction of the eDNA samples that also have a target value and are not in the holdout |
 | `clr_pseudocount` | float | 0 | Taxa only: pseudocount of the clr used by Pearson; 0 = half the smallest non-zero abundance |
 | `spearman` | boolean | true | Spearman rank correlation (on the abundance for taxa); primary method when true |
 | `pearson` | boolean | true | Pearson correlation (on the clr for taxa) |

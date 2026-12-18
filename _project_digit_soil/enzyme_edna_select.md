@@ -20,7 +20,7 @@ Block 1 of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` selects the 
 | 1.2 eDNA diversity and functional indexes | `select_indicator_only` | `process/select/select_edna_indexes.json` | `edna_indexes_0-100` |
 | 1.3 eDNA ASV abundances | `select_edna_asv` (new) | `process/select/select_edna_asv.json` | `asv_prokaryotes_0-100`, `asv_fungi_0-100` |
 
-Every cell starts with the line `#%script false --no-raise-error`. Because the line is commented out, the cell runs.
+Every run cell starts with the line `#%%script false --no-raise-error`. As delivered, the line is commented out (`#`) and the cell runs. Remove the `#` to skip a cell, e.g. a selection whose Parquet file already exists.
 
 ## 1.1 Enzyme activity
 
@@ -109,7 +109,7 @@ The file has one row per observation and ASV, and only for the ASVs actually rec
 | `rel_abundance` | Relative abundance in the observation (fraction) |
 | `read_count`, `raw_read_count` | Rarefied and raw read counts |
 
-A wide table, with one row per sample and one column per ASV, would have tens of thousands of columns for prokaryotes, and almost every cell would be zero. The long table holds only the recorded abundances.
+A wide table, with one row per sample and one column per ASV, would have tens of thousands or more columns for prokaryotes, and almost every cell would be zero. The long table holds only the recorded abundances.
 
 The work that depends on the analysis is therefore done when the file is read, by [correlate_features][correlation]: summing to a taxon rank, the prevalence filter, the centred log-ratio, and averaging replicate observations per sample. One selection serves every taxon rank and every filter.
 
