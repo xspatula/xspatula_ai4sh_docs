@@ -9,7 +9,7 @@ excerpt: "Block 2 of enzyme_edna_correlation.ipynb correlates the enzyme activit
 permalink: /project_digit_soil/enzyme_edna_correlation/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-18 07:00:00 +0100
+last_modified_at: 2026-12-18 10:00:00 +0100
 ---
 
 Block 2 of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` correlates the five enzyme activity rates with the eDNA data selected in [block 1][select]. It uses a new process, `correlate_features` (root `plot`, stratum 1).
@@ -89,9 +89,9 @@ The target file is `target_root_fp` + `target_dataframe` (here `bob_enzymes_good
 
 ### Features
 
-The features come either from a wide indicator file or from an `edna_asv` file. The process recognises an ASV file by `role: edna_asv` in its companion JSON, or by the columns `asv_key` and `lineage`.
+The features come either from a wide file or from an `edna_asv` file. The process recognises an ASV file by `role: edna_asv` in its companion JSON, or by the columns `asv_key` and `lineage`.
 
-**Wide indicator file** (the diversity and function jobs). `feature_array` picks the columns by name or glob pattern, e.g. `fungi alpha *`. Rows are averaged per `sample_id`.
+**Wide file** (the diversity and function jobs). `feature_array` picks the columns by name or glob pattern, e.g. `fungi alpha *`. `exclude_feature_array` (names or glob patterns) leaves columns out, e.g. features already covered by another run. Rows are averaged per `sample_id`. A wide file can be an indicator selection or the values file of [search_covariates][search_covariates] (`role: covariate_values`), as in [Part 2 step 2c][covariate_correlation].
 
 **eDNA ASV file** (the taxa jobs). The taxa are built from the long table:
 
@@ -176,7 +176,7 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 |---|---|
 | `{output_name}.png`, `.pdf`, `.svg` | The plot. `plot_format` takes one format or a list; default `png`. pdf and svg are vector graphics, for reports and papers. The project jobs save png and pdf |
 | `{output_name}.csv` | Every tested pair: `target`, `feature`, `r_`, `p_`, `q_` and `n_` per method, `label`, `significant`, `rank` and, for taxa, `lineage` (cut at the rank) |
-| `{output_name}.json` | Parameters and summary (taxa counts, the pseudocount used). `holdout` holds the split: `rule`, `n_target_samples`, `n_test` and `test_sample_ids`. `selected` lists the top features per enzyme (feature, label, r, q, n). Both are the input to Part 2 |
+| `{output_name}.json` | Parameters and summary (taxa counts, the pseudocount used). The feature source: `feature_root_fp`, `feature_dataframe`, `feature_role` (`edna_asv`, `covariate_values`, `indicator`, …) and, for taxa, `method_pipeline`. `holdout` holds the split: `rule`, `n_target_samples`, `n_test` and `test_sample_ids`. `selected` lists the top features per enzyme (feature, label, r, q, n). The json is the input to Part 2 ([select_correlated][select_correlated] and the holdout of [search_covariates][search_covariates]) |
 
 ## Parameters
 
@@ -185,9 +185,10 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 | `target_root_fp` | text | (required) | Folder (relative to the project root) of the target selection |
 | `target_dataframe` | text | `raw` | Target Parquet: `raw` (the selected file in the folder), `previous` or a file name; rows averaged per `sample_id` |
 | `target_array` | array | empty | Target columns (names or glob patterns); empty = all numeric non-key columns |
-| `feature_root_fp` | text | (required) | Folder of the feature selection: an indicator selection or a `select_edna_asv` output |
+| `feature_root_fp` | text | (required) | Folder of the feature selection: an indicator selection, a `select_edna_asv` output or a `search_covariates` values file |
 | `feature_dataframe` | text | `raw` | Feature Parquet: `raw`, `previous` or a file name |
 | `feature_array` | array | empty | Indicator features (names or glob patterns); empty = all numeric non-key columns; not used for taxa |
+| `exclude_feature_array` | array | empty | Features (names or glob patterns) never correlated, e.g. covered by another run; not used for taxa |
 | `taxon_rank` | text | `asv` | Taxa only: `asv`, `species`, `genus`, `family`, `order`, `class` or `phylum` |
 | `abundance` | text | `rel_abundance` | Taxa only: `rel_abundance` or `read_count` (rarefied) |
 | `min_prevalence` | float | 0.2 | Taxa only: tested when present in at least this fraction of the eDNA samples that also have a target value and are not in the holdout |
@@ -222,7 +223,13 @@ The results will be published later.
 
 ## Next step
 
-Part 2, machine learning on the selected eDNA features plus covariates, will follow.
+[Part 2 overview][part2]: selection of the eDNA features and covariates, and the sample sets for modelling.
+
+The Part 2 step 2a reads `method_pipeline` from the taxa json. A taxa json written before this key existed must be rerun once.
 
 [select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [instrument_bias]: {{ site.baseurl }}/project_digit_soil/#instrument-bias
+[part2]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
+[search_covariates]: {{ site.baseurl }}/project_digit_soil/search_covariates/
+[select_correlated]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
+[covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/

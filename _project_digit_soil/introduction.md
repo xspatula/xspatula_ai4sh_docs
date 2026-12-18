@@ -188,10 +188,10 @@ Is enzymatic activity related to the soil's microbial community as seen in eDNA?
 - **eDNA functions**: predicted functional groups (e.g. nitrogen fixation, saprotrophs, mycorrhizal fungi);
 - **individual taxa**: ASVs, or taxa summed to genus or another rank.
 
-The work is in two parts, in the notebook `enzyme_edna_correlation.ipynb`:
+The work is in two parts:
 
-1. **Correlations** of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
-2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates (pending).
+1. **Correlations** (notebook `enzyme_edna_correlation.ipynb`) of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
+2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 2a–2d select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples: see [Part 2 overview][enzyme_modeling]. The modelling itself is pending.
 
 The results will be published later.
 
@@ -200,3 +200,4 @@ The results will be published later.
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
 [enzyme_edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [enzyme_edna_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
+[enzyme_modeling]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/

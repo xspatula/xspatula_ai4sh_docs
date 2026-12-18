@@ -59,7 +59,7 @@ Further roots are registered at the top of the process files that use them, rath
 
 | Root process | Registered in | Processes |
 |---|---|---|
-| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations`, `select_edna_asv` (eDNA ASV abundances in long format — see [Enzymes vs eDNA: select data][edna_select]) |
+| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations`, `select_edna_asv` (eDNA ASV abundances in long format — see [Enzymes vs eDNA: select data][edna_select]), `search_covariates` (covariates and joint sample sets for a target — see [Search covariates][search_cov]), `select_correlated` (features from `correlate_features` outputs, no database — see [Select eDNA features][select_corr]) |
 | `calculate_data` | `calculate/calculate_best_infiltration_v10_sql.json` (root and process), `calculate/soil_water_capacity_v10_sql.json` | `calculate_best_infiltration` (stratum 1): reads from the database, writes import-format Excel files plus a JSON sidecar, nothing to the database; the results are inserted with `insert_tabular_data` — see [Calculate BEST][calc_best]. `soil_water_capacity` (stratum 1): BEST with Monte Carlo uncertainty compared to euptfv2; analysis files only, no import files — see [Soil water capacity][swc] |
 | `search_data` | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` (stratum 1; read-only, printed and saved as csv) — see [Search sample observations][search_sample_observations] |
 | `pandas` | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` |
@@ -84,3 +84,5 @@ The root process is part of the primary key structure for process lookup. When t
 [plot_swc]: {{ site.baseurl }}/project_soil_hydraulics/plot_soil_hydraulics/
 [edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [edna_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
+[search_cov]: {{ site.baseurl }}/project_digit_soil/search_covariates/
+[select_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/

@@ -267,6 +267,10 @@ projects:
         url: /project_digit_soil/enzyme_edna_select/#13-edna-asv-abundances-select_edna_asv
       - title: "Correlate features"
         url: /project_digit_soil/enzyme_edna_correlation/
+      - title: "Search covariates"
+        url: /project_digit_soil/search_covariates/
+      - title: "Select correlated"
+        url: /project_digit_soil/enzyme_select_correlated/
 
 project_digit_soil:
   - title: Project Digit Soil
@@ -281,6 +285,14 @@ project_digit_soil:
         url: /project_digit_soil/enzyme_edna_select/
       - title: "Enzymes vs eDNA: correlations"
         url: /project_digit_soil/enzyme_edna_correlation/
+      - title: "Part 2: overview"
+        url: /project_digit_soil/enzyme_modeling/
+      - title: "2a: select eDNA features"
+        url: /project_digit_soil/enzyme_select_correlated/
+      - title: "2b + 2d: search covariates"
+        url: /project_digit_soil/search_covariates/
+      - title: "2c: enzymes vs covariates"
+        url: /project_digit_soil/enzyme_covariate_correlation/
 
 project_soil_hydraulics:
   - title: Project Soil Hydraulics
