@@ -25,7 +25,7 @@ The process `select_observations` (root `select_data`, stratum 1) saves numeric 
 | Several observations of a sample in one log (subsamples, replicates) | aggregated (`aggregate`) | kept as separate rows |
 | Instrument serial nr | no | `provision_serial_nr` |
 | Observation log | no | `observation_log_name`, `observation_log_tag` |
-| `<DL` and negative recordings | values only | values plus `below_dl__` and `uncertain__` flags |
+| `<DL`, `?value` and negative recordings | values only | values plus `below_dl__` and `uncertain__` flags |
 | Indicators | numeric | numeric only; nominal indicators are skipped with a warning |
 
 ## Job file
@@ -80,7 +80,7 @@ The scope is the same as for the ML select processes: `dataset` (required), `cam
 | `output_name` | `default` | `{indicator aliases joined by -}_{min_profile}-{max_profile}` |
 | `output_suffix` | `default` | Appended as `__{output_suffix}`; default = the class filter, `none` = nothing |
 | `exclude_below_dl` | `false` | Leave out values that replace a below-detection-limit recording (`<DL`, `<number`) |
-| `exclude_uncertain` | `false` | Leave out uncertain values (negative recordings stored as absolute values) |
+| `exclude_uncertain` | `false` | Leave out uncertain (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]) |
 
 There is no `aggregate` parameter: nothing is aggregated.
 
@@ -130,7 +130,7 @@ Each block registers its Parquet file as the latest ("previous") dataframe, like
 | `latitude_dd`, `longitude_dd`, `profile_min`, `profile_max` | Position and depth of the sample |
 | one column per indicator | The value, in the target unit |
 | `below_dl__<indicator>` | True where the value replaces a recording below the detection limit (`<DL` or `<number`), see [Below the detection limit][dl] |
-| `uncertain__<indicator>` | True where a negative recording was stored as its absolute value, see [Negative values][absolute] |
+| `uncertain__<indicator>` | True where a value is uncertain: imported as `?value`, or a negative recording stored as its absolute value, see [Negative values][absolute] |
 
 ### Companion JSON
 
@@ -159,3 +159,4 @@ Plot the selection with [plot_group_scatter][plot_group_scatter].
 [parquet_previous]: {{ site.baseurl }}/machine_learning/parquet_files/#the-previous-dataframe-previous_dataframe
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain

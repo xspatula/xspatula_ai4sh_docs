@@ -72,7 +72,7 @@ The other two job files in `process/plot/` differ only in `plot_type`, `observat
 | `indicator_array` | empty | Indicators to plot (columns of the Parquet); empty = all indicators of the selection |
 | `observation_log_array` | empty | Only these observation logs (names or tags), e.g. one site |
 | `mark_below_dl` | `true` | Draw values that replace a below-detection-limit recording as hollow markers |
-| `mark_uncertain` | `true` | Draw uncertain values (negative recordings stored as absolute values) as hollow markers with a dashed edge |
+| `mark_uncertain` | `true` | Draw uncertain (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]) as hollow markers with a dashed edge |
 | `mean_detected` | `true` | Where below-DL values are in the data, draw the mean of the values above the DL as a dashed line |
 | `log_scale` | `false` | Log axes; values ≤ 0 are left out |
 | `targetfeaturesymbols` | `default` | Symbol set for the axis labels; indicators without a symbol are labelled by column name |
@@ -108,7 +108,7 @@ Each group gets a colour from a fixed order of eight categorical hues, plus a ma
 |---|---|---|
 | Filled | A normal value | — |
 | Hollow | Replaces a below-DL recording (`<DL`, `<number`, flag `below_dl__<indicator>`), see [Below the detection limit][dl] | `mark_below_dl` |
-| Hollow, dashed edge | Uncertain: a negative recording stored as its absolute value (flag `uncertain__<indicator>`), see [Negative values][absolute] | `mark_uncertain` |
+| Hollow, dashed edge | Uncertain: imported as `?value`, or a negative recording stored as its absolute value (flag `uncertain__<indicator>`), see [Negative values][absolute] | `mark_uncertain` |
 
 Below-DL values sit on a line at the replacement value (e.g. 0.35 pmol·min⁻¹ for leu with the solve function `half`). Uncertain values are spread over the range, so without the dashed edge they would look like normal values.
 
@@ -176,3 +176,4 @@ Five readers analysed samples from the same site. Leu is below the detection lim
 [two_sets]: {{ site.baseurl }}/project_digit_soil/#two-sets-per-cell-all-and-good
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain

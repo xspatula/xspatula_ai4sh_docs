@@ -180,7 +180,7 @@ Characters other than letters, digits, `-` and `_` in the target name become `-`
 | `indicator_array` | array | empty | Only these indicators (name or alias) |
 | `exclude_indicator_array` | array | empty | Indicators never offered as covariates, e.g. the targets |
 | `exclude_below_dl` | boolean | true | Leave out covariate values that replace a below-detection-limit recording: they count as absent and are not in the values |
-| `exclude_uncertain` | boolean | true | Leave out uncertain covariate values (e.g. negative recordings stored as absolute): they count as absent and are not in the values |
+| `exclude_uncertain` | boolean | true | Leave out uncertain covariate values (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]): they count as absent and are not in the values |
 | `feature_level` | text | `provision` | Covariate key: `provision`, `provider` or `indicator` |
 | `match_level` | text | `sample` | Only `sample` is implemented |
 | `covariate_array` | array | empty | Empty = overview; else the covariates to combine (see [Tokens](#tokens)) |
@@ -200,3 +200,4 @@ The results will be published later.
 [overview_holdout]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#holdout
 [select_correlated]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
 [covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/
+[uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain

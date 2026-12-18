@@ -70,6 +70,8 @@ Job file `ai4sh/project_soil_hydraulics/process/plot/plot_soil_hydraulics_loenns
 
 `ksat_ptf` and `fc_wp_ptf` need the euptfv2 columns; without them they are skipped with a warning.
 
+Here "uncertain" is the status of a short Beerkan test (`status` `uncertain` in the `soil_water_capacity` output). `mark_uncertain` of [plot_group_scatter][plot_group_scatter] is a different parameter: it marks measurements flagged `uncertain` in the database. The two meet only where [Calculate BEST][calc_best] writes the results of a short test as `?<value>`, which the database stores flagged `uncertain`.
+
 ## Figures
 
 se-loennstorp 2024, default settings. The figures use these abbreviations, written out in each caption: θ water content, h suction (pressure head), FC field capacity, WP wilting point, PAW plant available water (AWC, available water capacity, in euptfv2), Ksat saturated hydraulic conductivity, PTF pedotransfer function, BEST Beerkan Estimation of Soil Transfer parameters.
@@ -123,10 +125,12 @@ Water content θ (m³ m⁻³) at field capacity (FC, circles) and at wilting poi
 Plant available water PAW = θ(FC) − θ(WP), the water content between field capacity and wilting point, in m³ m⁻³, per test. Solid bars are BEST with the Monte Carlo 5–95 % range; hatched bars are the euptfv2 available water capacity (AWC) with its 5–95 % range. The asterisk marks short tests. The BEST ranges are much narrower than the PTF ranges. 9-sand is missing: the test was too short for a BEST fit.
 
 {% capture notice-1 %}
-**Narrow is not the same as accurate.** The Monte Carlo covers only the input errors listed on [Soil water capacity][swc_mc] (soil moisture, bulk density, texture, pour times). It does not include the error of the BEST model itself, nor the choice of the retention model (BEST and euptfv2 use different forms). The PTF range, in contrast, includes the scatter of the training data.
+**Narrow is not the same as accurate.** The Monte Carlo covers only the input errors listed on [Soil water capacity]({{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#2-monte-carlo-uncertainty) (soil moisture, bulk density, texture, pour times). It does not include the error of the BEST model itself, nor the choice of the retention model (BEST and euptfv2 use different forms). The PTF range, in contrast, includes the scatter of the training data.
 {% endcapture %}
 
 <div class="notice--info">{{ notice-1 | markdownify }}</div>
 
 [swc]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/
 [swc_mc]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#2-monte-carlo-uncertainty
+[plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
+[calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/#short-tests-and-the-uncertain-flag
