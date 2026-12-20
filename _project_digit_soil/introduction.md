@@ -71,7 +71,7 @@ The enzyme rates are the `bob_enzymes_good` selection of the [instrument bias][i
 1. **Correlations** (notebook `enzyme_edna_correlation.ipynb`) of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
 2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 2a–2d select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples: see [Part 2 overview][enzyme_modeling]. The modelling itself is pending.
 
-The results will be published later.
+The Part 1 results are on [Enzymes vs eDNA: correlations][enzyme_edna_correlation_results]. The Part 2 results will be published later.
 
 Use **Next** at the bottom of each page to follow the pages in reading order.
 
@@ -82,3 +82,4 @@ Use **Next** at the bottom of each page to follow the pages in reading order.
 [enzyme_edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [enzyme_edna_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
 [enzyme_modeling]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
+[enzyme_edna_correlation_results]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/#results

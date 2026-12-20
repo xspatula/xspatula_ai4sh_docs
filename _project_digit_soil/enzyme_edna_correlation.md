@@ -9,7 +9,7 @@ excerpt: "Block 2 of enzyme_edna_correlation.ipynb correlates the enzyme activit
 permalink: /project_digit_soil/enzyme_edna_correlation/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-18 10:00:00 +0100
+last_modified_at: 2026-12-20 07:00:00 +0100
 ---
 
 Block 2 of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` correlates the five enzyme activity rates with the eDNA data selected in [block 1][select]. It uses a new process, `correlate_features` (root `plot`, stratum 1).
@@ -212,7 +212,88 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 
 ## Results
 
-The results will be published later.
+Results of the run of 2026-12-20, with the job files as delivered: target `bob_enzymes_good`, holdout 20 %, `min_n` 10, `alpha` 0.05 with Benjamini–Hochberg FDR, Spearman as the primary method. Click a figure to enlarge it.
+
+### Samples
+
+- **Target**: 292 samples with at least one good enzyme value. The holdout leaves out 58 of them (20 %), so the correlations use at most 234 samples.
+- **eDNA**: the indexes cover 168 samples; the ASV files 165 samples (prokaryotes, 96 475 ASVs) and 157 samples (fungi, 11 271 ASVs). Among the training samples with an enzyme value, 107 have prokaryote and 102 fungal eDNA.
+- **n per enzyme** (prokaryotes / fungi): leu 20 / 18, gla 96 / 91, gls 106 / 101, pho 101 / 96, xyl 74 / 69.
+
+leu has by far the fewest pairs: most leu readings are below the detection limit (245 of 300) and are left out of `bob_enzymes_good`. Every leu result rests on about 20 samples; see [Pairwise n](#pairwise-n).
+
+### Overview
+
+Number of significant features per enzyme (Spearman q < 0.05). Diversity and function: all significant, with the positive ones in brackets. Taxa: significant positives only (`positive_only`).
+
+| Group | Tested | leu | gla | gls | pho | xyl |
+|---|---|---|---|---|---|---|
+| Prokaryote diversity | 6 | 5 [1] | 0 | 2 [0] | 0 | 2 [0] |
+| Fungal diversity | 6 | 6 [5] | 0 | 0 | 0 | 0 |
+| Prokaryote functions | 3 | 0 | 1 [1] | 1 [1] | 0 | 0 |
+| Fungal functions | 4 | 3 [2] | 1 [1] | 1 [1] | 2 [1] | 2 [1] |
+| Prokaryote taxa, ASV | 674 of 67 441 | 0 | 0 | 1 | 39 | 3 |
+| Prokaryote taxa, genus | 517 of 1 737 | 0 | 0 | 0 | 13 | 0 |
+| Fungal taxa, ASV | 242 of 8 487 | 3 | 19 | 10 | 24 | 20 |
+| Fungal taxa, genus | 208 of 1 050 | 1 | 10 | 6 | 15 | 4 |
+
+For the taxa, "tested" is the number that passed `min_prevalence` (present in at least 20 % of the eDNA samples) out of all taxa at that rank.
+
+### Main findings
+
+- **Prokaryote richness is negatively related to enzyme activity.** Observed and chao1 richness correlate negatively with gls (r −0.25) and xyl (−0.32, −0.34), and, on 20 samples, with leu (about −0.5). With Pearson every prokaryote index is significant for gla, gls and xyl (|r| 0.29–0.42): lower richness and diversity, higher dominance, more activity.
+- **Fungal diversity** is significant only for leu (n = 18): positive with richness, evenness, Shannon and Simpson (r 0.48–0.57), negative with dominance.
+- **Predicted functions.** Prokaryote chemoheterotrophy correlates positively with gla (+0.31) and gls (+0.27). Ectomycorrhizal fungi correlate positively with four of the enzymes (gla +0.42, gls +0.38, xyl +0.36, pho +0.30); fungal saprotrophs negatively with pho (−0.23) and xyl (−0.29). For leu (n = 18): saprotrophs +0.61, arbuscular mycorrhizal fungi +0.55, plant pathogens −0.51.
+- **Fungal taxa give many more significant positives than prokaryote taxa**, although fewer are tested. Prokaryote taxa are significant almost only for pho. A shorter list also means a lighter FDR correction.
+- **The same fungal taxa recur across enzymes**, e.g. *Metapochonia* and *Cortinarius* for gla, gls and pho at both ASV and genus rank, and *Apiotrichum* for gla, gls, pho and xyl at ASV rank. This fits a shared driver of the enzymes (e.g. organic matter or soil type) as much as an enzyme-specific role.
+- **The correlations are moderate**: r mostly 0.3–0.5 for the taxa. The highest values (up to +0.72) are for leu, with only 18–20 samples.
+- **Pearson on the clr is often weaker** than Spearman on the abundance for the taxa (the dots in the bar plots). A gap between the two can come from the many zeros of a sparse taxon, which weigh differently in ranks and in the clr.
+
+None of this separates sites: see [Method caveats](#method-caveats).
+
+### Figures
+
+#### Diversity
+
+[![Prokaryote diversity vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_diversity.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_diversity.png" | relative_url }})
+
+**Prokaryote diversity.** Spearman (top) and Pearson (bottom) r of the five enzyme rates (rows, with n) against six alpha diversity indexes. `*` and bold: q < 0.05 for that method. Red is negative, blue-green positive.
+
+[![Fungal diversity vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_fungi_diversity.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_fungi_diversity.png" | relative_url }})
+
+**Fungal diversity.** As above, for the fungal indexes. Only leu (n = 18) has significant correlations.
+
+#### Functions
+
+[![Prokaryote functions vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_function.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_function.png" | relative_url }})
+
+**Prokaryote predicted functions**: chemoheterotrophy, human pathogens all and nitrogen fixation.
+
+[![Fungal functions vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_fungi_function.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_fungi_function.png" | relative_url }})
+
+**Fungal predicted functions**: ectomycorrhizal fungi, arbuscular mycorrhizal fungi, fungal saprotrophs and fungal plant pathogens.
+
+#### Taxa
+
+One panel per enzyme with the top 10 significant positive taxa. The bar is the Spearman r, the black dot the Pearson r on the clr. The panel title gives n and the number of significant positives of the taxa tested. At ASV rank the label is the ASV key and its deepest named rank (k kingdom, p phylum, c class, o order, f family, g genus, s species).
+
+[![Prokaryote ASVs vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_asv.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_asv.png" | relative_url }})
+
+**Prokaryote taxa, ASV rank** (ai4sh-16s). leu and gla have no significant positive ASV.
+
+[![Prokaryote genera vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_genus.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_genus.png" | relative_url }})
+
+**Prokaryote taxa, genus rank.** Only pho has significant positive genera.
+
+[![Fungal ASVs vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_fungi_asv.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_fungi_asv.png" | relative_url }})
+
+**Fungal taxa, ASV rank** (ai4sh-its).
+
+[![Fungal genera vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_fungi_genus.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_fungi_genus.png" | relative_url }})
+
+**Fungal taxa, genus rank.**
+
+The full lists, with r, p, q and n per method for every tested pair, are in the csv files of the run (see [Output](#output)).
 
 ## Method caveats
 
