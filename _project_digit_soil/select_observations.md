@@ -148,10 +148,10 @@ Current result for `bob_enzymes`: 300 observations of 300 samples, 10 serial nrs
 
 ## Next step
 
-Plot the selection with [plot_group_scatter][plot_group_scatter].
+[Instrument bias][instrument_bias]: compare the readers by plotting the selection with [plot_group_scatter][plot_group_scatter].
 
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
-[two_sets]: {{ site.baseurl }}/project_digit_soil/#two-sets-per-cell-all-and-good
+[two_sets]: {{ site.baseurl }}/project_digit_soil/instrument_bias/#two-sets-per-cell-all-and-good
 [select_data]: {{ site.baseurl }}/machine_learning/select_data/
 [select_scope]: {{ site.baseurl }}/machine_learning/select_data/#scope
 [select_filters]: {{ site.baseurl }}/machine_learning/select_data/#class-filters
@@ -160,3 +160,4 @@ Plot the selection with [plot_group_scatter][plot_group_scatter].
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[instrument_bias]: {{ site.baseurl }}/project_digit_soil/instrument_bias/

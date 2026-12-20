@@ -24,7 +24,7 @@ Every run cell starts with the line `#%%script false --no-raise-error`. As deliv
 
 ## 1.1 Enzyme activity
 
-This cell uses the existing process [select_observations][select_observations] with the job `process/select/select_bob_observations.json`, the same job as in `instrument_bias.ipynb` (see [Project Digit Soil][intro]). If you have already run it there, rerun it only if the database has changed.
+This cell uses the existing process [select_observations][select_observations] with the job `process/select/select_bob_observations.json`, the same job as in `instrument_bias.ipynb` (see [Instrument bias][intro]). If you have already run it there, rerun it only if the database has changed.
 
 - The five rates are the `leu`, `gla`, `gls`, `pho` and `xyl activity rate`.
 - The correlations use `bob_enzymes_good`, which leaves out values below the detection limit and uncertain values (`exclude_below_dl`, `exclude_uncertain`). To keep them, set `target_dataframe` to `bob_enzymes` in the correlation jobs.
@@ -130,7 +130,7 @@ The results will be published later.
 
 [Enzymes vs eDNA: correlations][correlation]
 
-[intro]: {{ site.baseurl }}/project_digit_soil/
+[intro]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
 [select_data]: {{ site.baseurl }}/machine_learning/select_data/
 [correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/

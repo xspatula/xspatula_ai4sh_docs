@@ -149,7 +149,7 @@ Click a figure to enlarge it.
 
 ### Strip plot, all sites: all values and good values
 
-All values (`bob_enzymes`). The spread between instruments mixes instrument and site (see the caution on [Project Digit Soil][project]): `bob-02` has the widest range, but it is also the only reader at four sites (es-arkaute, nl-boermarke-zeijen and the two gb sites). For leu, nearly all values are hollow at the replacement value, so the solid medians sit at 0.35 while the dashed means of the detected values are at 10–23 pmol·min⁻¹. The dashed hollow markers are the uncertain values, e.g. in the bob-02 leu column.
+All values (`bob_enzymes`). The spread between instruments mixes instrument and site (see the caution on [Instrument bias][project]): `bob-02` has the widest range, but it is also the only reader at four sites (es-arkaute, nl-boermarke-zeijen and the two gb sites). For leu, nearly all values are hollow at the replacement value, so the solid medians sit at 0.35 while the dashed means of the detected values are at 10–23 pmol·min⁻¹. The dashed hollow markers are the uncertain values, e.g. in the bob-02 leu column.
 
 [![Values per serial nr, strip plot, all sites, all values]({{ "/assets/media/project_digit_soil/bob_strip_serial_all.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_strip_serial_all.png" | relative_url }})
 
@@ -171,9 +171,9 @@ Five readers analysed samples from the same site. Leu is below the detection lim
 
 [![Indicator vs indicator by serial nr, se-loennstorp 2024, good values]({{ "/assets/media/project_digit_soil/bob_scatter_serial_loennstorp_good.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_scatter_serial_loennstorp_good.png" | relative_url }})
 
-[project]: {{ site.baseurl }}/project_digit_soil/
+[project]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
-[two_sets]: {{ site.baseurl }}/project_digit_soil/#two-sets-per-cell-all-and-good
+[two_sets]: {{ site.baseurl }}/project_digit_soil/instrument_bias/#two-sets-per-cell-all-and-good
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain

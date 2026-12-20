@@ -201,11 +201,11 @@ The two-step route (translate, then manage) works as described for Agrolab on [T
 
 ## Next
 
-Instrument comparison by serial nr → [Project Digit Soil][project_digit_soil].
+Instrument comparison by serial nr → [Project Digit Soil: instrument bias][project_digit_soil].
 
 
 [observation]: {{ site.baseurl }}/observation/
-[project_digit_soil]: {{ site.baseurl }}/project_digit_soil/
+[project_digit_soil]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
 [insert_agrolab]: {{ site.baseurl }}/observation/insert_agrolab/
 [translate_agrolab]: {{ site.baseurl }}/observation/translate_agrolab/
 [setup_process_insert]: {{ site.baseurl }}/setup_process/insert/

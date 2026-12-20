@@ -26,7 +26,7 @@ The analysis projects do not change the loaded observations; what they write bac
 | Project | Folder | Purpose |
 |---|---|---|
 | [Project NeoSpectra][neospectra] | `project_neospectra/` | Predict soil indicators from NeoSpectra near-infrared spectra with machine learning |
-| [Project Digit Soil][digit_soil] | `project_digit_soil/` | Compare Digit Soil enzymatic activity readers by instrument serial nr (instrument bias) |
+| [Project Digit Soil][digit_soil] | `project_digit_soil/` | Digit Soil enzymatic activity: instrument bias of the readers (BOB) by serial nr, and enzymatic activity vs eDNA |
 | [Project DB CRUD][db_crud] | `project_db_crud_examples/` | Examples of how to work with the database: create, read (search), update, delete |
 | [Project Soil Hydraulics][soil_hydraulics] | `project_soil_hydraulics/` | Field capacity, wilting point and plant available water from Beerkan infiltration tests (BEST) with Monte Carlo uncertainty, compared to the euptfv2 pedotransfer functions |
 

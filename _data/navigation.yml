@@ -279,6 +279,8 @@ project_digit_soil:
         url: /project_digit_soil/
       - title: "Select observations"
         url: /project_digit_soil/select_observations/
+      - title: "Instrument bias"
+        url: /project_digit_soil/instrument_bias/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
       - title: "Enzymes vs eDNA: select data"

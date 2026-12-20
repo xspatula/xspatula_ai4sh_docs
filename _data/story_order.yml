@@ -94,3 +94,14 @@
 - /machine_learning/select_data/
 - /machine_learning/parquet_files/
 - /machine_learning/plot_data/
+# Project Digit Soil (sidebar order of "project_digit_soil")
+- /project_digit_soil/
+- /project_digit_soil/select_observations/
+- /project_digit_soil/instrument_bias/
+- /project_digit_soil/plot_group_scatter/
+- /project_digit_soil/enzyme_edna_select/
+- /project_digit_soil/enzyme_edna_correlation/
+- /project_digit_soil/enzyme_modeling/
+- /project_digit_soil/enzyme_select_correlated/
+- /project_digit_soil/search_covariates/
+- /project_digit_soil/enzyme_covariate_correlation/

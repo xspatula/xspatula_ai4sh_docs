@@ -228,7 +228,7 @@ The results will be published later.
 The Part 2 step 2a reads `method_pipeline` from the taxa json. A taxa json written before this key existed must be rerun once.
 
 [select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
-[instrument_bias]: {{ site.baseurl }}/project_digit_soil/#instrument-bias
+[instrument_bias]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
 [part2]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
 [search_covariates]: {{ site.baseurl }}/project_digit_soil/search_covariates/
 [select_correlated]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
