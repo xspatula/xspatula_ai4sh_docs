@@ -12,7 +12,7 @@ date: 2026-12-09 08:00:00 +0100
 last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is not meant for machine learning. With `exclude_below_dl` and `exclude_uncertain` it can also save a screened selection with only the "good" values.
+The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is generic: it works for any provision with numeric indicators, not only Digit Soil (here it selects the BOB enzyme rates for [Instrument bias][instrument_bias]). It is not meant for machine learning. With `exclude_below_dl` and `exclude_uncertain` it can also save a screened selection with only the "good" values.
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_observations_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `_Select_observations` in `src/ai4sh/select.py`, `_Retrieve_observations_for_scope` in `src/postgres/pg_ai4sh.py`

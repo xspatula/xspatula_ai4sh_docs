@@ -12,7 +12,7 @@ date: 2026-12-09 08:00:00 +0100
 last_modified_at: 2026-12-11 08:00:00 +0100
 ---
 
-The process `plot_group_scatter` (root `plot`, stratum 1) plots a [select_observations][select_observations] Parquet file with every observation coloured and marked by a group. Grouped by serial nr (the default) it compares instruments; grouped by observation log, sampling log, campaign or dataset it compares those with the same process. Values below the detection limit and uncertain values are marked, and a dashed line shows the mean of the values above the detection limit.
+The process `plot_group_scatter` (root `plot`, stratum 1) plots a [select_observations][select_observations] Parquet file with every observation coloured and marked by a group. It is generic: it works on any `select_observations` file. Grouped by serial nr (the default) it compares instruments, as in [Instrument bias][instrument_bias]; grouped by observation log, sampling log, campaign or dataset it compares those with the same process. Values below the detection limit and uncertain values are marked, and a dashed line shows the mean of the values above the detection limit.
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/plot/plot_group_scatter_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `_Plot_group_scatter`, `_Group_styles` and `_Scatter_group` in `src/ai4sh/plot.py`
@@ -177,3 +177,4 @@ Five readers analysed samples from the same site. Leu is below the detection lim
 [dl]: {{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[instrument_bias]: {{ site.baseurl }}/project_digit_soil/instrument_bias/

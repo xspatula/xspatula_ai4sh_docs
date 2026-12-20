@@ -136,7 +136,7 @@ For leu, most values are gone in the good set (300 → 41):
 
 ## Generic processes
 
-Both processes are generic: `select_observations` works for any provision with numeric indicators, and `plot_group_scatter` also compares observation logs, sampling logs, campaigns or datasets.
+Both processes used here are generic and are listed under the shared processes: [Select observations][select_observations] works for any provision with numeric indicators, and [Group scatter plot][plot_group_scatter] also compares observation logs, sampling logs, campaigns or datasets. Each page states this in its introduction.
 
 ## Next step
 
