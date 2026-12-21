@@ -5,14 +5,14 @@ sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Step 2a: the process select_correlated (root select_data, no database) selects features from correlate_features outputs and prints them as a covariate_array for search_covariates."
+excerpt: "Step 3.1.1: the process select_correlated (root select_data, no database) selects features from correlate_features outputs and prints them as a covariate_array for identify_covariates."
 permalink: /project_digit_soil/enzyme_select_correlated/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-18 07:00:00 +0100
+last_modified_at: 2026-12-21 07:00:00 +0100
 ---
 
-Step 2a of [Part 2][overview] (notebook cell 1) selects the eDNA features per enzyme from the [Part 1 correlations][correlation]. It uses a new process, `select_correlated` (root `select_data`, stratum 1). It reads only files; it does not use the database. Step 2c uses the same process for the [covariates][covariate_correlation].
+Step 3.1.1 of [Part 2][overview] selects the eDNA features per enzyme from the [Part 1 correlations][correlation]. It uses a new process, `select_correlated` (root `select_data`, stratum 1). It reads only files; it does not use the database. Step 3.2.3 uses the same process for the [covariates][covariate_correlation].
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_correlated_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `src/ai4sh/select_correlated.py` (`Select_correlated`, `Select_correlated_mixin`)
@@ -70,17 +70,17 @@ r, q and n are those of the primary method of the correlation run (Spearman, unl
 
 - **Printed**, per enzyme: one line per selected feature with group, label, r, q and n. A group with nothing selected prints "(none selected)".
 - **`{output_root_fp}/{output_name}.json`**: the selection per enzyme and group (feature, label, r, q, n), plus `covariate_array` (union over the enzymes) and `covariate_array_by_target`. The modelling will read the selected features from here, including the individual taxa.
-- **Printed copy-paste block** `"covariate_array": [...]`, the union over the enzymes, ready to paste into the [combine job][combine].
+- **Printed copy-paste block** `"covariate_array": [...]`, the union over the enzymes, ready to paste into the [sample-set job][sample_set] (step 4).
 
-## Translation into search tokens
+## Translation into identify_covariates tokens
 
-The `covariate_array` uses the tokens that [search_covariates][search_covariates] understands:
+The `covariate_array` uses the tokens that [identify_covariates][identify_covariates] understands:
 
-| Group | Token | Meaning in the search |
+| Group | Token | Meaning in identify_covariates |
 |---|---|---|
-| eDNA taxa (`feature_role` `edna_asv`) | one token `edna@{method_pipeline}`, e.g. `edna@pipeline-x` (made up) | The search only knows whether a sample has eDNA from that pipeline. The individual taxa stay in the json |
-| eDNA index or other indicator | the indicator name | Resolved by the search to all provisions of that indicator, as one OR-group |
-| Covariate from 2c | the key `{indicator}@{provision}`, e.g. `ph-water@lab-a` (made up) | Passed through unchanged |
+| eDNA taxa (`feature_role` `edna_asv`) | one token `edna@{method_pipeline}`, e.g. `edna@pipeline-x` (made up) | `identify_covariates` only knows whether a sample has eDNA from that pipeline. The individual taxa stay in the json |
+| eDNA index or other indicator | the indicator name | Resolved by `identify_covariates` to all provisions of that indicator, as one OR-group |
+| Covariate from 3.2.3 | the key `{indicator}@{provision}`, e.g. `ph-water@lab-a` (made up) | Passed through unchanged |
 
 An eDNA taxa group whose json has no `method_pipeline` stops the process with an error. Rerun that Part 1 job once; it now records the pipeline.
 
@@ -103,10 +103,10 @@ The results will be published later.
 
 ## Next step
 
-[Search covariates (2b)][search_covariates]
+[Identify covariates (3.2.1)][identify_covariates]
 
 [overview]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
 [correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
 [covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/
-[search_covariates]: {{ site.baseurl }}/project_digit_soil/search_covariates/
-[combine]: {{ site.baseurl }}/project_digit_soil/search_covariates/#step-2d-combine
+[identify_covariates]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
+[sample_set]: {{ site.baseurl }}/project_digit_soil/identify_covariates/#sample-set

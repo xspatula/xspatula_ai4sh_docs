@@ -88,8 +88,8 @@ The `select_data` root holds the processes that read from the database and save 
 | `select/compile_dataset_v10_sql.json` | `compile_dataset` | Join saved spectra/indicator/covariate files on `sample_id`, keeping samples present in all inputs |
 | `select/select_observations_v10_sql.json` | `select_observations` | Numeric indicators unaggregated, one row per observation, with group columns, provision serial nr and `below_dl`/`uncertain` flags (not for ML), see [Select observations][select_observations] |
 | `select/select_edna_asv_v10_sql.json` | `select_edna_asv` | eDNA ASV abundances of one method pipeline (e.g. ai4sh-16s, ai4sh-its), long format, one row per observation and ASV (role `edna_asv`), see [Enzymes vs eDNA: select data][edna_select] |
-| `select/search_covariates_v10_sql.json` | `search_covariates` | Covariates (measurements, classes, spectra, eDNA) available for the samples of a target with their overlap; for a chosen set the joint sample set, with greedy dropping to reach `min_samples`, see [Search covariates][search_cov] |
-| `select/select_correlated_v10_sql.json` | `select_correlated` | Select features from `correlate_features` outputs and print them as a `covariate_array` for `search_covariates` (no database), see [Select eDNA features][select_corr] |
+| `select/identify_covariates_v10_sql.json` | `identify_covariates` | Covariates (measurements, classes, spectra, eDNA) available for the samples of a target with their overlap; for a chosen set the joint sample set, with greedy dropping to reach `min_samples`, see [Identify covariates][identify_cov] |
+| `select/select_correlated_v10_sql.json` | `select_correlated` | Select features from `correlate_features` outputs and print them as a `covariate_array` for `identify_covariates` (no database), see [Select eDNA features][select_corr] |
 | `plot/plot_group_scatter_v10_sql.json` | `plot_group_scatter` | Plot a `select_observations` file coloured by serial nr, observation log, sampling log, campaign or dataset (root `plot`), see [Group scatter plot][plot_group_scatter] |
 | `plot/plot_soil_hydraulics_v10_sql.json` | `plot_soil_hydraulics` | Figures of the `soil_water_capacity` output: texture triangle, infiltration, Ksat, retention curves, FC/WP and PAW against euptfv2 (root `plot`), see [Plot soil hydraulics][plot_swc] |
 | `plot/correlate_features_v10_sql.json` | `correlate_features` | Spearman/Pearson correlation of targets (e.g. enzyme rates) with indicator features or eDNA taxa at a chosen rank, Benjamini–Hochberg FDR, heatmap or top significant features per target (root `plot`), see [Enzymes vs eDNA: correlations][edna_corr] |
@@ -184,5 +184,5 @@ Key fields:
 [plot_swc]: {{ site.baseurl }}/project_soil_hydraulics/plot_soil_hydraulics/
 [edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [edna_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
-[search_cov]: {{ site.baseurl }}/project_digit_soil/search_covariates/
+[identify_cov]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
 [select_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/

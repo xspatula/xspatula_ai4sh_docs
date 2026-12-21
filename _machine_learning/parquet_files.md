@@ -291,14 +291,14 @@ example:
     {
       "process": "inspect_pandas_dataset",
       "parameters": {
-        "project_root_fp": "./project_x/data/search",
+        "project_root_fp": "./project_x/data/identify",
         "parquet_file": "a.parquet"
       }
     },
     {
       "process": "inspect_pandas_dataset",
       "parameters": {
-        "project_root_fp": "./project_x/data/search",
+        "project_root_fp": "./project_x/data/identify",
         "parquet_file": "b.parquet"
       }
     }

@@ -1,26 +1,26 @@
 ---
-title: "Search Covariates"
+title: "Identify Covariates"
 layout: single
 sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "The process search_covariates (root select_data) lists the covariates available for the samples of a target with their sample overlap (overview), and for a chosen set finds the joint sample set, dropping covariates greedily to reach min_samples (combine)."
-permalink: /project_digit_soil/search_covariates/
+excerpt: "The process identify_covariates (root select_data) lists the covariates available for the samples of a target with their sample overlap (overview), and for a chosen set finds the joint sample set, dropping covariates greedily to reach min_samples (sample set)."
+permalink: /project_digit_soil/identify_covariates/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-18 10:00:00 +0100
+last_modified_at: 2026-12-21 07:00:00 +0100
 ---
 
-The process `search_covariates` (root `select_data`, stratum 1) answers two questions for a target, e.g. an enzyme activity rate:
+The process `identify_covariates` (root `select_data`, stratum 1) answers two questions for a target, e.g. an enzyme activity rate:
 
 - **Overview**: which covariates do the target samples have, and how many samples does each share with the target?
-- **Combine**: for a chosen set of covariates, how many samples have the target and all of them, and which covariates should be dropped when that is too few?
+- **Sample set**: for a chosen set of covariates, how many samples have the target and all of them, and which covariates should be dropped when that is too few?
 
-The process is generic. The enzymes of [Part 2][overview] (steps 2b and 2d) are the example here; it will be reused for other targets and later for satellite covariates.
+The process is generic. The enzymes of [Part 2][overview] (steps 3.2.1 and 4) are the example here; it will be reused for other targets and later for satellite covariates.
 
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/search_covariates_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `src/ai4sh/search_covariates.py` (`Search_covariates_mixin`, `Greedy_drop`); database queries `_Retrieve_presence_for_scope` and `_Retrieve_values_for_scope` in `src/postgres/pg_ai4sh.py`
+**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/identify_covariates_v10_sql.json`<br>
+**Code** (in `xspatula_ai4sh`): `src/ai4sh/identify_covariates.py` (`Identify_covariates_mixin`, `Greedy_drop`); database queries `_Retrieve_presence_for_scope` and `_Retrieve_values_for_scope` in `src/postgres/pg_ai4sh.py`
 
 ## Target
 
@@ -37,7 +37,7 @@ The core idea is to query the database once and do everything else in memory:
 2. The filters are applied to these rows: `provider_array`, `provision_array`, `analysis_method_array`, `indicator_array` and `exclude_indicator_array`. The covariate key is built (`feature_level`).
 3. The result is a boolean matrix, samples × covariates. Every later step works on it, without the database.
 
-The stored rows are reused while the query is unchanged and the job has `"overwrite": false`. The query depends only on the scope, the target samples, `kind_array`, `match_level` and the two exclude flags (`query_hash` in `{output_name}_presence.json`). Changing a filter or `feature_level` therefore needs no new query, and the combine step is fast.
+The stored rows are reused while the query is unchanged and the job has `"overwrite": false`. The query depends only on the scope, the target samples, `kind_array`, `match_level` and the two exclude flags (`query_hash` in `{output_name}_presence.json`). Changing a filter or `feature_level` therefore needs no new query, and the sample-set step is fast.
 
 A measurement does not count as present when its value is missing (equal to a missing-value code), and by default not when it is below the detection limit or uncertain (`exclude_below_dl`, `exclude_uncertain`, both true). This matches the target side, e.g. `bob_enzymes_good`.
 
@@ -62,15 +62,15 @@ Spectra and eDNA always keep their source, whatever `feature_level`:
 
 `match_level` sets how a covariate is matched to a target value. Only `sample` is implemented: the covariate must be on the same `sample_id`. Matching on site or location is prepared for (`_Match_key`) but not available yet.
 
-## Step 2b: overview {#step-2b-overview}
+## Overview (step 3.2.1) {#overview}
 
-Job `ai4sh/project_digit_soil/process/search/search_covariates_enzyme_overview.json`, with an empty `covariate_array`:
+Job `ai4sh/project_digit_soil/process/identify/identify_covariates_enzyme_overview.json`, with an empty `covariate_array`:
 
 ```json
 {
   "process": [
     {
-      "process": "search_covariates",
+      "process": "identify_covariates",
       "overwrite": true,
       "parameters": {
         "dataset": "ai4sh",
@@ -105,13 +105,13 @@ Job `ai4sh/project_digit_soil/process/search/search_covariates_enzyme_overview.j
 
 - Printed, grouped by kind: each covariate with the number of samples it shares with each target. Counts below `min_samples` are flagged ⚠️.
 - `{output_name}_overlap.csv`: per covariate the kind, indicator, provider, provision and analysis method, and for each target the number (`n …`) and percentage (`pct …`) of target samples shared.
-- With `save_values` (default true): the numeric values of the measurement covariates, the mean per sample, one column per `{indicator}@{provision}`. Below-DL and uncertain values are left out here too, with the same two flags. Saved as `{output_name}_values.parquet` and `.json` (`role: covariate_values`). The values file has its own hash, which also covers the filters and `feature_level`, because they choose its columns; it is reused while that hash is unchanged and `overwrite` is false. This needs `feature_level` `provision`, so that one column is one provision and one unit. The values file is the feature input of [step 2c][covariate_correlation].
+- With `save_values` (default true): the numeric values of the measurement covariates, the mean per sample, one column per `{indicator}@{provision}`. Below-DL and uncertain values are left out here too, with the same two flags. Saved as `{output_name}_values.parquet` and `.json` (`role: covariate_values`). The values file has its own hash, which also covers the filters and `feature_level`, because they choose its columns; it is reused while that hash is unchanged and `overwrite` is false. This needs `feature_level` `provision`, so that one column is one provision and one unit. The values file is the feature input of [step 3.2.2][covariate_correlation].
 
-The files are written in `{output_root_fp}/{output_sub_fp}`; the default sub path is `search`.
+The files are written in `{output_root_fp}/{output_sub_fp}`; the default sub path is `identify`.
 
-## Step 2d: combine {#step-2d-combine}
+## Sample set (step 4) {#sample-set}
 
-Job `ai4sh/project_digit_soil/process/search/search_covariates_enzyme_combine.json`: the same parameters as the overview, with `covariate_array` and `required_array` filled and `"overwrite": false`, so the presence matrix of step 2b is reused. A made-up example:
+Job `ai4sh/project_digit_soil/process/identify/identify_covariates_enzyme_samples.json`: the same parameters as the overview, with `covariate_array` and `required_array` filled and `"overwrite": false`, so the presence matrix of step 3.2.1 is reused. A made-up example:
 
 ```json
         "covariate_array": [
@@ -135,7 +135,7 @@ A token in `covariate_array` or `required_array` can be:
 
 Tokens that match nothing are reported as not found. Covariates in `required_array` are added to the covariates if they are not already listed, and are never dropped.
 
-### Search per target
+### Per target
 
 For each target:
 
@@ -183,13 +183,13 @@ Characters other than letters, digits, `-` and `_` in the target name become `-`
 | `exclude_uncertain` | boolean | true | Leave out uncertain covariate values (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]): they count as absent and are not in the values |
 | `feature_level` | text | `provision` | Covariate key: `provision`, `provider` or `indicator` |
 | `match_level` | text | `sample` | Only `sample` is implemented |
-| `covariate_array` | array | empty | Empty = overview; else the covariates to combine (see [Tokens](#tokens)) |
+| `covariate_array` | array | empty | Empty = overview; else the covariates of the sample set (see [Tokens](#tokens)) |
 | `required_array` | array | empty | Covariates (same syntax) never dropped |
 | `min_samples` | integer | 30 | Minimum samples with the target and all covariates |
 | `holdout_source` | text | empty | `correlate_features` json with `holdout.test_sample_ids` |
 | `save_values` | boolean | true | Overview only: also save the numeric covariate values; needs `feature_level` `provision` |
 | `output_root_fp` | text | `./data` | Root folder (relative to the project root) |
-| `output_sub_fp` | text | `default` | Sub path; `default` = `search` |
+| `output_sub_fp` | text | `default` | Sub path; `default` = `identify` |
 | `output_name` | text | `default` | Output stem; `default` = `covariates_{targets}` (first word of each target) |
 
 ## Results

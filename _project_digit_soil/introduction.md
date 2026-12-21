@@ -9,7 +9,7 @@ excerpt: "Digit Soil and the SEAR method for soil enzymatic activity, the five e
 permalink: /project_digit_soil/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-20 07:00:00 +0100
+last_modified_at: 2026-12-21 07:00:00 +0100
 ---
 
 ## Digit Soil and the SEAR method
@@ -69,7 +69,7 @@ Is enzymatic activity related to the soil's microbial community as seen in eDNA?
 The enzyme rates are the `bob_enzymes_good` selection of the [instrument bias][instrument_bias] study (values above the detection limit and not uncertain). The work is in two parts:
 
 1. **Correlations** (notebook `enzyme_edna_correlation.ipynb`) of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
-2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 2a–2d select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples: see [Part 2 overview][enzyme_modeling]. The modelling itself is pending.
+2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 3 (select features) and 4 (compile the sample set) select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples: see [Part 2 overview][enzyme_modeling]. The modelling itself is pending.
 
 The Part 1 results are on [Enzymes vs eDNA: correlations][enzyme_edna_correlation_results]. The Part 2 results will be published later.
 
