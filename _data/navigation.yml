@@ -295,6 +295,8 @@ project_digit_soil:
         url: /project_digit_soil/identify_covariates/
       - title: "3.2.2–3.2.3: enzymes vs covariates"
         url: /project_digit_soil/enzyme_covariate_correlation/
+      - title: "6: modelling the enzymes"
+        url: /project_digit_soil/enzyme_model/
 
 project_soil_hydraulics:
   - title: Project Soil Hydraulics

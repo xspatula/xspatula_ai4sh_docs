@@ -59,7 +59,7 @@ Further roots are registered at the top of the process files that use them, rath
 
 | Root process | Registered in | Processes |
 |---|---|---|
-| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations`, `select_edna_asv` (eDNA ASV abundances in long format — see [Enzymes vs eDNA: select data][edna_select]), `identify_covariates` (covariates and joint sample sets for a target — see [Identify covariates][identify_cov]), `select_correlated` (features from `correlate_features` outputs, no database — see [Select eDNA features][select_corr]) |
+| `select_data` | each `select/*.json` file | `compile_dataset_from_db`, `select_indicator`, `select_spectra_only`, `select_indicator_only`, `select_covariate_only`, `compile_dataset`, `select_observations`, `select_edna_asv` (eDNA ASV abundances in long format — see [Enzymes vs eDNA: select data][edna_select]), `identify_covariates` (covariates and joint sample sets for a target — see [Identify covariates][identify_cov]), `select_correlated` (features from `correlate_features` outputs, no database — see [Select eDNA features][select_corr]), `compile_model_data` (the modelling Parquet of one target from an `identify_covariates` sample set and `select_correlated` selections, no database — see [Modelling the enzymes][enzyme_model]) |
 | `calculate_data` | `calculate/calculate_best_infiltration_v10_sql.json` (root and process), `calculate/soil_water_capacity_v10_sql.json` | `calculate_best_infiltration` (stratum 1): reads from the database, writes import-format Excel files plus a JSON sidecar, nothing to the database; the results are inserted with `insert_tabular_data` — see [Calculate BEST][calc_best]. `soil_water_capacity` (stratum 1): BEST with Monte Carlo uncertainty compared to euptfv2; analysis files only, no import files — see [Soil water capacity][swc] |
 | `search_data` | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` (stratum 1; read-only, printed and saved as csv) — see [Search sample observations][search_sample_observations] |
 | `pandas` | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` |
@@ -86,3 +86,4 @@ The root process is part of the primary key structure for process lookup. When t
 [edna_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
 [identify_cov]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
 [select_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
+[enzyme_model]: {{ site.baseurl }}/project_digit_soil/enzyme_model/

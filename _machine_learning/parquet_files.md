@@ -317,7 +317,7 @@ Schematic of the output:
 ```
 
 All other parameters take their defaults here: `columns_units_data` true, `max_rows` 0 and `show_size`
-true. A real example is [Part 3 of Enzymes vs eDNA][enzyme_inspect], with seven files in one job.
+true. A real example is [section 5 of Enzymes vs eDNA, Part 2][enzyme_inspect], with seven files in one job.
 
 ## Compile
 
@@ -343,4 +343,4 @@ Joining several selections into one dataset (`compile_dataset`) has its own page
 [select_covariates]: {{ site.baseurl }}/machine_learning/select_data/#select-covariates
 [compile]: {{ site.baseurl }}/machine_learning/compile/
 [compiled_json]: {{ site.baseurl }}/machine_learning/compile/#the-compiled-companion-json
-[enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#part-3-optional-inspect-the-parquet-files
+[enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#5-inspect-the-parquet-files-optional

@@ -9,7 +9,7 @@ excerpt: "Training and evaluating regressors on AI4SoilHealth spectra and covari
 permalink: /machine_learning/ml_model/
 author_profile: false
 date: 2026-10-26 08:00:00 +0200
-last_modified_at: 2026-11-06 12:00:00 +0100
+last_modified_at: 2026-12-21 07:00:00 +0100
 ---
 
 The process `regression_modeling` trains and evaluates regressors on compiled datasets that must include both indicators and input features (spectra and/or other covariates) (see
@@ -42,6 +42,15 @@ blocks of the notebook:
   (`test_size`); the model is fitted on the training samples and scored on the test samples;
 - **k-fold** (`kfold: true`, tag `kf`): every sample is predicted once by a model fitted on the other folds
   (`folds`); the saved model is then fitted on all samples.
+
+**Fixed test set.** When the input dataframe has a boolean column `is_test`, that column is the test set, and
+`test_size` is not used. The run prints `Holdout: is_test column (n test samples); test_size not used`, and the
+pipeline json records `holdout: {column, n_test, key}`. `is_test` is a metadata column, never modelled. Without
+the column, the test samples are those with the lowest hash of their `sample_id`, as before. An example is
+[Modelling the enzymes][enzyme_model], where the test samples are fixed upstream.
+
+**A regressor that fails is skipped.** If a regressor raises a `ValueError` when it is fitted, a warning names it
+and the other regressors still run.
 
 Two indicators, three regressors and both modes give 2 × 3 × 2 = 12 models.
 
@@ -180,3 +189,4 @@ updating xspatula_ai4sh.
 [ml_model_imp_only]: {{ site.baseurl }}/machine_learning/ml_model/importance/#importance-without-the-model-tests
 [ml_model_out]: {{ site.baseurl }}/machine_learning/ml_model/output/
 [ml_settings_custom]: {{ site.baseurl }}/machine_learning/ml_settings/#create-a-custom-set
+[enzyme_model]: {{ site.baseurl }}/project_digit_soil/enzyme_model/
