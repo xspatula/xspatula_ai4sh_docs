@@ -14,8 +14,7 @@ last_modified_at: 2026-12-11 08:00:00 +0100
 
 The process `plot_group_scatter` (root `plot`, stratum 1) plots a [select_observations][select_observations] Parquet file with every observation coloured and marked by a group. It is generic: it works on any `select_observations` file. Grouped by serial nr (the default) it compares instruments, as in [Instrument bias][instrument_bias]; grouped by observation log, sampling log, campaign or dataset it compares those with the same process. Values below the detection limit and uncertain values are marked, and a dashed line shows the mean of the values above the detection limit.
 
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/plot/plot_group_scatter_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `_Plot_group_scatter`, `_Group_styles` and `_Scatter_group` in `src/ai4sh/plot.py`
+**Definition**: `setup/zzz/ai4sh/setup_processes/json/plot/plot_group_scatter_v10_sql.json`
 
 ## Job file
 
@@ -145,11 +144,17 @@ project_digit_soil/data/observation/digit-soil-bob/ai4sh/plot/
 
 ## Examples
 
-Click a figure to enlarge it.
+The examples follow the plot cells of `instrument_bias.ipynb`, in notebook order. Click a figure to enlarge it.
 
-### Strip plot, all sites: all values and good values
+### Indicator vs indicator, all sites
 
-All values (`bob_enzymes`). The spread between instruments mixes instrument and site (see the caution on [Instrument bias][project]): `bob-02` has the widest range, but it is also the only reader at four sites (es-arkaute, nl-boermarke-zeijen and the two gb sites). For leu, nearly all values are hollow at the replacement value, so the solid medians sit at 0.35 while the dashed means of the detected values are at 10–23 pmol·min⁻¹. The dashed hollow markers are the uncertain values, e.g. in the bob-02 leu column.
+[![Indicator vs indicator by serial nr, all sites, all values]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all.png" | relative_url }})
+
+[![Indicator vs indicator by serial nr, all sites, good values]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all_good.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all_good.png" | relative_url }})
+
+### Values per serial nr (strip), all sites
+
+The spread between instruments mixes instrument and site (see the caution on [Instrument bias][project]): `bob-02` has the widest range, but it is also the only reader at four sites (es-arkaute, nl-boermarke-zeijen and the two gb sites). For leu, nearly all values are hollow at the replacement value, so the solid medians sit at 0.35 while the dashed means of the detected values are at 10–23 pmol·min⁻¹. The dashed hollow markers are the uncertain values, e.g. in the bob-02 leu column.
 
 [![Values per serial nr, strip plot, all sites, all values]({{ "/assets/media/project_digit_soil/bob_strip_serial_all.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_strip_serial_all.png" | relative_url }})
 
@@ -157,13 +162,7 @@ Good values only (`bob_enzymes_good`). Leu drops from 300 to 41 values, and five
 
 [![Values per serial nr, strip plot, all sites, good values]({{ "/assets/media/project_digit_soil/bob_strip_serial_all_good.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_strip_serial_all_good.png" | relative_url }})
 
-### Indicator scatter, all sites
-
-[![Indicator vs indicator by serial nr, all sites, all values]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all.png" | relative_url }})
-
-[![Indicator vs indicator by serial nr, all sites, good values]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all_good.png" | relative_url }})]({{ "/assets/media/project_digit_soil/bob_scatter_serial_all_good.png" | relative_url }})
-
-### Indicator scatter, se-loennstorp 2024
+### Indicator vs indicator, one site (se-loennstorp, 5 instruments)
 
 Five readers analysed samples from the same site. Leu is below the detection limit in almost every sample (the hollow markers on the line at 0.35), so the leu panels carry little information there; the dashed lines show the means of the detected values per axis. In the good set, the leu panels keep one point or none (one sample had a detected leu value); the other panels lose the samples where xyl or gla was below the DL.
 

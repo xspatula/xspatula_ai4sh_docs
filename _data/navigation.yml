@@ -264,7 +264,7 @@ projects:
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
       - title: "Select eDNA ASV"
-        url: /project_digit_soil/enzyme_edna_select/#13-edna-asv-abundances-select_edna_asv
+        url: /project_digit_soil/enzyme_edna_select/#13-edna-asv-abundances
       - title: "Correlate features"
         url: /project_digit_soil/enzyme_edna_correlation/
       - title: "Identify covariates"
@@ -277,26 +277,38 @@ project_digit_soil:
     children:
       - title: "Introduction"
         url: /project_digit_soil/
+  - title: "Instrument bias (instrument_bias.ipynb)"
+    children:
       - title: "Select observations"
         url: /project_digit_soil/select_observations/
       - title: "Instrument bias"
         url: /project_digit_soil/instrument_bias/
       - title: "Group scatter plot"
         url: /project_digit_soil/plot_group_scatter/
-      - title: "Enzymes vs eDNA: select data"
+  - title: "Part 1: correlations (enzyme_edna_correlation.ipynb)"
+    children:
+      - title: "1 Select data"
         url: /project_digit_soil/enzyme_edna_select/
-      - title: "Enzymes vs eDNA: correlations"
+      - title: "2 Correlations"
         url: /project_digit_soil/enzyme_edna_correlation/
-      - title: "Part 2: overview"
+  - title: "Part 2: modelling (enzyme_modeling.ipynb)"
+    children:
+      - title: "Overview"
         url: /project_digit_soil/enzyme_modeling/
-      - title: "3.1.1: select eDNA features"
+      - title: "3.1 Select eDNA correlated features"
         url: /project_digit_soil/enzyme_select_correlated/
-      - title: "3.2.1 + 4: identify covariates"
+      - title: "3.2.1 Identify covariates"
         url: /project_digit_soil/identify_covariates/
-      - title: "3.2.2–3.2.3: enzymes vs covariates"
+      - title: "3.2.2–3.2.3 Correlate and select covariates"
         url: /project_digit_soil/enzyme_covariate_correlation/
-      - title: "6: modelling the enzymes"
+      - title: "4 Compile"
+        url: /project_digit_soil/enzyme_compile/
+      - title: "5 Inspect the parquet files"
+        url: /project_digit_soil/enzyme_inspect/
+      - title: "6.1 Default selected models"
         url: /project_digit_soil/enzyme_model/
+      - title: "6.2 Tweaked models"
+        url: /project_digit_soil/enzyme_model_tweaked/
 
 project_soil_hydraulics:
   - title: Project Soil Hydraulics
@@ -379,6 +391,8 @@ machine_learning:
         url: /machine_learning/ml_model/importance/
       - title: "5 Output and manifest"
         url: /machine_learning/ml_model/output/
+      - title: "Select model covariates"
+        url: /machine_learning/select_model_covariates/
       - title: "Predict and register"
         url: /machine_learning/ml_predict/
 

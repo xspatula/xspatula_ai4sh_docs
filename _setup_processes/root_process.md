@@ -64,7 +64,7 @@ Further roots are registered at the top of the process files that use them, rath
 | `search_data` | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` (stratum 1; read-only, printed and saved as csv) — see [Search sample observations][search_sample_observations] |
 | `pandas` | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` |
 | `plot` | `plot/plot_v10_sql.json`, `plot/plot_group_scatter_v10_sql.json`, `plot/plot_soil_hydraulics_v10_sql.json`, `plot/plot_correlation_matrix_v10_sql.json`, `plot/correlate_features_v10_sql.json` | `plot_indicators`, `plot_spectra` and two scatter correction comparison plots; `plot_group_scatter` (observations by serial nr, log, campaign or dataset, with an `observation_log_array` filter); `plot_soil_hydraulics` (figures of the `soil_water_capacity` output) — see [Plot soil hydraulics][plot_swc]; `plot_correlation_matrix`; `correlate_features` (targets vs indicator features or eDNA taxa, with FDR and the top significant features per target) — see [Enzymes vs eDNA: correlations][edna_corr] |
-| `machine_learning` | each `machine_learning/*.json` file | spectral preprocessing, outlier detection, feature selection, regression and `predict_independent` (applies saved models to new spectra, stratum 3) |
+| `machine_learning` | each `machine_learning/*.json` file | spectral preprocessing, outlier detection, feature selection, regression, `select_model_covariates` (covariates of a model dataset by importance, cross-validated inside the training samples, stratum 3 — see [Select model covariates][smc]) and `predict_independent` (applies saved models to new spectra, stratum 3) |
 | `ml_setting` | `ml_setting/ml_setting_v10_sql.json` | `sync_indicator_parameter_sets` (stratum 4), `create_parameter_set` (stratum 4), `list_parameter_sets` (stratum 1) — see [ML settings][ml_settings] |
 | `ml_model` | `ml_model/ml_model_v10_sql.json` | `register_model`, `retire_model` (both stratum 4) — see [Predict and register][ml_predict] |
 
@@ -87,3 +87,4 @@ The root process is part of the primary key structure for process lookup. When t
 [identify_cov]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
 [select_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
 [enzyme_model]: {{ site.baseurl }}/project_digit_soil/enzyme_model/
+[smc]: {{ site.baseurl }}/machine_learning/select_model_covariates/

@@ -105,4 +105,7 @@
 - /project_digit_soil/enzyme_select_correlated/
 - /project_digit_soil/identify_covariates/
 - /project_digit_soil/enzyme_covariate_correlation/
+- /project_digit_soil/enzyme_compile/
+- /project_digit_soil/enzyme_inspect/
 - /project_digit_soil/enzyme_model/
+- /project_digit_soil/enzyme_model_tweaked/

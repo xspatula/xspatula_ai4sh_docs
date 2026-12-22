@@ -1,23 +1,24 @@
 ---
-title: "Enzymes vs eDNA: Correlations"
+title: "Enzymatic Activity: eDNA correlations"
 layout: single
 sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Block 2 of enzyme_edna_correlation.ipynb correlates the enzyme activity rates with eDNA diversity, eDNA functions and eDNA taxa with the new process correlate_features: Spearman and Pearson (clr), Benjamini-Hochberg FDR, a heatmap or the top significant taxa per enzyme."
+excerpt: "Cell 2 of enzyme_edna_correlation.ipynb correlates the enzyme activity rates with eDNA diversity, eDNA functions and eDNA taxa with the new process correlate_features: Spearman and Pearson (clr), Benjamini-Hochberg FDR, a heatmap or the top significant taxa per enzyme."
 permalink: /project_digit_soil/enzyme_edna_correlation/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
 last_modified_at: 2026-12-20 07:00:00 +0100
 ---
 
-Block 2 of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` correlates the five enzyme activity rates with the eDNA data selected in [block 1][select]. It uses a new process, `correlate_features` (root `plot`, stratum 1).
+# 2 Correlations
 
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/plot/correlate_features_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `src/ai4sh/correlate_features.py` (`Correlate_features_mixin`, a mixin of `Process_plot`)
+Cell **2 Correlations** of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` correlates the five enzyme activity rates with the eDNA data selected in [Select data][select]. It uses a new process, `correlate_features` (root `plot`, stratum 1).
 
-## Cells and jobs
+**Definition**: `setup/zzz/ai4sh/setup_processes/json/plot/correlate_features_v10_sql.json`
+
+## Cells 2.1–2.3
 
 Six job files in `ai4sh/project_digit_soil/process/correlation/`:
 
@@ -253,7 +254,7 @@ None of this separates sites: see [Method caveats](#method-caveats).
 
 ### Figures
 
-#### Diversity
+#### 2.1 Diversity indexes
 
 [![Prokaryote diversity vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_diversity.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_diversity.png" | relative_url }})
 
@@ -263,7 +264,7 @@ None of this separates sites: see [Method caveats](#method-caveats).
 
 **Fungal diversity.** As above, for the fungal indexes. Only leu (n = 18) has significant correlations.
 
-#### Functions
+#### 2.2 Functional indexes
 
 [![Prokaryote functions vs enzymes]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_function.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_prokaryotes_function.png" | relative_url }})
 
@@ -273,7 +274,7 @@ None of this separates sites: see [Method caveats](#method-caveats).
 
 **Fungal predicted functions**: ectomycorrhizal fungi, arbuscular mycorrhizal fungi, fungal saprotrophs and fungal plant pathogens.
 
-#### Taxa
+#### 2.3 Taxa
 
 One panel per enzyme with the top 10 significant positive taxa. The bar is the Spearman r, the black dot the Pearson r on the clr. The panel title gives n and the number of significant positives of the taxa tested. At ASV rank the label is the ASV key and its deepest named rank (k kingdom, p phylum, c class, o order, f family, g genus, s species).
 
@@ -298,13 +299,13 @@ The full lists, with r, p, q and n per method for every tested pair, are in the 
 ## Method caveats
 
 - **Correlation is not causation.** A taxon that correlates with an enzyme may produce it, may share a driver with it (pH, organic matter, moisture), or may be a chance finding.
-- **Sites and instruments are not separated in Part 1.** The confounding of serial nr with site, discussed under [Instrument bias][instrument_bias], applies here too: a correlation over all samples can be a difference between sites. An optional stratifier is planned for Part 2.
+- **Sites and instruments are not separated in Part 1.** The confounding of serial nr with site, discussed under [Instrument bias][instrument_bias], applies here too: a correlation over all samples can be a difference between sites.
 - **ASV-level results are noisier** than results at genus or a higher rank, because ASVs are sparse: most are absent from most samples. Summing to genus pools related ASVs and gives more stable abundances.
 - **Enzymes with few paired samples** give the least reliable correlations, see [Pairwise n](#pairwise-n).
 
 ## Next step
 
-[Part 2 overview][part2]: selection of the eDNA features and covariates, and the sample sets for modelling.
+[Part 2: modelling][part2], overview: selection of the eDNA features and covariates, and the sample sets for modelling.
 
 The Part 2 step 3.1.1 reads `method_pipeline` from the taxa json. A taxa json written before this key existed must be rerun once.
 

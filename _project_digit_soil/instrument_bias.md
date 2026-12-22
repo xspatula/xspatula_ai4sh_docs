@@ -12,9 +12,7 @@ date: 2026-12-20 07:00:00 +0100
 last_modified_at: 2026-12-20 07:00:00 +0100
 ---
 
-The enzymatic activity method and the five enzymes are described on [Project Digit Soil][intro]. The observations are selected with [Select observations][select_observations] (notebook cell 1).
-
-Project Digit Soil compares the Digit Soil enzymatic activity readers (BOB) by instrument serial nr, to look for instrument bias. Eleven readers, `bob-01` … `bob-11`, were used across the AI4SH pilot sites. Each reading carries the serial nr of the instrument that made it, so the activity rates of the five enzymes can be plotted per instrument. Each step is run twice, on all values and on only the "good" values (above the detection limit and not uncertain), to see how much the screening changes the picture.
+Eleven readers, `bob-01` … `bob-11`, were used across the AI4SH pilot sites. Each reading carries the serial nr of the instrument that made it, so the activity rates of the five enzymes can be plotted per instrument. Each step is run twice, on all values and on only the "good" values (above the detection limit and not uncertain), to see how much the screening changes the picture.
 
 **Caution: instrument is largely confounded with site.** Most sites used one or two readers (e.g. hr-neretva only `bob-04`, es-arkaute and nl-boermarke-zeijen only `bob-02`). A difference between instruments over all sites is therefore mostly a difference between sites and soils. Compare instruments within one observation log (site) that used several readers.
 {: .notice--warning}
@@ -120,7 +118,7 @@ A job file's `"process"` list can hold several process blocks, run in order. The
 Rules for such a job file:
 
 - **Each block is complete.** Parameters are not inherited from the block before; repeat them all.
-- **Different `output_name`s.** Both selections are saved in the same folder (`project_digit_soil/data/observation/digit-soil-bob/ai4sh/`). The exclude flags do not change the file name, so with the same name the second would overwrite the first.
+- **Different `output_name`.** Both selections are saved in the same folder (`project_digit_soil/data/observation/digit-soil-bob/ai4sh/`). The exclude flags do not change the file name, so with the same name the second would overwrite the first.
 - **"All" first.** The blocks run in order; put the full selection first.
 - **Name the selection in the plot blocks**: `"dataframe": "bob_enzymes"` and `"dataframe": "bob_enzymes_good"` (a file name in `project_root_fp`, `.parquet` optional). Do not use `raw`, as there are two selections in the folder, nor `previous`: after the select cell, `previous` is the last block's output, `bob_enzymes_good`, for both plots.
 - **No overwritten plots.** The plot file name contains the selection name: `group_<plot_type>_serial_nr_bob_enzymes[__<logs>].png` and `group_<plot_type>_serial_nr_bob_enzymes_good[__<logs>].png`.

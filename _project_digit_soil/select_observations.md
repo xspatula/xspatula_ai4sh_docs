@@ -14,8 +14,7 @@ last_modified_at: 2026-12-11 08:00:00 +0100
 
 The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is generic: it works for any provision with numeric indicators, not only Digit Soil (here it selects the BOB enzyme rates for [Instrument bias][instrument_bias]). It is not meant for machine learning. With `exclude_below_dl` and `exclude_uncertain` it can also save a screened selection with only the "good" values.
 
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_observations_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `_Select_observations` in `src/ai4sh/select.py`, `_Retrieve_observations_for_scope` in `src/postgres/pg_ai4sh.py`
+**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_observations_v10_sql.json`
 
 ## Difference from the ML select processes
 
@@ -63,7 +62,7 @@ The process `select_observations` (root `select_data`, stratum 1) saves numeric 
 
 This is the first of the two blocks in the job file. The second block repeats all parameters, with `output_name` `bob_enzymes_good` and `exclude_below_dl` and `exclude_uncertain` set to `true`; see [Two sets per cell][two_sets].
 
-Without `overwrite`, an existing output file is left alone (`Subset already exists, skipping`).
+Without `overwrite`, an existing output file is left alone.
 
 ## Parameters
 

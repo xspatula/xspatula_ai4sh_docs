@@ -343,4 +343,4 @@ Joining several selections into one dataset (`compile_dataset`) has its own page
 [select_covariates]: {{ site.baseurl }}/machine_learning/select_data/#select-covariates
 [compile]: {{ site.baseurl }}/machine_learning/compile/
 [compiled_json]: {{ site.baseurl }}/machine_learning/compile/#the-compiled-companion-json
-[enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#5-inspect-the-parquet-files-optional
+[enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_inspect/

@@ -1,5 +1,5 @@
 ---
-title: "Enzymes vs eDNA: Select eDNA Features"
+title: "3.1 Select eDNA Correlated Features"
 layout: single
 sidebar:
   nav: "project_digit_soil"
@@ -12,12 +12,12 @@ date: 2026-12-18 07:00:00 +0100
 last_modified_at: 2026-12-21 07:00:00 +0100
 ---
 
-Step 3.1.1 of [Part 2][overview] selects the eDNA features per enzyme from the [Part 1 correlations][correlation]. It uses a new process, `select_correlated` (root `select_data`, stratum 1). It reads only files; it does not use the database. Step 3.2.3 uses the same process for the [covariates][covariate_correlation].
+Cells **3.1 Select eDNA correlated features** and **3.1.1 Select best correlated eDNA biodiversity** of [Part 2][overview] select the eDNA features per enzyme from the [Part 1 correlations][correlation]. It uses a new process, `select_correlated` (root `select_data`, stratum 1). It reads only files; it does not use the database. Step 3.2.3 uses the same process for the [covariates][covariate_correlation].
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_correlated_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `src/ai4sh/select_correlated.py` (`Select_correlated`, `Select_correlated_mixin`)
 
-## Job file
+## 3.1.1 Select best correlated eDNA biodiversity
 
 `ai4sh/project_digit_soil/process/select/select_correlated_edna.json`:
 
@@ -70,7 +70,7 @@ r, q and n are those of the primary method of the correlation run (Spearman, unl
 
 - **Printed**, per enzyme: one line per selected feature with group, label, r, q and n. A group with nothing selected prints "(none selected)".
 - **`{output_root_fp}/{output_name}.json`**: the selection per enzyme and group (feature, label, r, q, n), plus `covariate_array` (union over the enzymes) and `covariate_array_by_target`. The modelling will read the selected features from here, including the individual taxa.
-- **Printed copy-paste block** `"covariate_array": [...]`, the union over the enzymes, ready to paste into the [sample-set job][sample_set] (step 4).
+- **Printed copy-paste block** `"covariate_array": [...]`, the union over the enzymes, ready to paste into the job of [step 4 Compile][sample_set].
 
 ## Translation into identify_covariates tokens
 
@@ -99,7 +99,7 @@ An eDNA taxa group whose json has no `method_pipeline` stops the process with an
 
 ## Results
 
-The results will be published later.
+The output of this step is printed text and data files, not figures. It is shown in the notebook output and is not reproduced here.
 
 ## Next step
 
@@ -109,4 +109,4 @@ The results will be published later.
 [correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
 [covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/
 [identify_covariates]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
-[sample_set]: {{ site.baseurl }}/project_digit_soil/identify_covariates/#sample-set
+[sample_set]: {{ site.baseurl }}/project_digit_soil/enzyme_compile/

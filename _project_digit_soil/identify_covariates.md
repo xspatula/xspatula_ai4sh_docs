@@ -1,5 +1,5 @@
 ---
-title: "Identify Covariates"
+title: "3.2.1 Identify Covariates"
 layout: single
 sidebar:
   nav: "project_digit_soil"
@@ -9,7 +9,7 @@ excerpt: "The process identify_covariates (root select_data) lists the covariate
 permalink: /project_digit_soil/identify_covariates/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-21 07:00:00 +0100
+last_modified_at: 2026-12-21 18:00:00 +0100
 ---
 
 The process `identify_covariates` (root `select_data`, stratum 1) answers two questions for a target, e.g. an enzyme activity rate:
@@ -17,7 +17,7 @@ The process `identify_covariates` (root `select_data`, stratum 1) answers two qu
 - **Overview**: which covariates do the target samples have, and how many samples does each share with the target?
 - **Sample set**: for a chosen set of covariates, how many samples have the target and all of them, and which covariates should be dropped when that is too few?
 
-The process is generic. The enzymes of [Part 2][overview] (steps 3.2.1 and 4) are the example here; it will be reused for other targets and later for satellite covariates.
+This page follows notebook cells **3.2 Identify and select covariates** and **3.2.1 Identify covariates** (the overview) and documents the process. The sample-set mode is notebook step 4, on [its own page][compile]. The process is generic: the enzymes of [Part 2][overview] are the example here; it will be reused for other targets and later for satellite covariates.
 
 **Definition**: `setup/zzz/ai4sh/setup_processes/json/select/identify_covariates_v10_sql.json`<br>
 **Code** (in `xspatula_ai4sh`): `src/ai4sh/identify_covariates.py` (`Identify_covariates_mixin`, `Greedy_drop`); database queries `_Retrieve_presence_for_scope` and `_Retrieve_values_for_scope` in `src/postgres/pg_ai4sh.py`
@@ -62,7 +62,7 @@ Spectra and eDNA always keep their source, whatever `feature_level`:
 
 `match_level` sets how a covariate is matched to a target value. Only `sample` is implemented: the covariate must be on the same `sample_id`. Matching on site or location is prepared for (`_Match_key`) but not available yet.
 
-## Overview (step 3.2.1) {#overview}
+## 3.2.1 Identify covariates (overview) {#overview}
 
 Job `ai4sh/project_digit_soil/process/identify/identify_covariates_enzyme_overview.json`, with an empty `covariate_array`:
 
@@ -109,53 +109,9 @@ Job `ai4sh/project_digit_soil/process/identify/identify_covariates_enzyme_overvi
 
 The files are written in `{output_root_fp}/{output_sub_fp}`; the default sub path is `identify`.
 
-## Sample set (step 4) {#sample-set}
+## Sample set (step 4)
 
-Job `ai4sh/project_digit_soil/process/identify/identify_covariates_enzyme_samples.json`: the same parameters as the overview, with `covariate_array` and `required_array` filled and `"overwrite": false`, so the presence matrix of step 3.2.1 is reused. A made-up example:
-
-```json
-        "covariate_array": [
-          "edna@pipeline-x",
-          "example index name",
-          "ph-water@lab-a",
-          ["c-org@lab-a", "c-org@lab-b"],
-          "texture-*@lab-a"
-        ],
-        "required_array": ["edna@pipeline-x"]
-```
-
-### Tokens
-
-A token in `covariate_array` or `required_array` can be:
-
-- **a covariate key**, e.g. `ph-water@lab-a`;
-- **a glob pattern**, e.g. `texture-*@lab-a`, which expands to separate covariates;
-- **an indicator name or alias without `@`**, which becomes all provisions of that indicator as **one** OR-group. This is how the index names printed by [select_correlated][select_correlated] are resolved;
-- **a list**, an OR-group: present when any member is present. Use it for the same indicator from several laboratories, e.g. `["c-org@lab-a", "c-org@lab-b"]`.
-
-Tokens that match nothing are reported as not found. Covariates in `required_array` are added to the covariates if they are not already listed, and are never dropped.
-
-### Per target
-
-For each target:
-
-1. The number of target samples with each covariate (printed).
-2. The joint n: target samples with **all** covariates.
-3. If the joint n is below `min_samples`, **greedy backward elimination** (`Greedy_drop`): at each step, the covariate whose removal gains the most samples is dropped; on a tie, the rarest covariate. Required covariates are never dropped. The path continues until only the required ones remain, so the whole trade-off is shown.
-4. The drop path is printed, with `*` on the first step that reaches `min_samples`. The covariates left at that step are selected. When all covariates already reach `min_samples`, nothing is dropped. When even the required covariates alone do not reach it, a warning is printed and the last step is used.
-
-**Why greedy.** The best subset is a combinatorial problem: with k covariates there are 2^k subsets. Greedy needs at most k(k+1)/2 joint counts, each a fast operation on the boolean matrix. For tens of covariates it is good enough, and the printed path shows what each drop gains.
-
-With a `holdout_source`, every count is shown as `n (train …, test …)`.
-
-### Output
-
-| File | Content |
-|---|---|
-| `{output_name}__{target}_samples.parquet` + `.json` | The selected samples: sample keys, `is_test`, and for each OR-group `source__{indicator}` (the first member present for that sample). The json (`role: sample_select`) lists the covariates, n and n test. Usable as `sample_source` in the select processes; that is how the modelling datasets will be built |
-| `{output_name}.json` | All targets: covariates, drop path, stop step, selection and counts |
-
-Characters other than letters, digits, `-` and `_` in the target name become `-` in the file name.
+With `covariate_array` filled, the same process finds the joint sample set of the chosen covariates, with greedy dropping to reach `min_samples`. This is notebook step 4, documented on [4 Compile enzymatic activity with selected eDNA and covariates][compile].
 
 ## Holdout
 
@@ -183,7 +139,7 @@ Characters other than letters, digits, `-` and `_` in the target name become `-`
 | `exclude_uncertain` | boolean | true | Leave out uncertain covariate values (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]): they count as absent and are not in the values |
 | `feature_level` | text | `provision` | Covariate key: `provision`, `provider` or `indicator` |
 | `match_level` | text | `sample` | Only `sample` is implemented |
-| `covariate_array` | array | empty | Empty = overview; else the covariates of the sample set (see [Tokens](#tokens)) |
+| `covariate_array` | array | empty | Empty = overview; else the covariates of the sample set (see [Tokens][tokens]) |
 | `required_array` | array | empty | Covariates (same syntax) never dropped |
 | `min_samples` | integer | 30 | Minimum samples with the target and all covariates |
 | `holdout_source` | text | empty | `correlate_features` json with `holdout.test_sample_ids` |
@@ -194,10 +150,16 @@ Characters other than letters, digits, `-` and `_` in the target name become `-`
 
 ## Results
 
-The results will be published later.
+The output of this step is printed text and data files, not figures. It is shown in the notebook output and is not reproduced here.
+
+## Next step
+
+[3.2.2–3.2.3 Correlate and select covariates][covariate_correlation]
 
 [overview]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
 [overview_holdout]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#holdout
 [select_correlated]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
 [covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/
 [uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
+[compile]: {{ site.baseurl }}/project_digit_soil/enzyme_compile/
+[tokens]: {{ site.baseurl }}/project_digit_soil/enzyme_compile/#tokens

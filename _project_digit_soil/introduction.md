@@ -16,7 +16,7 @@ last_modified_at: 2026-12-21 07:00:00 +0100
 
 Soil enzymes drive the breakdown of organic matter and the release of nutrients (nitrogen, phosphorus, carbon) that plants and microbes can use. Measuring enzymatic activity therefore tells you how biologically "active" a soil is. Traditionally, such assays are expensive and done in a laboratory.
 
-[Digit Soil](https://www.digit-soil.com), a Swiss start-up (Schlieren, Zürich) and partner in AI4SH, has developed a rapid, laboratory-independent method: the **Soil Enzymatic Activity Reader (SEAR)**. The version of the instrument used within AI4SH is called BOB. A small reaction plate is pressed onto a fresh soil sample, the plate is placed in the reader, and after about 40 minutes the reader reports the activity of five enzyme groups. The system is simple enough to be used in the field, by farmers, advisers or citizen scientists.
+[Digit Soil](https://www.digit-soil.com), a Swiss start-up (Schlieren, Zürich) and partner in AI4SH, has developed a rapid, laboratory-independent method: the **Soil Enzymatic Activity Reader (SEAR)**. The version of the instrument used within AI4SH is called BOB. A small reaction plate is pressed onto a fresh soil sample, the plate is placed in the reader, and after about 40 minutes the reader reports the activity of five enzyme groups. The system is simple enough to be used in a home environment, by farmers, advisers or citizen scientists.
 
 The five enzymes (or enzyme groups) analysed:
 
@@ -49,7 +49,6 @@ Each reaction plate has 5 x 5 = 25 wells: 15 for the enzymes (three technical re
 
 **Reference.** Fetzer, J., Meller, S., Iven, H., Baur, D., García Rivera, P., Meller, A. & Luster, J. (2025). Novel, laboratory-independent device to measure extracellular enzymatic activity in soils. *Frontiers in Environmental Science*, 13, 1663635. [doi:10.3389/fenvs.2025.1663635](https://doi.org/10.3389/fenvs.2025.1663635)
 
-An earlier description of the method and the AI4SH data format: [Enzymatic activity](https://ai4sh.github.io/in-situ_data_docs/docs/in-situ_methods/digitsoil/) in the AI4SH in-situ data docs.
 {% endcapture %}
 
 <div class="notice">{{ notice-1 | markdownify }}</div>
@@ -68,10 +67,8 @@ Is enzymatic activity related to the soil's microbial community as seen in eDNA?
 
 The enzyme rates are the `bob_enzymes_good` selection of the [instrument bias][instrument_bias] study (values above the detection limit and not uncertain). The work is in two parts:
 
-1. **Correlations** (notebook `enzyme_edna_correlation.ipynb`) of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [Enzymes vs eDNA: select data][enzyme_edna_select] (block 1) and [Enzymes vs eDNA: correlations][enzyme_edna_correlation] (block 2).
-2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 3 (select features) and 4 (compile the sample set) select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples; section 6 fits one regression per enzyme: see [Part 2 overview][enzyme_modeling].
-
-The Part 1 results are on [Enzymes vs eDNA: correlations][enzyme_edna_correlation_results]. The Part 2 results will be published later.
+1. **Correlations** (notebook `enzyme_edna_correlation.ipynb`) of the five enzyme activity rates with the three levels, with false discovery rate control. The significant taxa per enzyme are saved as candidate features. Pages: [1 Select data][enzyme_edna_select] and [2 Correlations][enzyme_edna_correlation].
+2. **Modelling** of the enzyme rates from the selected eDNA features plus covariates, in the notebook `enzyme_modeling.ipynb`. Steps 3 (select features) and 4 (compile the sample set) select the eDNA features and the other covariates and find the sample set that has all of them, keeping the Part 1 test samples; section 6 fits one regression per enzyme: see [Part 2: modelling][enzyme_modeling].
 
 Use **Next** at the bottom of each page to follow the pages in reading order.
 
@@ -82,4 +79,5 @@ Use **Next** at the bottom of each page to follow the pages in reading order.
 [enzyme_edna_select]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_select/
 [enzyme_edna_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/
 [enzyme_modeling]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
+[enzyme_modeling_results]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#results
 [enzyme_edna_correlation_results]: {{ site.baseurl }}/project_digit_soil/enzyme_edna_correlation/#results

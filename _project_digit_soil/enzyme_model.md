@@ -1,18 +1,21 @@
 ---
-title: "Modelling the Enzymes"
+title: "6.1 Default Selected Models"
 layout: single
 sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Section 6 of enzyme_modeling.ipynb: per enzyme, compile_model_data builds the modelling Parquet on the step 4 sample set, and regression_modeling fits simple and robust regressors with the Part 1 test samples as a fixed test set."
+excerpt: "Sections 6 and 6.1 of enzyme_modeling.ipynb: per enzyme, compile_model_data builds the modelling Parquet on the step 4 sample set, and regression_modeling fits five simple and robust regressors with the Part 1 test samples as a fixed test set."
 permalink: /project_digit_soil/enzyme_model/
 author_profile: false
 date: 2026-12-21 07:00:00 +0100
-last_modified_at: 2026-12-21 07:00:00 +0100
+last_modified_at: 2026-12-21 17:00:00 +0100
 ---
 
 Section 6 of [Part 2][overview] models how the enzymatic activity depends on eDNA biodiversity and other soil properties. It fits one regression per enzyme activity rate, using the features selected in step 3 and the samples compiled in step 4.
+
+- **6.1 Default selected models**: all the selected features, five regressors.
+- **6.2 Tweaked models**: fewer covariates, chosen by their importance inside the training samples, then one regressor (huber). See [Modelling the enzymes: tweaked models][tweaked].
 
 ## Set up for few samples
 
@@ -24,7 +27,7 @@ There are few samples, tens per enzyme, and this shapes the setup:
 
 Each model shows observed vs predicted for the test samples, and the feature and permutation importance: which eDNA measures and soil properties the model relies on.
 
-## How it runs
+## 6.1.1–6.1.5 One cell per enzyme
 
 Section **6.1 Default selected models** uses the features selected by default in steps 3.1.1 and 3.2.3 (`select_n_best` 0: all significant). It has one cell per enzyme:
 
@@ -204,15 +207,62 @@ If a regressor raises an error (a `ValueError`) when it is fitted, a warning nam
 
 - Drop the regressors that perform poorly from `regressor_array`.
 - A skewed target can be log-transformed with `indicator_transformation`.
-
 ## Results
 
-The results will be published later.
+One figure per enzyme, from the notebook output of cells 6.1.1–6.1.5 (`regression_modeling` does not save these plots in this job). Click a figure to enlarge it.
+
+**How to read a grid.** One row per regressor (randfor, dectree, huber, theil_sen, plsr). The columns are:
+
+1. **Observed vs predicted** for the test samples, with the 1:1 line. The box gives r², RMSE, RPIQ and n_train / n_test.
+2. **Importance [tt]:** the model importance of each feature (impurity, |coefficient| or PLS loading).
+3. **Permutation [tt]:** the drop in score on the test samples when a feature is permuted, with its spread.
+
+The figure title is the model name. It contains the features, or a hash when they are too many.
+
+[![6.1 leu activity rate]({{ "/assets/media/project_digit_soil/enzyme_model_default_leu.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_model_default_leu.png" | relative_url }})
+
+**6.1.1 leu activity rate.** Three fungal ASVs, the cap for the small leu sample set (n_train 18, n_test 6). r² ranges from slightly positive (huber, randfor) to clearly negative (dectree). With six test samples, one sample changes these scores a lot.
+
+[![6.1 gla activity rate]({{ "/assets/media/project_digit_soil/enzyme_model_default_gla.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_model_default_gla.png" | relative_url }})
+
+**6.1.2 gla activity rate.** Nine features: fungal ASVs and the predicted ectomycorrhizal fungi. Every regressor has a negative test r²: the predictions are worse than the mean of the test samples.
+
+[![6.1 gls activity rate]({{ "/assets/media/project_digit_soil/enzyme_model_default_gls.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_model_default_gls.png" | relative_url }})
+
+**6.1.3 gls activity rate.** Ten features, mostly fungal ASVs, plus one prokaryote ASV and the ectomycorrhizal fungi. Test r² is close to zero for all regressors, slightly positive for huber, theil_sen and randfor. The prokaryote ASV ranks high in most importance panels.
+
+[![6.1 pho activity rate]({{ "/assets/media/project_digit_soil/enzyme_model_default_pho.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_model_default_pho.png" | relative_url }})
+
+**6.1.4 pho activity rate.** Ten features: fungal and prokaryote ASVs, plus organic C and extractable P (`c-org@ai4sh-agrolab`, `p-ext@ai4sh-agrolab`). Every regressor has a negative test r². The two laboratory covariates rank high in the permutation importance of huber and plsr.
+
+[![6.1 xyl activity rate]({{ "/assets/media/project_digit_soil/enzyme_model_default_xyl.png" | relative_url }})]({{ "/assets/media/project_digit_soil/enzyme_model_default_xyl.png" | relative_url }})
+
+**6.1.5 xyl activity rate.** Five features, fungal and prokaryote ASVs. The test r² is strongly negative for every regressor: the models do not predict xyl.
+
+### Reading
+
+- **The default models do not predict the enzymes.** Test r² is negative for gla, pho and xyl with every regressor, and close to zero for leu and gls.
+- **The test sets are small** (six to twelve samples), so a single test r² is a noisy estimate. The independence of the test set (it was used neither for feature selection nor for training) makes the scores honest, not precise.
+- **The permutation importance bars have wide error bars,** often crossing zero. Which feature "matters" changes between regressors.
+- **Robust linear regressors (huber, theil_sen) do at least as well as the trees.** This fits the few-samples setup.
+
+This is the reason for the [6.2 tweaked models][tweaked], which use fewer covariates.
+
+The printed metric tables and the lists of kept, left-out and cut features are in the notebook output; they are not reproduced here.
+
+## Next step
+
+[Modelling the enzymes: tweaked models (6.2)][tweaked]
+
 
 [overview]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/
 [overview_holdout]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#holdout
-[inspect_job]: {{ site.baseurl }}/project_digit_soil/enzyme_modeling/#5-inspect-the-parquet-files-optional
-[sample_set]: {{ site.baseurl }}/project_digit_soil/identify_covariates/#sample-set
+[inspect_job]: {{ site.baseurl }}/project_digit_soil/enzyme_inspect/
+[sample_set]: {{ site.baseurl }}/project_digit_soil/enzyme_compile/
 [ml_model]: {{ site.baseurl }}/machine_learning/ml_model/
 [ml_model_holdout]: {{ site.baseurl }}/machine_learning/ml_model/#how-a-run-works
 [ml_settings]: {{ site.baseurl }}/machine_learning/ml_settings/
+[tweaked]: {{ site.baseurl }}/project_digit_soil/enzyme_model_tweaked/
+[smc]: {{ site.baseurl }}/machine_learning/select_model_covariates/
+[smc_read]: {{ site.baseurl }}/machine_learning/select_model_covariates/#how-to-read-the-result
+

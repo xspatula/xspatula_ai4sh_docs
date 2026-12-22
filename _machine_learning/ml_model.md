@@ -49,6 +49,10 @@ pipeline json records `holdout: {column, n_test, key}`. `is_test` is a metadata 
 the column, the test samples are those with the lowest hash of their `sample_id`, as before. An example is
 [Modelling the enzymes][enzyme_model], where the test samples are fixed upstream.
 
+**Optional step before: select the covariates.** [select_model_covariates][smc] reduces the covariates of a model
+dataset by their importance, using cross-validation inside the training samples only, and saves a dataset that
+`regression_modeling` models with `covariate_array: ["all"]`.
+
 **A regressor that fails is skipped.** If a regressor raises a `ValueError` when it is fitted, a warning names it
 and the other regressors still run.
 
@@ -190,3 +194,4 @@ updating xspatula_ai4sh.
 [ml_model_out]: {{ site.baseurl }}/machine_learning/ml_model/output/
 [ml_settings_custom]: {{ site.baseurl }}/machine_learning/ml_settings/#create-a-custom-set
 [enzyme_model]: {{ site.baseurl }}/project_digit_soil/enzyme_model/
+[smc]: {{ site.baseurl }}/machine_learning/select_model_covariates/

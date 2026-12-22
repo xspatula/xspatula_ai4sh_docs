@@ -1,18 +1,20 @@
 ---
-title: "Enzymes vs eDNA: Select Data"
+title: "Enzymatic Activity: data selection"
 layout: single
 sidebar:
   nav: "project_digit_soil"
   nav2: "projects"
   nav2_title: "Projects"
-excerpt: "Block 1 of enzyme_edna_correlation.ipynb selects the enzyme activity rates, the eDNA diversity and functional indexes, and the eDNA ASV abundances (new process select_edna_asv, long format) for the correlations."
+excerpt: "Cell 1 of enzyme_edna_correlation.ipynb selects the enzyme activity rates, the eDNA diversity and functional indexes, and the eDNA ASV abundances (new process select_edna_asv, long format) for the correlations."
 permalink: /project_digit_soil/enzyme_edna_select/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
 last_modified_at: 2026-12-18 07:00:00 +0100
 ---
 
-Block 1 of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` selects the three inputs of the [correlations][correlation]. It has three select cells. Each writes a Parquet file and a companion JSON under `ai4sh/project_digit_soil/data/`.
+# 1 Select Data
+
+Cell **1 Select data** of `ai4sh/project_digit_soil/enzyme_edna_correlation.ipynb` selects the three inputs of the [correlations][correlation]. It has three select cells. Each writes a Parquet file and a companion JSON under `ai4sh/project_digit_soil/data/`.
 
 | Cell | Process | Job file | Output |
 |---|---|---|---|
@@ -43,12 +45,11 @@ These are ordinary indicators in `observation.observation_measurement`. Each col
 
 The job sets `min_profile` 0, `max_profile` 100 and `aggregate: average`.
 
-## 1.3 eDNA ASV abundances: `select_edna_asv`
+## 1.3 eDNA ASV abundances
 
 A new process, `select_edna_asv` (root `select_data`, stratum 1). It selects the eDNA ASV (amplicon sequence variant) abundances of one method pipeline for the samples in scope.
 
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_edna_asv_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `src/ai4sh/select_edna.py` (`Select_edna_mixin`); database query `_Retrieve_edna_asv_for_scope` in `src/postgres/pg_ai4sh.py`
+**Definition**: `setup/zzz/ai4sh/setup_processes/json/select/select_edna_asv_v10_sql.json`
 
 ### Job file
 
@@ -124,11 +125,11 @@ Besides the scope and the parameters, the companion JSON holds:
 
 ## Results
 
-The results will be published later.
+The output of this step is printed text and data files, not figures. It is shown in the notebook output and is not reproduced here.
 
 ## Next step
 
-[Enzymes vs eDNA: correlations][correlation]
+[2 Correlations][correlation]
 
 [intro]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
