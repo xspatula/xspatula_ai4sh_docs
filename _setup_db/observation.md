@@ -7,7 +7,7 @@ excerpt: "The observation schema stores actual soil property data, organised hie
 permalink: /setup_db/observation/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 The `observation` schema stores actual soil property data. Data is organised in a strict hierarchy: an observation belongs to a sample, a sample belongs to a sampling log, a sampling log belongs to a campaign, a campaign belongs to a dataset. Every step in this chain must exist before the next can be created. All observation values link to reference records in `observation_utility`, and taxon-resolved records (macrofauna, eDNA ASVs) also to `organism_utility.taxon`.
@@ -19,7 +19,7 @@ The `observation` schema stores actual soil property data. Data is organised in 
 | `observation/data_source_v10_sql.json` | `data_source` | Simplified copy of `community.organisation` — passive data suppliers who need not be full system users |
 | `observation/person_v10_sql.json` | `person` | Simplified copy of `community.user` with no login credentials — allows attributing data to non-registered persons (GDPR consideration) |
 | `observation/dataset_v10_sql.json` | `dataset`, `dataset_meta`, `dataset_tag`, `dataset_method_tier`, `dataset_location`, `dataset_setting_system` | Top-level grouping of related data (e.g. LUCAS, AI4SoilHealth), with companion tables mirroring those of campaign |
-| `observation/campaign_v10_sql.json` | `campaign`, `campaign_meta`, `campaign_tag`, `campaign_method_tier`, `campaign_location`, `campaign_provision`, `campaign_setting_system` | Child of dataset; the place (territory and optional site) where data are collected |
+| `observation/campaign_v10_sql.json` | `campaign`, `campaign_meta`, `campaign_tag`, `campaign_method_tier`, `campaign_location`, `campaign_provision`, `campaign_provision_depth_limit`, `campaign_setting_system` | Child of dataset; the place (territory and optional site) where data are collected |
 | `observation/sampling_log_v10_sql.json` | `sampling_log`, `sampling_log_setting_system` | One sampling of a campaign at a given time (`datetime_tag`) — one or multiple samples taken with consistent methods over a period |
 | `observation/sample_geolocation_v10_sql.json` | `geolocation` | Named spatial point (x/y, lat/lon, elevation, spatial reference). Note: file name and table name differ — the table is `geolocation`, not `sample_geolocation` |
 | `observation/sample_v10_sql.json` | `sample`, `sample_juxtaposition`, `sample_profile`, `sample_geotag`, `sample_composition`, `sample_proximity` | An individual sample acquired under a sampling log, with companion tables for setting, depth profile, link to a `geolocation`, composition and proximity |
@@ -69,6 +69,7 @@ dataset (→ data_source)
     campaign_method_tier (→ campaign)
     campaign_location (→ campaign, utility.territory, observation_utility.spatial_reference)
     campaign_provision (→ campaign, observation_utility.provision)
+    campaign_provision_depth_limit (→ campaign, observation_utility.provision)
     campaign_setting_system (→ campaign, observation_utility.setting_system)
     sampling_log (→ campaign)
       sample (→ sampling_log)                                    ─┐
@@ -106,14 +107,30 @@ A campaign is a child of a dataset and represents a **place**: a territory and, 
 
 Besides `name`, a campaign has a globally unique `tag`. Both are composed automatically from the dataset, the territory and the optional site (e.g. `ai4sh_se_loennstorp`), see [Automatic naming and tags]({{ "/setup_process/auto_naming/" | relative_url }}). A campaign has no `datetime_tag`.
 
-The `campaign` table has six companion meta tables:
+The `campaign` table has seven companion meta tables:
 
 - **campaign_meta** — abstract, DOI, URL, keywords, time series flag, license, taxonomic scope
 - **campaign_tag** — free-text tags (substance or keyword), one row per tag — the junction-table replacement for what used to be array columns, see [Schema conventions]({{ "/setup_process/schema_conventions/" | relative_url }})
 - **campaign_method_tier** — boolean flags for which method tiers (in-situ, in-home, in-lab, from-drone, from-satellite, etc.) are used in the campaign
 - **campaign_location** — territory, site, geographic bounding box and spatial reference
 - **campaign_provision** — which provisions (instrument+provider+method_tier combinations) are used
+- **campaign_provision_depth_limit** (since 2026-12-26) — the provisions applied to the top layer only, see below
 - **campaign_setting_system** — which setting systems (field, forest, lake, etc.) apply
+
+#### campaign_provision_depth_limit
+
+The provisions of a campaign that are applied to the top layer only (e.g. Beerkan infiltration, eDNA, enzymes, aggregate stability, microbiometer). A sample is in scope if its `profile_min = 0`, or if it has no profile. No row means the provision is applied at all depths.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `campaign_id` | INTEGER, FK → `observation.campaign (id)` | The campaign |
+| `provision_id` | INTEGER, FK → `observation_utility.provision (id)` | The depth limited provision |
+| `depth_limit` | INTEGER | Nominal depth (cm) of the top layer; a top sample with a deeper `profile_max` is flagged, not excluded |
+
+- Primary key `(campaign_id, provision_id)`. Audited on `UPDATE` and `DELETE`.
+- The foreign keys point to `campaign` and `provision`, not to `campaign_provision`, because the import does not guarantee that `campaign_provision` is written first. A limited provision that is not listed for its campaign is reported by [Check campaign provisions]({{ "/project_db_crud/check_campaign_provision/" | relative_url }}) instead.
+- Defined in `setup/zzz/ai4sh/setup_db/json/observation/campaign_v10_sql.json`, right after `campaign_provision`. `setup_db` creates it on an existing database (the block has `overwrite: false`); run the audit cell afterwards.
+- Filled from the `campaign.xlsx` columns `depth_limited_provision_array` and `depth_limit`, see [Manage campaign]({{ "/dataset_meta/manage_campaign/#depth-limited-provisions" | relative_url }}).
 
 ### sampling_log
 

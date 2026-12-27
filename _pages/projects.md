@@ -19,7 +19,7 @@ ai4sh/project_<name>/
     data/        output of the job files (Parquet + JSON, plots, models)
 ```
 
-The analysis projects do not change the loaded observations; what they write back to the database is limited to ML settings and registered models (Project Soil Hydraulics writes nothing back, only files). Project DB CRUD is the exception in purpose: it collects examples of how to create, read, update and delete database content (so far only searches, which are read-only).
+The analysis projects do not change the loaded observations; what they write back to the database is limited to ML settings and registered models (Project Soil Hydraulics writes nothing back, only files). Project DB CRUD is the exception in purpose: it collects examples of how to create, read, update and delete database content (searches and summaries, which are read-only, and a first housekeeping process that can correct the provisions listed for a campaign).
 
 ## Projects
 
@@ -27,7 +27,7 @@ The analysis projects do not change the loaded observations; what they write bac
 |---|---|---|
 | [Project NeoSpectra][neospectra] | `project_neospectra/` | Predict soil indicators from NeoSpectra near-infrared spectra with machine learning |
 | [Project Digit Soil][digit_soil] | `project_digit_soil/` | Digit Soil enzymatic activity: instrument bias of the readers (BOB) by serial nr, and enzymatic activity vs eDNA |
-| [Project DB CRUD][db_crud] | `project_db_crud_examples/` | Examples of how to work with the database: create, read (search), update, delete |
+| [Project DB CRUD][db_crud] | `project_db_crud_examples/` | Examples of how to work with the database: create, read (search, summarise), update and delete (housekeeping) |
 | [Project Soil Hydraulics][soil_hydraulics] | `project_soil_hydraulics/` | Field capacity, wilting point and plant available water from Beerkan infiltration tests (BEST) with Monte Carlo uncertainty, compared to the euptfv2 pedotransfer functions |
 
 ## Shared processes

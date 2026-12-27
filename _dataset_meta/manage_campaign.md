@@ -8,7 +8,7 @@ excerpt: "Inserting campaign records into the AI4SH database. A campaign is the 
 permalink: /dataset_meta/manage_campaign/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-10-17 08:00:00 +0200
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 A campaign is a **place** within a dataset: a territory and, optionally, a site. In AI4SH each pilot site is one campaign. The **time** part lives one level down: each sampling of the campaign at a given date is a [sampling log][Manage sampling log], identified by its `datetime_tag`. A pilot site sampled in 2024 and again in 2025 is therefore one campaign with two sampling logs. Every sampling log must reference a campaign.
@@ -97,6 +97,8 @@ This is the first of the twelve AI4SH campaigns (one per pilot site) that `campa
 | `location_error` | Positional accuracy value |
 | `location_error_unit_id__unit_name` | FK lookup: unit for `location_error` (default `m`) |
 | `provision_id__provision_name_array` | **Required.** Comma-separated list of provision aliases — links this campaign to all the instruments and labs used |
+| `depth_limited_provision_array` | Optional (since 2026-12-26). Comma-separated subset of `provision_id__provision_name_array`: the provisions applied to the top layer only, see [Depth limited provisions](#depth-limited-provisions). Empty = all provisions at all depths |
+| `depth_limit` | Optional, integer, default 20. Nominal depth (cm) of the top layer for the depth limited provisions, one value per campaign (e.g. 20; Lens 5) |
 
 The parameters `species_id__species_name`, `profiling_id__profiling_name`, `setting_system_id__setting_system_name_array`, `license_id__license_name`, `substance_array`, `keyword_array` and `doi` are also accepted; left out they are inherited from the dataset.
 
@@ -126,6 +128,32 @@ This parameter links a campaign to one or more provisions defined in the utility
 
 The framework resolves each name to its `provision_id` and creates a record in the campaign–provision junction table. All provisions listed here must already exist in `observation_utility.provision`.
 
+The list is easily out of date: a spectrometer added later, or a provision planned but never applied. [Check campaign provisions][check_campaign_provision] compares it with the provisions that actually hold data and prints a corrected string to paste into `campaign.xlsx`.
+
+The import inserts and updates `campaign_provision`, but never deletes from it. A provision removed from `campaign.xlsx` stays in the database until it is removed with [Check campaign provisions][check_campaign_provision] (`apply`). A provision removed from the database but still in `campaign.xlsx` comes back with the next re-import.
+{: .notice--warning}
+
+## Depth limited provisions
+
+Some provisions are applied only to the top layer of a sampling site: infiltration (Beerkan/BEST), often eDNA, enzymes, aggregate stability and microbiometer. Without a limit, every deeper sample counts as missing for them. Two columns in `campaign.xlsx` (since 2026-12-26) mark them:
+
+| Column | Content | Example |
+|---|---|---|
+| `depth_limited_provision_array` | Comma-separated subset of `provision_id__provision_name_array` | `digit soil sear bob,microbiometer-classic,ai4sh-metabarcoding` |
+| `depth_limit` | One depth in cm for the campaign | `20` (Lens: `5`) |
+
+**Rule.**
+
+- A sample is in scope for a depth limited provision if `profile_min = 0`, i.e. it is the top layer. Samples without a depth profile are in scope too.
+- `depth_limit` is the nominal depth of the top layer. It does not filter: it only flags a top sample with a deeper `profile_max`.
+
+The rows go to the table `observation.campaign_provision_depth_limit`, one row per campaign and limited provision, each with the campaign's `depth_limit` (see [observation schema][setup_db_observation]). The array is split as described in [Array cells in an import xlsx][array_cells].
+
+The limits are used by [Summarise available indicators][summarise_indicators] (expected and missing samples) and checked by [Check campaign provisions][check_campaign_provision] (limited but not listed, data below the top layer, top samples deeper than `depth_limit`, and candidates for a limit).
+
+A database set up before 2026-12-26 needs the new table and parameters: run `setup_db.ipynb` (creates the table) and its audit cell, then `setup_processes.ipynb`, then re-import the dataset metadata.
+{: .notice--info}
+
 ## Next step
 
 Proceed to [Manage sampling log].
@@ -134,3 +162,7 @@ Proceed to [Manage sampling log].
 [Load utility data]: {{ site.baseurl }}/utility/
 [Manage sampling log]: {{ site.baseurl }}/dataset_meta/manage_sampling_log/
 [auto_naming]: {{ site.baseurl }}/setup_process/auto_naming/
+[check_campaign_provision]: {{ site.baseurl }}/project_db_crud/check_campaign_provision/
+[summarise_indicators]: {{ site.baseurl }}/project_db_crud/summarise_indicators/
+[setup_db_observation]: {{ site.baseurl }}/setup_db/observation/#campaign
+[array_cells]: {{ site.baseurl }}/setup_process/insert/#array-cells-in-an-import-xlsx

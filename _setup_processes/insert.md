@@ -7,7 +7,7 @@ excerpt: "insert_tabular_data collapses the translate-then-manage 2-step route i
 permalink: /setup_process/insert/
 author_profile: false
 date: 2026-08-21 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 `insert_tabular_data` is a single-step alternative to the [translate][setup_process_translate] process: it reads a spreadsheet and inserts its rows into the database in one notebook cell, with no manual pilot-file hand-off. It's registered under the same `translate_data` root as `translate_tabular_data`, and shares the same 3 parameters — but where `translate_tabular_data` only ever writes a JSON file, `insert_tabular_data` writes that file and then immediately applies it to the database.
@@ -103,6 +103,31 @@ When `insert_tabular_data` is called, the framework:
 3. **Immediately** loads and applies that staging file to the database, row by row, calling the same underlying insert logic the 2-step route's `manage_<table>` processes use — no separate cell, no pilot-file hand-off.
 4. Every row is generated with `overwrite: false, delete: false` — same as the 2-step route's generated JSON always is. But because this route applies the file immediately rather than waiting for a human to possibly hand-edit it, **INSERT-only is structural, not a checkbox you could accidentally flip**: if a row already exists (matched on its natural key, the same lookup the manage step uses), it's silently left alone — never updated, never duplicated. Re-running the same insert cell twice is safe.
 
+## Array cells in an import xlsx
+
+Some columns hold several values in one cell, e.g. the pour times `water_unit_infiltration_time_seconds_array` of a [Beerkan test][beerkan_import], or the provisions of a campaign (`provision_id__provision_name_array`, `depth_limited_provision_array`). A wrongly typed array cell makes the whole row fail, and Excel produces such cells silently.
+
+**Rules for an array cell:**
+
+- **Format the cell as Text before typing.** In a General cell Excel may turn `106,204` into the number 106204, because some locales read the comma as a thousands separator. A lone `3600` in a General cell becomes a number too.
+- **Commas only.** No spaces, semicolons or dots between the values, and no `{ }`: the import adds them.
+- **The values must fit the database column.** `water_unit_infiltration_time_seconds_array` is `INTEGER[]`, so whole seconds: `3.7` or `18.22.25` make the row fail with `invalid input syntax for type integer`.
+- **Order matters for ordered series.** One value per pour, in pour order. A single value is fine.
+
+| Cell | Result |
+|---|---|
+| `31,55,79,83,89,79` (Text) | ✅ 6 pours |
+| `3600` (Text) | ✅ 1 pour |
+| `106,204` (General) | ❌ may become the number 106204 |
+| `31, 55; 79` | ❌ semicolon |
+| `18.22.25` | ❌ not an integer |
+
+**How the import splits an array cell** (`Split_arrays` in `src/ai4sh/import_data/import_data.py`):
+
+- The cell is split on commas.
+- A metadata-driven array (one with `array_column` in its parameter definition, e.g. `depth_limited_provision_array`) gives one database row per value. Since 2026-12-26 the scalar values of the same table are copied into each row: that is how the campaign's `depth_limit` reaches every row of `campaign_provision_depth_limit`.
+- An empty array cell writes no rows.
+
 ## When to use
 
 Use `insert_tabular_data` when you just want a spreadsheet's rows in the database and don't need to inspect or edit the generated JSON, and don't need to `UPDATE` an existing record via this route.
@@ -118,6 +143,7 @@ Use `translate_tabular_data` plus a separate manage step (the existing 2-step ro
 Minimum user stratum: 3
 
 [setup_process_translate]: {{ site.baseurl }}/setup_process/translate/
+[beerkan_import]: {{ site.baseurl }}/observation/insert_beerkan_infiltration/
 [setup_process_path_resolution]: {{ site.baseurl }}/setup_process/path_resolution/
 [setup_process_organism_utility]: {{ site.baseurl }}/setup_process/organism_utility/
 [setup_process_observation]: {{ site.baseurl }}/setup_process/observation/

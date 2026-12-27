@@ -52,7 +52,7 @@ This pilot file lists the process JSON files to execute, grouped by schema. The 
 6. `organism_utility/` — `manage_taxonomy_reference` and the bulk taxon loader `manage_taxon`
 7. `observation/` — processes for managing observation data, including the bulk eDNA loader `manage_edna_asv`
 8. `landscape_utility/` and `landscape/` — landscape processes (see [below](#landscape-processes))
-9. `select/`, `search/`, `calculate/` and `pandas/` — processes for selecting and compiling data, searching (reading) the database, calculating new observations, and inspecting the saved files (see [below](#select-compile-and-inspect))
+9. `select/`, `search/`, `housekeeping/`, `calculate/` and `pandas/` — processes for selecting and compiling data, searching (reading) the database, checking database entries against the stored data, calculating new observations, and inspecting the saved files (see [below](#select-compile-and-inspect))
 10. `plot/` — processes for plotting indicators and spectra
 11. `machine_learning/` — processes for spectral preprocessing, outlier detection, and regression
 {% endcapture %}
@@ -95,6 +95,8 @@ The `select_data` root holds the processes that read from the database and save 
 | `plot/plot_soil_hydraulics_v10_sql.json` | `plot_soil_hydraulics` | Figures of the `soil_water_capacity` output: texture triangle, infiltration, Ksat, retention curves, FC/WP and PAW against euptfv2 (root `plot`), see [Plot soil hydraulics][plot_swc] |
 | `plot/correlate_features_v10_sql.json` | `correlate_features` | Spearman/Pearson correlation of targets (e.g. enzyme rates) with indicator features or eDNA taxa at a chosen rank, Benjamini–Hochberg FDR, heatmap or top significant features per target (root `plot`), see [Enzymes vs eDNA: correlations][edna_corr] |
 | `search/search_sample_observations_v10_sql.json` | `search_sample_observations` | List all stored measurements of samples in a sampling log, printed and saved as csv; root `search_data`, read-only, no Parquet file, see [Search sample observations][search_sample_observations] |
+| `search/summarise_indicators_v10_sql.json` | `summarise_indicators` | Summarise the provisions and indicators below a dataset, campaign, sampling log or observation log (counts, depth limits, missing samples), printed and saved as json/xlsx; root `search_data`, read-only, see [Summarise available indicators][summarise_indicators] |
+| `housekeeping/housekeeping_v10_sql.json` | `check_campaign_provision` | Compare the provisions listed per campaign with those holding data, check the depth limits, print corrected strings for campaign.xlsx and optionally correct `observation.campaign_provision`; new root `housekeeping` (registered by this file), stratum 3, see [Check campaign provisions][check_campaign_provision] |
 | `calculate/calculate_best_infiltration_v10_sql.json` | `calculate_best_infiltration` | BEST soil hydraulic properties from the raw Beerkan tests and texture; root `calculate_data`, writes import-format Excel files and a JSON sidecar, nothing to the database, see [Calculate BEST][calc_best] |
 | `calculate/soil_water_capacity_v10_sql.json` | `soil_water_capacity` | Retention curve, FC, WP and PAW from the raw Beerkan tests with Monte Carlo uncertainty, compared to euptfv2 (R); root `calculate_data` (registered by the file above), analysis files only, nothing to the database, see [Soil water capacity][swc] |
 | `pandas/pandas_inspect_v10_sql.json` | `inspect_pandas_dataset` | Show the structure and contents of a saved Parquet file |
@@ -180,6 +182,8 @@ Key fields:
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
 [plot_group_scatter]: {{ site.baseurl }}/project_digit_soil/plot_group_scatter/
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
+[summarise_indicators]: {{ site.baseurl }}/project_db_crud/summarise_indicators/
+[check_campaign_provision]: {{ site.baseurl }}/project_db_crud/check_campaign_provision/
 [calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
 [swc]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/
 [plot_swc]: {{ site.baseurl }}/project_soil_hydraulics/plot_soil_hydraulics/

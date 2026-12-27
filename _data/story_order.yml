@@ -109,3 +109,9 @@
 - /project_digit_soil/enzyme_inspect/
 - /project_digit_soil/enzyme_model/
 - /project_digit_soil/enzyme_model_tweaked/
+# Project DB CRUD (sidebar order of "project_db_crud")
+- /project_db_crud/
+- /project_db_crud/search_sample_observations/
+- /project_db_crud/search_campaign_provisions/
+- /project_db_crud/summarise_indicators/
+- /project_db_crud/check_campaign_provision/

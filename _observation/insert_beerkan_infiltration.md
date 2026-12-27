@@ -8,7 +8,7 @@ excerpt: "Cell 3.2.8 of insert_ai4sh_data.ipynb inserts the raw Beerkan single-r
 permalink: /observation/insert_beerkan_infiltration/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-17 08:00:00 +0100
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 Cell **3.2.8 Load Beerkan raw infiltration data** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) loads the raw Beerkan single-ring infiltration test. A ring (in the simplest case an empty beer can) is pressed into the soil, and a fixed volume of water is poured into it again and again. The time each pour takes to infiltrate is recorded. Ring diameter, initial and final soil moisture, and initial and final bulk density are stored with the times.
@@ -111,6 +111,9 @@ There is one site so far: se-loennstorp 2024, with 13 tests.
 | `water_unit_infiltration_time_seconds_array` | `31,55,79,83,89,79` |
 
 All 13 tests use an 8 cm ring and 60 ml per pour, with 3 to 11 pours per test.
+
+Format the `water_unit_infiltration_time_seconds_array` cells as **Text**, with whole seconds separated by commas only. A General cell can turn `106,204` into the number 106204, and a value like `3.7` makes the row fail with `invalid input syntax for type integer`. See [Array cells in an import xlsx]({{ "/setup_process/insert/#array-cells-in-an-import-xlsx" | relative_url }}).
+{: .notice--warning}
 
 The three unit columns (`ring_diameter_unit_id__unit_name` etc.) are role-prefixed keys: their table, `unit`, is found from the suffix, so they need no `foreign_key.xlsx` row (see [How the target table is found][setup_db_fk]).
 
