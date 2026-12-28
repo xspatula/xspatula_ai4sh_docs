@@ -116,3 +116,8 @@
 - /project_db_crud/search_campaign_provisions/
 - /project_db_crud/summarise_indicators/
 - /project_db_crud/check_campaign_provision/
+# Project Soil Hydraulics (sidebar order of "project_soil_hydraulics")
+- /project_soil_hydraulics/
+- /project_soil_hydraulics/setup_r_euptf2/
+- /project_soil_hydraulics/soil_water_capacity/
+- /project_soil_hydraulics/plot_soil_hydraulics/
