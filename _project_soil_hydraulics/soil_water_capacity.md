@@ -14,20 +14,11 @@ last_modified_at: 2026-12-28 08:00:00 +0100
 
 The process `soil_water_capacity` (root `calculate_data`, stratum 1) estimates the water retention curve, field capacity (FC), wilting point (WP) and plant available water (PAW) from the raw Beerkan tests, with uncertainty, and compares them to the European pedotransfer functions euptfv2. The process itself writes nothing to the database, only files. With `import_files` (default true) it also writes import files, which [cell 3](#cell-3-store-the-results-in-the-database) inserts once you are satisfied with the results.
 
-It is the second `calculate_data` process, after [calculate_best_infiltration][calc_best]. Its BEST import file holds the same indicators as the one of `calculate_best_infiltration`, plus the Monte Carlo standard deviations.
-
-**Definition**: `setup/zzz/ai4sh/setup_processes/json/calculate/soil_water_capacity_v10_sql.json`<br>
-**Code** (in `xspatula_ai4sh`): `src/ai4sh/calculate_soil_hydraulics.py` (process), `src/ai4sh/soil_hydraulics.py` (Monte Carlo, texture conversion), `src/ai4sh/euptf.py` and `src/ai4sh/r/euptf2_predict.R` (PTF)
-
-The definition file only adds the process; the root `calculate_data` is created by `calculate_best_infiltration_v10_sql.json`, listed before it in `setup_processes.txt`.
-
 ## Steps
 
 ### 1. BEST central value
 
 BEST (`best_infiltration.Run_best`) is re-run on every raw Beerkan test, with the same settings as `calculate_best_infiltration` (its parameters are repeated here). The result is compared to the stored BEST values of `best_provision` (default `best-steady xspatula`), and the largest relative deviation per property is printed. On the se-loennstorp 2024 run, the largest deviation was 0.002 % (hg); all others were below 0.001 %. The print shows three significant digits, e.g. `Max deviation from stored BEST values: theta_s 0 %, ks 6.91e-05 %, hg 0.00239 %, ...`.
-
-BEST returns FC, WP (θ at 15 000 cm) and PAW = FC − WP. `wilting point` is a BEST indicator since 2026-12-27; a database written before that holds only FC and PAW, and WP is then taken as FC − PAW for the cross-check.
 
 ### 2. Monte Carlo uncertainty
 
@@ -50,7 +41,7 @@ The 5 %, 50 % and 95 % quantiles of θs, Ksat, hg, n, FC, WP, PAW and of the who
 
 ### 3. Texture conversion for euptfv2
 
-euptfv2 uses USDA classes (sand > 0.05 mm). The database texture (Agrolab, ISO classes with sand > 0.06 mm) is converted by interpolating the cumulative particle size distribution linearly in log(D) between 0.02 and 0.06 mm (`Usda_texture`). With only three classes (clay, silt, sand), the interpolation is between 0.002 and 0.06 mm.
+euptfv2 uses USDA classes (sand > 0.05 mm). The database texture (ISO classes with sand > 0.06 mm) is converted by interpolating the cumulative particle size distribution linearly in log(D) between 0.02 and 0.06 mm (`Usda_texture`). With only three classes (clay, silt, sand), the interpolation is between 0.002 and 0.06 mm.
 
 ### 4. euptfv2
 
@@ -68,7 +59,7 @@ Inputs per sample:
 
 The first four are required, the others optional (limit them with `ptf_predictor_array`). A support value in another unit than the one euptfv2 expects is skipped with a warning.
 
-For each sample, euptfv2's own `suggested_PTF` table picks the recommended PTF for each target, based on the predictors that sample has. For se-loennstorp (Agrolab has no CaCO3):
+For each sample, euptfv2's own `suggested_PTF` table picks the recommended PTF for each target, based on the predictors that sample has. For se-loennstorp (no CaCO3):
 
 | Predictors | Samples | THS | FC | WP | AWC | KS | VG |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +108,7 @@ The job file `ai4sh/project_soil_hydraulics/process/calculate/soil_water_capacit
 | `ai4sh-nl-boermarke-zeijen 2025` | |
 | `ai4sh-gr-zazari 2025` | |
 
-Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"execute": false` in a block skips that site. All five use `short_steady_points: 3`, the default. The settings per site are the same as in the BEST calculation job (`calculate_best_steady_se+fi+hr+nl+gr.json`), including `theta_s: porosity` for fi-jokioinen and `final` for the others. The Lönnstorp block:
+Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"execute": false` in a block skips that site. All five use `short_steady_points: 3`. The settings per site are the same as in the BEST calculation job (`calculate_best_steady_se+fi+hr+nl+gr.json`), including `theta_s: porosity` for fi-jokioinen and `final` for the others. The Lönnstorp block:
 
 ```json
 {
