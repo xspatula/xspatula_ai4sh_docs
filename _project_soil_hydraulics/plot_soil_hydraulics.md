@@ -9,7 +9,7 @@ excerpt: "plot_soil_hydraulics (root plot) draws the soil_water_capacity output:
 permalink: /project_soil_hydraulics/plot_soil_hydraulics/
 author_profile: false
 date: 2026-12-17 08:00:00 +0100
-last_modified_at: 2026-12-17 08:00:00 +0100
+last_modified_at: 2026-12-28 08:00:00 +0100
 ---
 
 The process `plot_soil_hydraulics` (root `plot`, stratum 1) draws the output of [soil_water_capacity][swc]. Every sample has its own colour, the same in all figures.
@@ -21,7 +21,7 @@ The process `plot_soil_hydraulics` (root `plot`, stratum 1) draws the output of 
 
 ```python
 #%%script false --no-raise-error
-process_file = 'project_soil_hydraulics/process/plot/plot_soil_hydraulics_loennstorp.json'
+process_file = 'project_soil_hydraulics/process/plot/plot_soil_hydraulics_se+fi+hr+nl+gr.json'
 
 structured_process_D, scheme_params_D = Initiate_process(notebook_path, scheme_file, process_file)
 
@@ -29,7 +29,7 @@ if structured_process_D is not None:
     Run_process(structured_process_D, scheme_params_D)
 ```
 
-Job file `ai4sh/project_soil_hydraulics/process/plot/plot_soil_hydraulics_loennstorp.json`:
+The job file `ai4sh/project_soil_hydraulics/process/plot/plot_soil_hydraulics_se+fi+hr+nl+gr.json` stacks one process per site, one for each `soil_water_capacity` output: `swc_se-loennstorp_2024`, `swc_fi-jokioinen_2024`, `swc_hr-neretva_2024`, `swc_nl-boermarke-zeijen_2025` and `swc_gr-zazari_2025`. Only `dataframe` differs between the blocks. All five run; `"execute": false` in a block skips that site. The Lönnstorp block:
 
 ```json
 {
@@ -48,7 +48,8 @@ Job file `ai4sh/project_soil_hydraulics/process/plot/plot_soil_hydraulics_loenns
         "show": true,
         "save": true
       }
-    }
+    },
+    ...
   ]
 }
 ```
@@ -74,7 +75,7 @@ Here "uncertain" is the status of a short Beerkan test (`status` `uncertain` in 
 
 ## Figures
 
-se-loennstorp 2024, default settings. The figures use these abbreviations, written out in each caption: θ water content, h suction (pressure head), FC field capacity, WP wilting point, PAW plant available water (AWC, available water capacity, in euptfv2), Ksat saturated hydraulic conductivity, PTF pedotransfer function, BEST Beerkan Estimation of Soil Transfer parameters.
+se-loennstorp 2024, default settings. The job writes the same 8 PNGs for each of the five sites; only Lönnstorp is shown. The figures use these abbreviations, written out in each caption: θ water content, h suction (pressure head), FC field capacity, WP wilting point, PAW plant available water (AWC, available water capacity, in euptfv2), Ksat saturated hydraulic conductivity, PTF pedotransfer function, BEST Beerkan Estimation of Soil Transfer parameters.
 
 ### Figure 1: legend {#legend}
 

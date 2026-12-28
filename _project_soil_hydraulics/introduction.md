@@ -55,7 +55,7 @@ The notebook `soil_water_capacity.ipynb` has an init cell, the cell `scheme_file
 | Cell | Process | Job file | Page |
 |---|---|---|---|
 | 1 Calculate soil water capacity | `soil_water_capacity` (root `calculate_data`) | `soil_water_capacity_se+fi+hr+nl+gr.json` | [Soil water capacity][swc] |
-| 2 Plot | `plot_soil_hydraulics` (root `plot`) | `plot_soil_hydraulics_loennstorp.json` | [Plot soil hydraulics][plot] |
+| 2 Plot | `plot_soil_hydraulics` (root `plot`) | `plot_soil_hydraulics_se+fi+hr+nl+gr.json` | [Plot soil hydraulics][plot] |
 | 3 Store the results in the database | `insert_tabular_data` (`replace_calculated`) | `insert_swc_results_se+fi+hr+nl+gr.json` | [Soil water capacity, cell 3][swc_store] |
 | 4 Search the inserted soil water capacity | `search_observation_values` (root `search_data`) | `search_dataset_provision_best+euptfv2-xspatula.json` | [Soil water capacity, cell 4][swc_search], [Search observation values][search_values] |
 
