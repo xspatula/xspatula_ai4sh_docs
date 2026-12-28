@@ -112,6 +112,7 @@
 # Project DB CRUD (sidebar order of "project_db_crud")
 - /project_db_crud/
 - /project_db_crud/search_sample_observations/
+- /project_db_crud/search_observation_values/
 - /project_db_crud/search_campaign_provisions/
 - /project_db_crud/summarise_indicators/
 - /project_db_crud/check_campaign_provision/

@@ -25,7 +25,7 @@ The `observation` schema stores actual soil property data. Data is organised in 
 | `observation/sample_v10_sql.json` | `sample`, `sample_juxtaposition`, `sample_profile`, `sample_geotag`, `sample_composition`, `sample_proximity` | An individual sample acquired under a sampling log, with companion tables for setting, depth profile, link to a `geolocation`, composition and proximity |
 | `observation/sample_z_profile_v10_sql.json` | `sample_profile` | Stand-alone definition of the depth profile table (also created by `sample_v10_sql.json`); not in the pilot file |
 | `observation/sample_image_v10_sql.json` | `sample_image`, `sample_image_orientation` | Image records associated with samples, plus their orientation metadata |
-| `observation/observation_log_v10_sql.json` | `observation_log`, `observation_log_meta`, `observation_log_method_tier`, `observation_log_provision` | Links a sampling log directly to a provision; companion tables record the logistics (preparation, preservation, storage, transportation), method-tier flags, and — since a log's main `provision_id` is one column — any additional provisions used |
+| `observation/observation_log_v10_sql.json` | `observation_log`, `observation_log_algorithm`, `observation_log_meta`, `observation_log_method_tier`, `observation_log_provision` | Links a sampling log directly to a provision; companion tables record the provenance of a calculated log, the logistics (preparation, preservation, storage, transportation), method-tier flags, and — since a log's main `provision_id` is one column — any additional provisions used |
 | `observation/observation_v10_sql.json` | `observation`, `observation_temperature`, `observation_provision_serial_nr` | One observation event for a specific sample and provision, plus companion tables for temperature context and the specific provision serial number used |
 | `observation/spectra_v10_sql.json` | `spectra_scan` | Spectral scan metadata — signal statistics, spectroscopy method, and quality flags linked to an observation |
 | `observation/measurement_v10_sql.json` | `observation_measurement`, `observation_measurement_array`, `observation_classification` | Indicator values per observation (`observation_id`, `indicator_id`, `value`, `standard_deviation`, `n_repeat`, and the flags `below_dl` and `uncertain`, both default false — see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) and [Negative values]({{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain)); `observation_measurement` is the table filled by `manage_observation`, the `_array` variant holds array values, and `observation_classification` holds nominal classes (`value_id` → `observation_utility.nominal_classification`). Bulk tables: audited on `UPDATE`/`DELETE` only |
@@ -75,7 +75,7 @@ dataset (→ data_source)
       sample (→ sampling_log)                                    ─┐
         sample_geotag (→ sample, geolocation)                     │
       observation_log (→ sampling_log, observation_utility.provision)  ├─ siblings
-        observation_log_meta / _method_tier / _provision (→ observation_log) ─┘
+        observation_log_algorithm / _meta / _method_tier / _provision (→ observation_log) ─┘
 
 geolocation (→ observation_utility.spatial_reference)
 
@@ -146,6 +146,39 @@ A sampling log is one sampling of a campaign at a given time, covering one or mu
 
 `sample` and `observation_log` are **siblings**, both children of `sampling_log` — `observation_log` is not a child of `sample`. `observation` itself carries three foreign keys — `sample_id`, `observation_log_id`, and `provision_id` — converging both branches: it's the actual numeric or text result for a specific sample, recorded under a specific observation log, from a specific provision. There is no `provision_indicator` column on `observation` itself; which indicator a value represents is determined by the `provision_id` in context of that provision's registered `provision_indicator` records.
 
+
+### Measured and calculated observations
+
+Some observations are calculated by an algorithm from other observations, e.g. BEST from the Beerkan tests, or euptfv2 from texture and soil properties. The design:
+
+- **Calculated values are stored in the same table** as measured ones (`observation_measurement`), so all searches, summaries and ML selections work unchanged.
+- **A provenance row at observation-log level** (`observation_log_algorithm`) is what makes a log calculated. **No row means a measured log.**
+- **The user iterates on files first.** The calculating processes write import files; nothing reaches the database before they are inserted.
+- **Calculated results can be replaced** when the calculation is re-run, with `insert_tabular_data` `replace_calculated` ([Insert][insert_replace]). Measured data cannot.
+- A value may carry a **standard deviation** (`observation_measurement.standard_deviation`), written as `value±sd` in the import file, see [The `@` prefix][at_sd].
+
+#### observation_log_algorithm
+
+| Column | Type | Meaning |
+|---|---|---|
+| `observation_log_id` | INTEGER, PK, FK → `observation.observation_log (id)` ON DELETE CASCADE | The calculated log |
+| `algorithm_software` | TEXT | e.g. `xspatula` |
+| `algorithm_version` | TEXT | The git short hash of the code; `-modified` is appended when `src/` had uncommitted changes |
+| `algorithm_settings` | JSONB | Settings and inputs of the run, as in the sidecar json of the calculating process |
+| `calculated_at` | TIMESTAMPTZ, default `now()` | |
+
+- Defined in `setup/zzz/ai4sh/setup_db/json/observation/observation_log_v10_sql.json`. Audited on `UPDATE` and `DELETE`.
+- Filled by `manage_observation_log` from the columns `algorithm_software`, `algorithm_version` and `algorithm_settings` of an observation-log import file, see [Observation processes][obs_processes]. The calculating processes write these columns; users do not type them.
+
+Which logs are calculated, and with what:
+
+```sql
+SELECT L.name, A.algorithm_software, A.algorithm_version,
+       A.algorithm_settings->'settings'->>'variant' AS variant
+FROM observation.observation_log_algorithm A
+JOIN observation.observation_log L ON L.id = A.observation_log_id;
+```
+
 ### Spectral data
 
 Spectral scans are a different shape from a regular scalar observation — one row holds a whole
@@ -165,6 +198,10 @@ Additional tables cover other non-standard observation types:
 - **observation_measurement** — indicator values per observation, for all scalar results (wet chemistry, eDNA summary indicators etc.)
 - **observation_classification** — nominal classes per observation and indicator (e.g. a soil texture class), referencing `observation_utility.nominal_classification`
 - **edna_asv**, **edna_asv_abundance**, **edna_run_step** — eDNA metabarcoding community composition, see [eDNA observation tables](#edna-observation-tables) above
+
+[insert_replace]: {{ site.baseurl }}/setup_process/insert/#replacing-calculated-results-replace_calculated
+[at_sd]: {{ site.baseurl }}/observation/#observation-values-the--prefix
+[obs_processes]: {{ site.baseurl }}/setup_process/observation/#manage_observation_log-and-manage_observation
 {% endcapture %}
 
 <div class="notice">{{ notice-2 | markdownify }}</div>

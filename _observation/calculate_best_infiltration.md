@@ -8,7 +8,7 @@ excerpt: "Cells 3.2.9 and 3.2.10 of insert_ai4sh_data.ipynb calculate BEST (Beer
 permalink: /observation/calculate_best_infiltration/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-17 08:00:00 +0100
+last_modified_at: 2026-12-28 08:00:00 +0100
 ---
 
 Cells **3.2.9** and **3.2.10** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) derive soil hydraulic properties from the raw Beerkan infiltration tests with BEST (Beerkan Estimation of Soil Transfer parameters):
@@ -18,7 +18,7 @@ Cells **3.2.9** and **3.2.10** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` 
 
 The results are stored under their own provision, `best-steady xspatula`. They never overwrite the partner's ready-made results (fallback cell 3.2.11, [Insert BEST infiltration data][insert_best]), and the two can be compared.
 
-In short: the infiltration curve gives how fast water enters the soil, and the texture gives the shape of the soil's pore size distribution. BEST combines the two into a water retention curve and a hydraulic conductivity curve, and from those the saturated hydraulic conductivity, field capacity and plant available water.
+In short: the infiltration curve gives how fast water enters the soil, and the texture gives the shape of the soil's pore size distribution. BEST combines the two into a water retention curve and a hydraulic conductivity curve, and from those the saturated hydraulic conductivity, field capacity, wilting point and plant available water.
 
 ## Prerequisites
 
@@ -31,7 +31,8 @@ In short: the infiltration curve gives how fast water enters the soil, and the t
 | `provider.xlsx` | provider `xspatula` |
 | `provision.xlsx` | provisions `best-steady xspatula` and `best-slope xspatula` (alias = name, tags `best-steady-xspatula` and `best-slope-xspatula`, apparatus `infiltration`, method tier `field`) |
 | `analysis_method.xlsx` | analysis methods `best-steady` and `best-slope` |
-| `provision_indicator.xlsx` | for each of the two provisions the same 13 indicators and units as `best infiltration`, see [Indicators](#indicators) |
+| `indicator.xlsx` | `wilting point` (quantity `soil water content`), since 2026-12-27 |
+| `provision_indicator.xlsx` | for each of the two provisions the 13 indicators and units of `best infiltration`, plus `wilting point` (vol·vol⁻¹), see [Indicators](#indicators) |
 
 - The process `calculate_best_infiltration` is registered (root `calculate_data`, see [Root process calculate_data](#root-process-calculate_data)).
 
@@ -78,8 +79,17 @@ The fallback file `AI4SH_Infiltration_tg_cleaned.xlsx` (cell 3.2.11) holds an ol
 ## Short tests and the uncertain flag
 
 - A test with fewer than `min_pours` (5) pours gets no BEST fit. It gets only porosity, θ<sub>s</sub>, n, m, the infiltration suction and the depths. This is the partner's rule.
-- Option: a test with `short_min_pours` (3) to 4 pours gets BEST on all its pours, if the linear fit is good enough. The measure is nRMSE = RMSE of the linear fit / depth of one pour. It has no unit and does not depend on ring or water volume. The limit is `short_max_nrmse`, default 0.06; 0 switches the option off.
-- The six BEST-dependent values of such a test are written as `?<value>` and stored flagged `uncertain`: final infiltration rate, sorptivity, saturated hydraulic conductivity, hg, field capacity and plant available water.
+- Option: a test with `short_min_pours` (3) to 4 pours gets BEST, if the linear fit of its steady line is good enough. The measure is nRMSE = RMSE of the linear fit / depth of one pour. It has no unit and does not depend on ring or water volume. The limit is `short_max_nrmse`, default 0.06; 0 switches the option off.
+- The steady line of a short test is fitted on its last k pours, k = max(3, min(`short_steady_points`, pours)). The default `short_steady_points: 3` (since 2026-12-28) fits a 4-pour test on its last 3 pours, which leaves out its first, transient pour. Set 4 to fit the steady line on all pours of a short test, the behaviour before 2026-12-27.
+- Short tests are always flagged uncertain. The flag says on how many pours the line was fitted and, compared with a fit on **all pours of the test**, whether the test fails there:
+  - fitted on all pours (a 3-pour test, or `short_steady_points: 4`): `short test (3 < 5 pours), nRMSE 0.052 <= 0.06: BEST on all pours, uncertain`;
+  - on the last 3, and passes on all 4 too: `short test (4 < 5 pours), steady state on the last 3 pours, nRMSE 0.008 <= 0.06: uncertain`;
+  - on the last 3, but fails on all 4: `short test (4 < 5 pours), steady state on the last 3 pours, nRMSE 0.032 <= 0.06 (fails on the last 4: nRMSE 0.089): uncertain`.
+- A short test that gets no BEST fit says why:
+  - 3–4 pours, fit too poor: `too few pours for BEST (3 < 5; nRMSE 0.143 on the last 3, short limit 0.06)`;
+  - fewer than max(`short_min_pours`, 3) pours, e.g. 2: `too few pours for BEST (2 < 5; fewer than 3 pours for the steady line)` (since 2026-12-28; before: `… nRMSE nan on the last 3 …`).
+- The diagnostics hold `steady_nrmse` (on the k pours used), `short_steady_points` and, when fewer pours than the test has were used, `steady_nrmse_default` (on all pours).
+- The seven BEST-dependent values of such a test are written as `?<value>` and stored flagged `uncertain`: final infiltration rate, sorptivity, saturated hydraulic conductivity, hg, field capacity, wilting point and plant available water.
 
 se-loennstorp 2024:
 
@@ -90,11 +100,27 @@ se-loennstorp 2024:
 | `79-d@0-20`, `80-d@0-20` | 4 | 0.014, 0.011 | BEST on all pours, uncertain |
 | `9-sand@0-20` | 3 | 0.143 (rate still halving per pour) | no BEST fit |
 
+**Caution with the default 3.**
+
+- A line through 3 points has one degree of freedom for its error, so a low nRMSE on 3 points says little about steady state.
+- If the infiltration rate is still falling over the last pours, the slope, and so K<sub>s</sub>, is overestimated. Example, fi-jokioinen `24-r@0-20`: the per-pour rate falls 0.0126 → 0.0100 → 0.0088 mm/s over the last 3 pours; nRMSE is 0.032 on the last 3 and 0.089 on all 4.
+- Short tests stay flagged uncertain, and the flag says when a test fails on all its pours. Check those, and set 4 for a site where the tail is clearly not steady.
+
+| Case | Result |
+|---|---|
+| se-loennstorp, 3 (default) | `79-d`, `80-d` fitted on their last 3 pours (nRMSE 0.008, 0.006); `80-d` has the highest K<sub>s</sub> of the site, 10.8 m/day |
+| se-loennstorp, 4 | `79-d`, `80-d` on all 4 pours (nRMSE 0.014, 0.011); highest K<sub>s</sub> of the site 11.2 m/day (10.8 with 3) |
+| fi-jokioinen `24-r`, 3, `theta_s: final` | Passes nRMSE, then stops at θ<sub>s</sub> ≤ θ<sub>0</sub> |
+| fi-jokioinen `24-r`, 3, `theta_s: porosity` (both jobs since 2026-12-28) | K<sub>s</sub> 0.31 m/day, uncertain; flagged "fails on the last 4" |
+
+For the other reasons a test gets no or only a partial BEST result (no texture, Δθ = 0, a single pour, no transient phase), see [Why tests fail][swc_fail].
+
 Two tests with 5 or 6 pours, `60-c@0-20` and `72-c@0-20`, have no BEST values (-9999) in the partner's delivery; the reason is not visible in the data. xspatula calculates them.
 
 ## Root process calculate_data
 
 - A `calculate_data` process reads from the database and writes import-format Excel files plus a JSON sidecar. Nothing is written to the database. The results are inserted with an ordinary `insert_tabular_data` process.
+- The observation-log file carries the provenance of the calculated log (since 2026-12-27): `algorithm_software` (xspatula), `algorithm_version` (git hash, `-modified` with uncommitted changes in `src/`) and `algorithm_settings` (process, sampling log, Beerkan log, texture provision and the BEST settings as JSON). See [Measured and calculated observations][db_calculated].
 - Definition: `setup/zzz/ai4sh/setup_processes/json/calculate/calculate_best_infiltration_v10_sql.json`, listed in `setup_processes.txt` under `### CALCULATE ###`. The first block creates the root process, the second adds `calculate_best_infiltration` (stratum 1).
 - Code: `src/ai4sh/calculate.py` (`Process_calculate`), dispatched in `src/ai4sh/process.py`.
 
@@ -102,7 +128,7 @@ Two tests with 5 or 6 pours, `60-c@0-20` and `72-c@0-20`, have no BEST values (-
 
 ```python
 #%%script false --no-raise-error
-process_file = 'import_data/infiltration/process/calculate_best_steady_loennstorp.json'
+process_file = 'import_data/infiltration/process/calculate_best_steady_se+fi+hr+nl+gr.json'
 
 structured_process_D, scheme_params_D = Initiate_process(notebook_path, scheme_file, process_file)
 
@@ -110,7 +136,7 @@ if structured_process_D is not None:
     Run_process(structured_process_D, scheme_params_D)
 ```
 
-Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_loennstorp.json`:
+Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi+hr+nl+gr.json`. It stacks one process per site with Beerkan tests: se-loennstorp 2024, fi-jokioinen 2024, hr-neretva 2024, nl-boermarke-zeijen 2025 and gr-zazari 2025. The blocks differ in `sampling_log` and `output_name` (`best-steady_{site}_{year}`), and fi-jokioinen has `theta_s: porosity` (since 2026-12-28; its final soil moisture equals the initial one, see [Why tests fail][swc_fail]). All use `short_steady_points: 3`. The settings per site are the same as in the [Soil water capacity][swc_job] job. The Lönnstorp block:
 
 ```json
 {
@@ -130,6 +156,7 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_loenn
         "steady_points": 4,
         "min_pours": 5,
         "short_min_pours": 3,
+        "short_steady_points": 3,
         "short_max_nrmse": 0.06,
         "dst_observation_log": "default",
         "dst_provision": "best-steady xspatula",
@@ -139,7 +166,8 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_loenn
         "output_name": "best-steady_se-loennstorp_2024",
         "plot": true
       }
-    }
+    },
+    ...
   ]
 }
 ```
@@ -160,6 +188,7 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_loenn
 | `gamma` | float | 0.75 | Proportionality constant γ for the lateral flow |
 | `min_pours` | integer | 5 | Fewest pours for the BEST fit |
 | `short_min_pours` | integer | 3 | Short tests with `short_min_pours` ≤ pours < `min_pours` get BEST on all pours if nRMSE ≤ `short_max_nrmse` |
+| `short_steady_points` | integer | 3 | Short test: the steady line and its nRMSE on the last k pours, k = max(3, min(`short_steady_points`, pours)), see [Short tests](#short-tests-and-the-uncertain-flag) |
 | `short_max_nrmse` | float | 0.06 | Highest nRMSE for a short test; 0 = short tests get no BEST fit |
 | `steady_points` | integer | 4 | Steady state = the last `steady_points` points; 0 = automatic |
 | `steady_min_points` | integer | 3 | Automatic steady state: fewest points of the tail |
@@ -185,9 +214,13 @@ In `import_data/infiltration/excel/calculated/`. The folder is inside the gitign
 | File | Content |
 |---|---|
 | `best-steady_se-loennstorp_2024.xlsx` | Observations for `manage_observation`: observation log, sample, subsample, replicate, `observed_at` and one `@<indicator>` column per indicator; uncertain values as `?<value>` |
-| `best-steady_se-loennstorp_2024_observation_log.xlsx` | The observation log for `manage_observation_log`, with `name` `auto` and the provision `best-steady xspatula` |
+| `best-steady_se-loennstorp_2024_observation_log.xlsx` | The observation log for `manage_observation_log`, with `name` `auto`, the provision `best-steady xspatula` and the provenance columns `algorithm_software`, `algorithm_version`, `algorithm_settings` |
 | `best-steady_se-loennstorp_2024.json` | Settings, inputs, diagnostics, flags and status (`ok`, `uncertain`, `partial`, `failed`) of every test |
 | `best-steady_se-loennstorp_2024.png` | I(t) per test with the steady line and the two-term fit |
+
+Each site gets its own set of four files. [soil_water_capacity][swc_best] writes the same json and png (`best_json`, `best_plot`), so the fit can be checked from the Soil Hydraulics project too. se-loennstorp 2024:
+
+[![BEST fit per test, se-loennstorp 2024]({{ "/assets/media/project_soil_hydraulics/swc_se-loennstorp_2024_best.png" | relative_url }})]({{ "/assets/media/project_soil_hydraulics/swc_se-loennstorp_2024_best.png" | relative_url }})
 
 ## Cell 3.2.10: insert
 
@@ -201,7 +234,7 @@ if structured_process_D is not None:
     Run_process(structured_process_D, scheme_params_D)
 ```
 
-Process file `ai4sh/import_data/infiltration/insert_process/insert_best_xspatula_observation_log+observation.json`:
+Process file `ai4sh/import_data/infiltration/insert_process/insert_best_xspatula_observation_log+observation.json`. Two blocks per site (se-loennstorp, fi-jokioinen, hr-neretva, nl-boermarke-zeijen, gr-zazari): the observation-log file, then the observation file. Lönnstorp:
 
 ```json
 {
@@ -212,7 +245,8 @@ Process file `ai4sh/import_data/infiltration/insert_process/insert_best_xspatula
       "parameters": {
         "process": "manage_observation_log",
         "tabular_data_path": "import_data/infiltration/excel/calculated/best-steady_se-loennstorp_2024_observation_log.xlsx",
-        "dst_path": "import_data/infiltration/insert_process/staging"
+        "dst_path": "import_data/infiltration/insert_process/staging",
+        "replace_calculated": true
       }
     },
     {
@@ -221,14 +255,19 @@ Process file `ai4sh/import_data/infiltration/insert_process/insert_best_xspatula
       "parameters": {
         "process": "manage_observation",
         "tabular_data_path": "import_data/infiltration/excel/calculated/best-steady_se-loennstorp_2024.xlsx",
-        "dst_path": "import_data/infiltration/insert_process/staging"
+        "dst_path": "import_data/infiltration/insert_process/staging",
+        "replace_calculated": true
       }
-    }
+    },
+    ...
   ]
 }
 ```
 
 A value written as `?<value>` is stored without the `?` and flagged `uncertain` (see [Load observation data][observation]).
+
+- **Re-runs.** With `replace_calculated: true` a re-run of 3.2.9 replaces the stored values, see [Replacing calculated results][insert_replace]. The order matters: the observation-log file first, so the log has its provenance row before its measurements are replaced. A log stored before 2026-12-27 has no provenance row, and gets one from this first block.
+- **Overlap with Soil Water Capacity.** For the sites run through [cell 3 of Soil water capacity][swc_store], that insert writes the same `best-steady xspatula` log, with the Monte Carlo standard deviations. **The last run wins**: run 3.2.10 after SWC cell 3 and the values without sd are back. Since 2026-12-28 the two jobs have the same settings per site, so the central values agree; keep them aligned. The provenance row says which settings were used.
 
 ## Indicators
 
@@ -241,7 +280,7 @@ A value written as `?<value>` is stored without the `?` and flagged `uncertain` 
 | `sorptivity` | m·day⁻¹ᐟ² | BEST fit |
 | `saturated hydraulic conductivity` | m·day⁻¹ | BEST fit |
 | `hg water pressure head scale parameter` | m | BEST fit |
-| `field capacity`, `plant available water` | vol·vol⁻¹ | BEST fit |
+| `field capacity`, `wilting point`, `plant available water` | vol·vol⁻¹ | BEST fit: θ at 330 cm (FC) and 15 000 cm (WP); PAW = FC − WP. `wilting point` since 2026-12-27 |
 | `infiltration suction` | m·day⁻¹ᐟ² | two-term fit: the sorptivity-type term a of I = a·√t + b·t (not a pressure head) |
 | `infiltration depth 100s`, `infiltration depth 1000s` | cm | two-term fit |
 
@@ -261,3 +300,9 @@ The BEST results are used further in [Project Soil Hydraulics][soil_hydraulics]:
 [Load utility data]: {{ site.baseurl }}/utility/
 [all_data]: {{ site.baseurl }}/all_data/
 [soil_hydraulics]: {{ site.baseurl }}/project_soil_hydraulics/
+[swc_fail]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#why-tests-fail
+[swc_best]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#best-model-consistency-_bestjson-_bestpng
+[db_calculated]: {{ site.baseurl }}/setup_db/observation/#measured-and-calculated-observations
+[insert_replace]: {{ site.baseurl }}/setup_process/insert/#replacing-calculated-results-replace_calculated
+[swc_store]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-3-store-the-results-in-the-database
+[swc_job]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-1-calculate

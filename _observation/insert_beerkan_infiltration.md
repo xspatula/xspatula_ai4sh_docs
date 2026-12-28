@@ -71,26 +71,37 @@ if structured_process_D is not None:
         "tabular_data_path": "import_data/infiltration/excel/se_beerkan_infiltration_tg.xlsx",
         "dst_path": "import_data/infiltration/insert_process/staging"
       }
-    }
+    },
+    ...
   ]
 }
 ```
 
-1. `manage_observation_log` inserts the observation log.
-2. `manage_beerkan_observation` inserts one row per test.
+1. `manage_observation_log` inserts the observation logs.
+2. `manage_beerkan_observation` inserts one row per test. The job has one such block per country workbook: `se_`, `fi_`, `hr_`, `nl_` and `gr_beerkan_infiltration_tg.xlsx`, all with the same pattern as the Swedish one above.
 
 ## Source files
 
 Source directory: `./ai4sh/import_data/infiltration/excel/`. The folder is in `.gitignore`, so the source files are not in the repo: place them in `excel/` before running the cell. The importer reads only the first sheet of each file.
 
-There is one site so far: se-loennstorp 2024, with 13 tests.
+Five sites have raw tests (2026-12-27):
 
-**`beerkan_observation_log.xlsx`** — 1 row. Columns:
+| Workbook | Sampling log | Tests |
+|---|---|---|
+| `se_beerkan_infiltration_tg.xlsx` | se-loennstorp 2024 | 13 |
+| `fi_beerkan_infiltration_tg.xlsx` | fi-jokioinen 2024 | 6 |
+| `hr_beerkan_infiltration_tg.xlsx` | hr-neretva 2024 | 8 |
+| `nl_beerkan_infiltration_tg.xlsx` | nl-boermarke-zeijen 2025 | 28 |
+| `gr_beerkan_infiltration_tg.xlsx` | gr-zazari 2025 | 31 |
+
+The workbooks have the same columns. The example below is se-loennstorp 2024.
+
+**`beerkan_observation_log.xlsx`** — one row per sampling log of the AI4SH campaigns (12), so the observation logs exist before the tests of a site arrive. Columns:
 
 | Column | Value |
 |---|---|
-| `sampling_log_id__sampling_log_name` | `ai4sh-se-loennstorp 2024` |
-| `provision_id__provision_name` | `beerkan infiltration` |
+| `sampling_log_id__sampling_log_name` | e.g. `ai4sh_se_loennstorp_2024` (the sampling log tag) |
+| `provision_id__provision_name` | `beerkan` (looked up to the provision `beerkan infiltration`) |
 | `contact_name`, `contact_email` | The person responsible for the observations |
 | `name` | `auto`, see [Automatic naming and tags][auto_naming] |
 | `abstract` | Empty |
@@ -112,7 +123,7 @@ There is one site so far: se-loennstorp 2024, with 13 tests.
 
 All 13 tests use an 8 cm ring and 60 ml per pour, with 3 to 11 pours per test.
 
-Format the `water_unit_infiltration_time_seconds_array` cells as **Text**, with whole seconds separated by commas only. A General cell can turn `106,204` into the number 106204, and a value like `3.7` makes the row fail with `invalid input syntax for type integer`. See [Array cells in an import xlsx]({{ "/setup_process/insert/#array-cells-in-an-import-xlsx" | relative_url }}).
+Format the `water_unit_infiltration_time_seconds_array` cells as **Text**, with whole seconds separated by commas only. A General cell can turn `106,204` into the number 106204. Dots instead of commas (`18.22.25`, `204.233`) or decimals (`3.7`) make the row fail with `invalid input syntax for type integer`; both occurred in the 2026-12 workbooks. See [Array cells in an import xlsx]({{ "/setup_process/insert/#array-cells-in-an-import-xlsx" | relative_url }}).
 {: .notice--warning}
 
 The three unit columns (`ring_diameter_unit_id__unit_name` etc.) are role-prefixed keys: their table, `unit`, is found from the suffix, so they need no `foreign_key.xlsx` row (see [How the target table is found][setup_db_fk]).

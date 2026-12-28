@@ -331,6 +331,8 @@ project_db_crud:
     children:
       - title: "Search sample observations"
         url: /project_db_crud/search_sample_observations/
+      - title: "Search observation values"
+        url: /project_db_crud/search_observation_values/
       - title: "Search campaign provisions"
         url: /project_db_crud/search_campaign_provisions/
       - title: "Summarise indicators"

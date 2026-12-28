@@ -8,7 +8,7 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
@@ -74,6 +74,7 @@ Every column (or process-file parameter) whose name starts with `@` is an observ
 - `<DL` (case and spaces ignored) is replaced by the detection limit registered for the provision, run through its solve function (e.g. `dl/2`), and flagged `below_dl`. Without a registered limit the value is skipped with a warning. See [Below the detection limit][dl].
 - With the `manage_observation` parameter `absolute` set to true, a negative value is stored as its absolute value and flagged `uncertain`. Use it only for indicators that cannot be negative. See [Negative values][absolute].
 - A value that starts with `?` (e.g. `?4.61`, also `?<DL` or `?<0.5`) is stored without the `?` and flagged `uncertain` (since 2026-12-16). The rest is parsed as any other value, so `?<DL` is also flagged `below_dl`. The BEST calculation uses it for the results of short tests, see [Calculate BEST][calc_best].
+- `value±sd` (or `value+-sd`), e.g. `0.43±0.05`, stores the value in `value` and the standard deviation in `observation_measurement.standard_deviation` (since 2026-12-27). It combines with the uncertain prefix: `?0.43±0.05` is flagged `uncertain` and stores the sd. A non-numeric sd is skipped with a warning; the value is still stored. The import files of [Soil water capacity][swc_import] use it.
 - A single value is stored in `observation.observation_measurement` (one row per observation × indicator), a list (spectra) in `observation.observation_measurement_array`.
 - The unit is not in the observation record. It comes from the provision's `provision_indicator` row.
 
@@ -226,3 +227,4 @@ The derived classes are what class-filtered selection uses: `texture_class_array
 [calc_best]: {{ site.baseurl }}/observation/calculate_best_infiltration/
 [at_prefix]: {{ site.baseurl }}/observation/translate_agrolab/#the--prefix-for-observation-values
 [select_texture]: {{ site.baseurl }}/machine_learning/select_data/#texture
+[swc_import]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#import-files-import_files

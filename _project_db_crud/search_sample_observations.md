@@ -9,10 +9,12 @@ excerpt: "search_sample_observations lists every stored measurement of one or mo
 permalink: /project_db_crud/search_sample_observations/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-28 08:00:00 +0100
 ---
 
 The process `search_sample_observations` (root `search_data`, stratum 1) lists every measurement stored for one or more samples in one sampling log: observation log, indicator, provision, unit, value and the `below_dl` and `uncertain` flags. Use it to check what the database holds for a sample, before or after an import. Example: did the soil cylinder values for `57@20-50` and `58@20-50` arrive?
+
+For the values of whole datasets, campaigns or logs (not single samples), with standard deviations and the provenance of calculated logs, use [Search observation values][search_observation_values].
 
 ## Search vs select
 
@@ -189,3 +191,4 @@ The joins:
 
 [select_observations]: {{ site.baseurl }}/project_digit_soil/select_observations/
 [insert_soil_cylinder]: {{ site.baseurl }}/observation/insert_soil_cylinder/
+[search_observation_values]: {{ site.baseurl }}/project_db_crud/search_observation_values/

@@ -7,7 +7,7 @@ excerpt: "Observation processes register all data management operations for the 
 permalink: /setup_process/observation/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-27 08:00:00 +0100
 ---
 
 Observation processes register the operations for managing data in the `observation` schema. These processes follow the same data hierarchy as the tables themselves: you must be able to manage datasets before campaigns, campaigns before sampling logs, and so on down to individual observations.
@@ -141,6 +141,12 @@ Registers an individual physical sample under a `sampling_log`. There is no sing
 ### manage_observation_log and manage_observation
 
 `manage_observation_log` registers the connection between a sampling log and the provision used to analyse its samples, along with sample handling logistics (preservation, storage, transportation). Its `name` and `tag` are auto named as `<sampling log>@<provision>`, extended by the preparation alias and the rescan nr when given (`#` in the name, `.` in the tag, e.g. `ai4sh_se_loennstorp_2024@digit-soil-bob.s4`), see [Automatic naming and tags]({{ site.baseurl }}/setup_process/auto_naming/). `manage_observation` then registers one observation per sample and stores its indicator values in `observation_measurement`. Indicator columns are named `@<indicator alias>` in the source file; each value must be consistent with the unit defined in the matching `provision_indicator`.
+
+`manage_observation_log` has three provenance parameters for a **calculated** log (since 2026-12-27): `algorithm_software`, `algorithm_version` and `algorithm_settings`, all text, default "". They are written to `observation.observation_log_algorithm`, see [Measured and calculated observations]({{ site.baseurl }}/setup_db/observation/#measured-and-calculated-observations).
+
+- When all three are empty, no provenance row is written: the log is measured.
+- `algorithm_version` and `algorithm_settings` (a JSON string) are never lowercased.
+- They come as columns of the observation-log import file that the calculating processes (`calculate_best_infiltration`, `soil_water_capacity`) write; users do not type them.
 
 Other `manage_observation` parameters: `provision_serial_nr_id__provision_serial_nr_name` (the instrument, default `0` = none, stored in `observation_provision_serial_nr`), `subsample` (default `a`), `replicate` (default `0`), `observed_at`, `n_repeat` (the number of repeats a value is based on, default `1`) and `absolute` (default false: when true, a negative `@` value is stored as its absolute value and flagged `uncertain`; a value written as `?<value>` is always flagged `uncertain`, see [Negative values]({{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain)). A value recorded as `<DL` is replaced using the registered detection limit and flagged `below_dl`, see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl).
 
