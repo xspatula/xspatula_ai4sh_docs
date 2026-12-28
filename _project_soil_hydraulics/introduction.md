@@ -20,31 +20,31 @@ How much water a soil can hold for plants is set by its water retention curve: t
 - **Wilting point (WP)**, θ at h = 15 000 cm: below this, plants cannot extract the water;
 - **Plant available water (PAW)** = FC − WP.
 
-The retention curve is usually measured on cores in a laboratory, or estimated from texture with a pedotransfer function (PTF). The Beerkan infiltration test is a third route: a simple field test that, with the BEST (Beerkan Estimation of Soil Transfer) method, gives the retention curve and the saturated hydraulic conductivity (Ksat) of the soil in place.
+The retention curve is usually measured on cores in a laboratory, or estimated from texture with a pedotransfer function (PTF). The Beerkan infiltration test is a third route: a simple field test that, combined with the BEST (Beerkan Estimation of Soil Transfer) mathematical method, gives the retention curve and the saturated hydraulic conductivity (Ksat) of the soil in place.
 
-Starting from the Beerkan tests and the BEST calculation already in the database (see [Calculate BEST soil hydraulic properties][calc_best]), the project:
+Starting from the Beerkan tests import and the BEST calculation already in the database (see [Calculate BEST soil hydraulic properties][calc_best]), this collection:
 
 1. plots the results;
 2. applies the European pedotransfer function euptfv2 (Szabó et al. 2021) to the same samples;
 3. estimates FC, WP and PAW with uncertainty (Monte Carlo of the field inputs) and compares them to the PTF;
 4. stores the BEST and euptfv2 results and standard deviations in the database.
 
-Steps 1–3 do not touch the database so you can iterate parameter settings freely. Step 4 inserts the import files of step 3 as **calculated** observation logs: same table as measured values, plus a provenance row (software, version, settings), see [Measured and calculated observations][db_calculated]. A re-run replaces them.
+Steps 1–3 do not touch the database so you can iterate parameter settings freely to calibrate your euptfv2 calculations. Step 4 inserts the results of step 3 as **calculated** observation logs: it uses the same table as measured values, plus a provenance row (software, version, settings), see [Measured and calculated observations][db_calculated]. A re-run replaces them.
 
 ## Prerequisites
 
 - The raw Beerkan tests and the BEST results are loaded (see [Calculate BEST soil hydraulic properties][calc_best]).
 - Soil texture data loaded in the database.
-- R with the package euptf2 is installed, see [Setup: R and euptf2][setup_r].
+- R with the package euptf2 installed, see [Setup: R and euptf2][setup_r].
 
 ## Project folder and notebook
 
 ```
 xspatula_ai4sh/ai4sh/project_soil_hydraulics/
     soil_water_capacity.ipynb
-    process/calculate/soil_water_capacity_se+fi+hr+nl+gr.json
-    process/plot/plot_soil_hydraulics_loennstorp.json
-    process/insert/insert_swc_results_se+fi+hr+nl+gr.json
+    process/calculate/soil_water_capacity_<site(s)>.json
+    process/plot/plot_soil_hydraulics_<site(s)>.json
+    process/insert/insert_swc_results_<site(s)>.json
     process/search/search_dataset_provision_best+euptfv2-xspatula.json
     data/                     result files (gitignored)
     data/plot/                figures
@@ -59,7 +59,7 @@ The notebook `soil_water_capacity.ipynb` has an init cell, the cell `scheme_file
 | 3 Store the results in the database | `insert_tabular_data` (`replace_calculated`) | `insert_swc_results_se+fi+hr+nl+gr.json` | [Soil water capacity, cell 3][swc_store] |
 | 4 Search the inserted soil water capacity | `search_observation_values` (root `search_data`) | `search_dataset_provision_best+euptfv2-xspatula.json` | [Soil water capacity, cell 4][swc_search], [Search observation values][search_values] |
 
-Each run cell starts with the line `%%script false --no-raise-error`. With the line active the cell is skipped; comment it out (`#%%script ...`) to run the cell. As delivered, cells 1, 2 and 4 run and cell 3 (store) is off, so *Run all* writes nothing to the database. Iterate with cells 1 and 2, then remove the line of cell 3 to store, then run cell 4 to check.
+Each run cell starts with the line `%%script false --no-raise-error`. With the line active the cell is skipped; comment it out (`#%%script ...`) to run the cell. As delivered, cells 1, 2 and 4 run and cell 3 (insert) is off, so *Run all* writes nothing to the database. Iterate with cells 1 and 2, then remove the line of cell 3 to insert the latest results from cell 1, then run cell 4 to check.
 
 ## Brief discussion on results and interpretation (Lönnstorp)
 
