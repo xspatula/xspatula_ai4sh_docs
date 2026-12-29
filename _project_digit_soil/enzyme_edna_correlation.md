@@ -9,7 +9,7 @@ excerpt: "Cell 2 of enzyme_edna_correlation.ipynb correlates the enzyme activity
 permalink: /project_digit_soil/enzyme_edna_correlation/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-28 20:00:00 +0100
+last_modified_at: 2026-12-29 19:00:00 +0100
 ---
 
 # 2 Correlations
@@ -212,7 +212,7 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 | `plot_format` | array | `png` | `png`, `pdf`, `svg` or several, e.g. `["png", "pdf"]` |
 | `match_level` | text | `sample` | `sample`: targets and features of the same `sample_id`. `point`: of the same sampling point (sampling log + sample name before `@`); the feature columns are pivoted by depth, e.g. `clay (<0.002 mm)@0-20`, `…@20-50`; no holdout. Indicator features only |
 | `depth_array` | array | `0-20, 20-50` | With `point`: the feature depths used (one depth is fine; empty = every depth). Only the target points are used; columns run from the topmost to the deepest depth (by upper, then lower limit) |
-| `derived_features` | text | "" | Sums of feature columns, e.g. `sand = fine sand … + coarse sand …; silt = …` (NaN if a part is missing), added before the depth pivot |
+| `derived_features` | text | "" | Sums of feature columns, e.g. `sand = fine sand … + coarse sand …; silt = …` (NaN if a part is missing), added before the depth pivot. `|` separates alternatives, e.g. `sand = fine sand … + coarse sand … | sand (0.06-2.0 mm)`: per row the first alternative with all its parts present is used (laboratories that report fractions and laboratories that report sand directly; since 2026-12-29) |
 | `group_by` | text | `none` | `sampling_log`: also the within-site r (`{method}-within`: site means removed, Spearman ranked within site, permutation p within sites) |
 | `min_group_n` | integer | 6 | A site enters the within-site r of a pair only with this many pairs; all sites stay in the pooled r |
 | `feature_prefix` | text | "" | Put before every feature name (a space is added unless it ends in `_ - @ : .`), e.g. `euptfv2` → `euptfv2 field capacity` |

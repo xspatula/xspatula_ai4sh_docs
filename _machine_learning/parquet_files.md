@@ -7,7 +7,7 @@ excerpt: "What an AI4SoilHealth selection saves: Parquet file and companion JSON
 permalink: /machine_learning/parquet_files/
 author_profile: false
 date: 2026-10-19 08:00:00 +0200
-last_modified_at: 2026-12-09 08:00:00 +0100
+last_modified_at: 2026-12-29 19:50:00 +0100
 ---
 
 **Shared process:** the Parquet and JSON output described here is used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
@@ -103,6 +103,8 @@ Records the scope, the filters and the result. Shortened (the real file also has
 }
 ```
 
+With `harmonise` or `provision_array` (since 2026-12-29) the JSON also has `harmonise`, `harmonisation` (the method and unit translations that were applied, per indicator and source; each source has `analysis_method`, `unit`, `provision`, `n`, `unit_translation` and `method_translation`), `provision_array`, `provision_scope`, `provision_used` (samples per provision for each indicator) and three counts: `provision_competing_samples` (samples where two listed provisions report a common indicator), `provision_mixed_samples` (scope `indicator`: samples whose kept values come from two competing provisions) and `provision_incomplete_passed_over` (scope `sample`: samples where a higher-priority provision was passed over as less complete), see [Harmonisation of provisions][harmonise]. Example job: `ai4sh/project_db_crud_examples/process/select/select_zazari_wetlab_harmonised.json`.
+
 `sample_filter` is the record of how the file was made (with `texture_classification` added when texture
 is filtered). A selection made with [`sample_source`][sample_source] inherits the source's
 `sample_filter`.
@@ -155,7 +157,8 @@ colours of the [plots][plot_data].
   the row, then re-run cell 1.2 (Load observation utilities) of [insert_ai4sh_data.ipynb][all_data].
 
 **Combining selections**: if you compile selections from different provisions or sites, set the *same*
-target unit for every indicator they share.
+target unit for every indicator they share. Different analysis methods of the same indicator are handled by
+`harmonise`, see [Harmonisation of provisions][harmonise].
 
 **Where it ends up**: in the `.json`'s `indicator_units` and as column metadata in the `.parquet` (see
 [Inspect the dataset](#inspect-the-dataset)). Nominal columns get the unit `class`.
@@ -344,3 +347,4 @@ Joining several selections into one dataset (`compile_dataset`) has its own page
 [compile]: {{ site.baseurl }}/machine_learning/compile/
 [compiled_json]: {{ site.baseurl }}/machine_learning/compile/#the-compiled-companion-json
 [enzyme_inspect]: {{ site.baseurl }}/project_digit_soil/enzyme_inspect/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

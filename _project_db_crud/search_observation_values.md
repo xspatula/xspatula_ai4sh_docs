@@ -9,7 +9,7 @@ excerpt: "search_observation_values lists every scalar value stored below a data
 permalink: /project_db_crud/search_observation_values/
 author_profile: false
 date: 2026-12-27 20:00:00 +0100
-last_modified_at: 2026-12-29 16:00:00 +0100
+last_modified_at: 2026-12-29 19:00:00 +0100
 ---
 
 The process `search_observation_values` (root `search_data`, stratum 1) lists the values the database holds below a dataset, campaign, sampling log or observation log. Use it to check what an insert stored, e.g. the calculated BEST and euptfv2 results of [Soil water capacity][swc_search].
@@ -143,19 +143,18 @@ The process filters on the provision of the observation log (`observation_log.pr
 
 ## Result: the calculated soil water capacity
 
-Run 2026-12-29 11:11, after the BEST/SWC rerun with `depth_beyond_test: uncertain` and the tests without texture, with the job of [Soil water capacity, cell 4][swc_search] (`best-steady xspatula` and `euptfv2 xspatula`, dataset ai4sh). 1 071 values in 10 observation logs, all `calculated: xspatula ec63a4afc-modified` (a working tree with changes not yet committed when the results were computed):
+Run 2026-12-29 18:40, on the database rebuilt from scratch, after the SWC rerun with the gr-zazari texture from Agrolab and i-bec, with the job of [Soil water capacity, cell 4][swc_search] (`best-steady xspatula` and `euptfv2 xspatula`, dataset ai4sh). 1 373 values in 10 observation logs, all `calculated: xspatula a35c4ed01-modified` (a working tree with changes not yet committed when the results were computed):
 
 | Sampling log | BEST: values (with sd, uncertain), samples | euptfv2: values (all with sd), samples |
 |---|---|---|
 | ai4sh-se-loennstorp 2024 | 175 (84, 32), 13 | 65, 13 |
 | ai4sh-fi-jokioinen 2024 | 84 (42, 31), 6 | 30, 6 |
-| ai4sh-hr-neretva 2024 | 81 (28, 5), 8 | 30, 6 |
+| ai4sh-hr-neretva 2024 | 81 (28, 6), 8 | 30, 6 |
 | ai4sh-nl-boermarke-zeijen 2025 | 303 (133, 94), 24 | 120, 24 |
-| ai4sh-gr-zazari 2025 | 163 (14, 31), 28 | 20, 4 |
+| ai4sh-gr-zazari 2025 | 345 (147, 109), 28 | 140, 28 |
 
 - The counts equal the rows of the import files of that run, so cell 3 stored everything it was given. `n_missing_code` is 0 for every indicator.
-- Since 2026-12-28 (1 044 values) BEST gained the tests without texture (gr-zazari 28 samples instead of 4, hr-neretva 8 instead of 6), and the uncertain count rose with the depths beyond the end of the test.
-- The store of 12:03 (with `min_pour_seconds`) adds one uncertain value at hr-neretva (the final infiltration rate of 5-r): 81 (28, 6). Rerun cell 4 to see it.
+- Against the run of 2026-12-29 11:11 (1 071 values) only gr-zazari changed: with the i-bec texture it has BEST fits and euptfv2 values for 28 samples instead of 4 (see [Harmonisation of provisions][harmonise]). hr-neretva has one more uncertain value, the final infiltration rate of 5-r (`min_pour_seconds`).
 
 [summarise_indicators]: {{ site.baseurl }}/project_db_crud/summarise_indicators/
 [search_sample_observations]: {{ site.baseurl }}/project_db_crud/search_sample_observations/
@@ -164,3 +163,4 @@ Run 2026-12-29 11:11, after the BEST/SWC rerun with `depth_beyond_test: uncertai
 [swc_import]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#import-files-import_files
 [at_prefix]: {{ site.baseurl }}/observation/#observation-values-the--prefix
 [db_calculated]: {{ site.baseurl }}/setup_db/observation/#measured-and-calculated-observations
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

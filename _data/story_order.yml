@@ -70,6 +70,7 @@
 - /observation/insert_best_infiltration/
 - /observation/insert_microbiometer/
 - /observation/insert_aggregate_stability/
+- /observation/harmonisation/
 - /spectra/
 - /spectra/manage_foss_ds2500_spectrometer/
 - /spectra/manage_foss_ds2500_obs_log/

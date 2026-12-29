@@ -7,7 +7,7 @@ excerpt: "Observation utility processes register operations for managing all ref
 permalink: /setup_process/observation_utility/
 author_profile: false
 date: 2026-04-07 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-29 19:00:00 +0100
 ---
 
 Observation utility processes register the operations for managing every reference catalogue in the `observation_utility` schema. Each process allows authorised users to insert, update, or delete records in a specific catalogue table. These processes must be registered before any observation data management processes, because observation processes depend on the utility catalogues being populated and manageable.
@@ -23,7 +23,7 @@ Process files are located at:
 | File | Process registered | Target table | Min stratum |
 |---|---|---|---|
 | `analysis_method_v10_sql.json` | `manage_analysis_method` | `observation_utility.analysis_method` | 4 |
-| `analysis_method_translate_v10_sql.json` | `manage_analysis_method_translate` | `observation_utility.analysis_method_translate` | 4 |
+| `analysis_method_translate_v10_sql.json` | `manage_analysis_method_translate` | `observation_utility.analysis_method_translate` (`species_id__species_name`, `src_analysis_method_id__analysis_method_name`, `dst_analysis_method_id__analysis_method_name`, `factor` 1, `addon` 0, `exponent` 1). Fixed 2026-12-29: the old names `src_method_id__method_name` and `dst_method_id__method_name` did not resolve; used by [harmonisation][harmonise] | 4 |
 | `apparatus_v10_sql.json` | `manage_apparatus` | `observation_utility.apparatus` | 4 |
 | `classification_v10_sql.json` | `manage_order`, `manage_family`, `manage_genus`, `manage_species`, `manage_specimen` | `observation_utility.order` / `family` / `genus` / `species` / `specimen` | 4 |
 | `indicator_v10_sql.json` | `manage_indicator` | `observation_utility.indicator` | 4 |
@@ -51,7 +51,7 @@ Process files are located at:
 | `storage_v10_sql.json` | `manage_storage` | `observation_utility.storage` | 4 |
 | `transportation_v10_sql.json` | `manage_transportation` | `observation_utility.transportation` | 4 |
 | `unit_v10_sql.json` | `manage_unit` | `observation_utility.unit` | 4 |
-| `unit_translate_v10_sql.json` | `manage_unit_translate` | `observation_utility.unit_translate` (`src_unit_id__unit_name`, `dst_unit_id__unit_name`, `factor`, `addon`, `exponent`, `process`) | 4 |
+| `unit_translate_v10_sql.json` | `manage_unit_translate` | `observation_utility.unit_translate` (`src_unit_id__unit_name`, `dst_unit_id__unit_name`, `factor` 1, `addon` 0, `exponent` 1, `process`). The `addon` default was 1 before 2026-12-29 | 4 |
 | `software_v10_sql.json` | `manage_software` | `observation_utility.software` | 3 |
 | `edna_primer_pair_v10_sql.json` | `manage_edna_primer_pair` | `observation_utility.edna_primer_pair` | 4 |
 | `lab_protocol_v10_sql.json` | `manage_lab_protocol` | `observation_utility.lab_protocol` | 4 |
@@ -171,3 +171,4 @@ Software and taxonomy references are looked up by **alias including the version*
 
 [setup_db_edna]: {{ site.baseurl }}/setup_db/edna_metabarcoding/
 [setup_process_organism_utility]: {{ site.baseurl }}/setup_process/organism_utility/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

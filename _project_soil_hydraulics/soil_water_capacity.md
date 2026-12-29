@@ -9,7 +9,7 @@ excerpt: "soil_water_capacity (root calculate_data) re-runs BEST on the raw Beer
 permalink: /project_soil_hydraulics/soil_water_capacity/
 author_profile: false
 date: 2026-12-17 08:00:00 +0100
-last_modified_at: 2026-12-29 16:00:00 +0100
+last_modified_at: 2026-12-29 19:35:00 +0100
 ---
 
 The process `soil_water_capacity` (root `calculate_data`, stratum 1) estimates the water retention curve, field capacity (FC), wilting point (WP) and plant available water (PAW) from the raw Beerkan tests, with uncertainty, and compares them to the European pedotransfer functions euptfv2. The process itself writes nothing to the database, only files. With `import_files` (default true) it also writes import files, which [cell 3](#cell-3-store-the-results-in-the-database) inserts once you are satisfied with the results.
@@ -43,6 +43,11 @@ The 5 %, 50 % and 95 % quantiles of θs, Ksat, hg, n, FC, WP, PAW and of the who
 
 euptfv2 uses USDA classes (sand > 0.05 mm). The database texture (ISO classes with sand > 0.06 mm) is converted by interpolating the cumulative particle size distribution linearly in log(D) between 0.02 and 0.06 mm (`Usda_texture`). With only three classes (clay, silt, sand), the interpolation is between 0.002 and 0.06 mm.
 
+**Texture from several laboratories.** The texture of each test comes from the first provision in `texture_provision_array` that has a complete texture for its sample (`texture_combine: first`). With `harmonise` the values are first put on one method and unit. A test with three classes only (i-bec) gets the BEST PSD fit from clay, silt and sand instead of five classes, with the flag `five texture classes not available, three used`.
+
+gr-zazari 2025: the texture comes from two laboratories, Agrolab (4 tests) and i-bec (26 tests), with different methods (i-bec: Bouyoucos hydrometer, three classes). The i-bec values are translated to the Agrolab methods, for now 1:1, see [Harmonisation of provisions][harmonise]. The column `texture_provision` gives, per test, the laboratory that was used.
+{: .notice--info}
+
 ### 4. euptfv2
 
 Inputs per sample:
@@ -52,7 +57,7 @@ Inputs per sample:
 | USSAND, USSILT, USCLAY | % | converted texture (step 3) |
 | DEPTH_M | **cm**, despite the name (the package example data confirm it) | mean of the sample profile (0–20 cm → 10 cm), or `ptf_depth_cm` |
 | BD | g cm⁻³ | initial bulk density of the Beerkan test |
-| OC | weight % | `ptf_support_provision` (default: the texture provision) |
+| OC | weight % | `ptf_support_provision_array`, per sample and predictor (default: the texture provisions) |
 | PH_H2O | – | same |
 | CEC | cmol kg⁻¹ | same |
 | CACO3 | weight % | same |
@@ -106,9 +111,9 @@ The job file `ai4sh/project_soil_hydraulics/process/calculate/soil_water_capacit
 | `ai4sh-fi-jokioinen 2024` | `theta_s: porosity` (see [Why tests fail](#why-tests-fail)) |
 | `ai4sh-hr-neretva 2024` | |
 | `ai4sh-nl-boermarke-zeijen 2025` | |
-| `ai4sh-gr-zazari 2025` | |
+| `ai4sh-gr-zazari 2025` | `texture_provision_array: ["ai4sh-agrolab", "ai4sh-ibec"]` |
 
-Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"execute": false` in a block skips that site. All five use `short_steady_points: 3`. The settings per site are the same as in the BEST calculation job (`calculate_best_steady_se+fi+hr+nl+gr.json`), including `theta_s: porosity` for fi-jokioinen and `final` for the others. The Lönnstorp block:
+Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"execute": false` in a block skips that site. All five use `short_steady_points: 3`, `texture_combine: first` and `harmonise: default`. The settings per site are the same as in the BEST calculation job (`calculate_best_steady_se+fi+hr+nl+gr.json`), including `theta_s: porosity` for fi-jokioinen and `final` for the others, and the texture provisions. The Lönnstorp block:
 
 ```json
 {
@@ -120,7 +125,10 @@ Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"exec
         "sampling_log": "ai4sh-se-loennstorp 2024",
         "beerkan_observation_log": "",
         "sample_array": "",
-        "texture_provision": "ai4sh-agrolab",
+        "texture_provision_array": ["ai4sh-agrolab"],
+        "texture_combine": "first",
+        "harmonise": "default",
+        "harmonise_species": "soil",
         "variant": "best-steady",
         "theta_s": "final",
         "psd_classes": "all",
@@ -142,7 +150,7 @@ Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"exec
         "mc_sigma_pour_s": 2.0,
         "ptf": "euptfv2",
         "ptf_predictor_array": ["OC", "BD", "PH_H2O", "CEC", "CACO3"],
-        "ptf_support_provision": "",
+        "ptf_support_provision_array": [],
         "ptf_depth_cm": 0,
         "r_library": "",
         "best_json": true,
@@ -169,7 +177,11 @@ With `overwrite` false, an existing `{output_name}.parquet` is not overwritten a
 | `sampling_log` | text | (required) | Name or tag of the sampling log with the Beerkan tests, e.g. `ai4sh-se-loennstorp 2024` |
 | `beerkan_observation_log` | text | empty | Observation log of the raw Beerkan tests; empty = all Beerkan tests of the sampling log |
 | `sample_array` | array | empty | Sample names or tags; empty = all samples with a Beerkan test |
-| `texture_provision` | text | `ai4sh-agrolab` | Provision of the particle size data (five or three classes) |
+| `texture_provision_array` | array | empty | Texture provisions in priority order (name, alias or tag), e.g. `["ai4sh-agrolab", "ai4sh-ibec"]`. Five or three classes |
+| `texture_combine` | text | `first` | `first`: per sample the first provision with a complete texture (clay, silt and sand, directly or as fine + coarse); `mean`: the mean of all provisions with a complete texture (as clay/silt/sand when their classes differ) |
+| `texture_provision` | text | `ai4sh-agrolab` | The older single form; read only when `texture_provision_array` is empty |
+| `harmonise` | text | `none` | Harmonise the methods and units of the texture and PTF support values: `none`, `default`, `provision:<name>` or a harmonise JSON path, see [Harmonisation of provisions][harmonise] |
+| `harmonise_species` | text | `soil` | Substance species of the method translations |
 
 **BEST** (as in [calculate_best_infiltration][calc_best_params])
 
@@ -212,7 +224,8 @@ With `overwrite` false, an existing `{output_name}.parquet` is not overwritten a
 |---|---|---|---|
 | `ptf` | text | `euptfv2` | `euptfv2` or `none` |
 | `ptf_predictor_array` | array | empty (= all) | Support predictors used when available per sample: `OC`, `BD`, `PH_H2O`, `CEC`, `CACO3`. Texture and depth are always used |
-| `ptf_support_provision` | text | empty | Provision of OC, pH, CEC, CaCO3; empty = `texture_provision` |
+| `ptf_support_provision_array` | array | empty | Provisions of OC, pH, CEC, CaCO3 in priority order, per sample and predictor; empty = `ptf_support_provision`, else the texture provisions |
+| `ptf_support_provision` | text | empty | The older single form; read only when `ptf_support_provision_array` is empty |
 | `ptf_depth_cm` | float | 0 | Depth (cm) for euptfv2: 0 = mean of the sample profile; > 0 = this depth for all samples |
 | `r_library` | text | empty | R library with euptf2, if not in the default; see [Setup: R and euptf2][setup_r] |
 
@@ -229,6 +242,8 @@ With `overwrite` false, an existing `{output_name}.parquet` is not overwritten a
 
 `best_json`, `best_plot` and `import_files` count as true when missing, e.g. in an older registration or job file.
 
+Defaults: `setup/zzz/ai4sh/setup_processes/json/calculate/soil_water_capacity_v10_sql.json` (code repo). A database set up before 2026-12-29 must run [setup processes][setup_process] again for the new parameters.
+
 ## Output
 
 In `output_root_fp`:
@@ -238,7 +253,7 @@ In `output_root_fp`:
 | `{output_name}.parquet`, `.xlsx` | One row per test (see below) |
 | `{output_name}_curves.parquet` | Retention curves, long format: `label`, `source` (`best` or `euptfv2`), `h_m`, `theta`, and for BEST `theta_p05/_p50/_p95` |
 | `{output_name}_infiltration.parquet` | Cumulative infiltration per test: `label`, `t_s`, `I_mm` |
-| `{output_name}.json` | All settings, Monte Carlo σ, R and euptf2 versions, PTFs used, per-test inputs and flags |
+| `{output_name}.json` | All settings, Monte Carlo σ, R and euptf2 versions, PTFs used, per-test inputs and flags. The texture keys are `texture_provision` (the joined names, e.g. `ai4sh agrolab+ai4sh ibec`), `texture_provision_array`, `texture_combine`, `ptf_support_provision_array`, `texture_provision_per_sample` (sample id → provision), `harmonise`, `harmonise_species` and `harmonisation` (the translations used, see [Harmonisation of provisions][harmonise]). The same keys are in the provenance row (`observation_log_algorithm`) |
 | `{output_name}_best.json` | BEST model consistency (`best_json`): settings, inputs, diagnostics, values and status of every test, see below |
 | `{output_name}_best.png` | I(t) per test with the steady line and the two-term fit (`best_plot`), see below |
 | `{output_name}_best_observation.xlsx`, `_euptfv2_observation.xlsx`, `_observation_log.xlsx` | Import files (`import_files`), see below |
@@ -249,6 +264,7 @@ Columns of the main file:
 |---|---|
 | `label`, `sample`, `sample_id`, `subsample`, `replicate` | Test identity; `label` is the sample name (with subsample and replicate if a sample has several tests) |
 | `USSAND`, `USSILT`, `USCLAY`, `bulk_density` | USDA texture (%) and initial bulk density |
+| `texture_provision` | The provision the texture of the test came from; empty without texture |
 | `status`, `uncertain`, `flags`, `n_pours` | `ok`, `uncertain` (short test), `partial` (no BEST fit) or `failed` |
 | `best_theta_s`, `best_ks`, `best_hg`, `best_n`, `best_fc`, `best_wp`, `best_paw`, `m` | BEST central values (Ksat in m/day, hg in m) |
 | `best_*_p05`, `_p50`, `_p95`, `mc_n_ok` | Monte Carlo quantiles and number of successful runs |
@@ -305,7 +321,7 @@ The `standard_deviation` stored for saturated hydraulic conductivity is in **log
 
 **Not stored**: the euptfv2 van Genuchten set (θs, θr, α, n, m). It is only meaningful as a complete set, θr and α have no indicators, and its curve form differs from BEST's (see [Retention models](#retention-models)). It stays in the parquet and curve files. If it is wanted later, it would get its own provision, e.g. `euptfv2 vg xspatula`, with α and θr indicators.
 
-Rows in the import files of the 5-site run (2026-12-29 12:01, `depth_beyond_test: uncertain`, `min_pour_seconds: 5`, tests without texture included):
+Rows in the import files of the 5-site run (2026-12-29 18:32–18:34, database rebuilt, gr-zazari with Agrolab and i-bec texture):
 
 | Site | BEST tests | BEST values (with sd, uncertain) | euptfv2 tests (values, all with sd) |
 |---|---|---|---|
@@ -313,10 +329,11 @@ Rows in the import files of the 5-site run (2026-12-29 12:01, `depth_beyond_test
 | fi-jokioinen 2024 | 6 | 84 (42, 31) | 6 (30) |
 | hr-neretva 2024 | 8 | 81 (28, 6) | 6 (30) |
 | nl-boermarke-zeijen 2025 | 24 | 303 (133, 94) | 24 (120) |
-| gr-zazari 2025 | 28 | 163 (14, 31) | 4 (20) |
+| gr-zazari 2025 | 28 | 345 (147, 109) | 28 (140) |
 
-- **Since 2026-12-29 a test without texture** gets the texture-independent values: porosity, θs, infiltration suction and the infiltration depths. This is `best_infiltration.Run_no_texture`, with the flag `no texture: texture-independent values only (no BEST fit)`. Such a test is in the BEST import file, so gr-zazari has 28 rows instead of 4 and hr-neretva 8 instead of 6. In the parquet and the Monte Carlo it stays `failed`, because without texture there is no curve.
-- **The uncertain count rose** because the depths beyond the end of the test are now uncertain (`depth_beyond_test`), and at hr-neretva also the final infiltration rate of 5-r (fast pours, `min_pour_seconds`).
+- **gr-zazari** now has texture for 30 of its 31 tests (i-bec 26, Agrolab 4). Its BEST values rose from 163 to 345 and its euptfv2 tests from 4 to 28. The other four sites are unchanged.
+- **A test without texture** gets the texture-independent values (since 2026-12-29): porosity, θs, infiltration suction and the infiltration depths. This is `best_infiltration.Run_no_texture`, with the flag `no texture: texture-independent values only (no BEST fit)`. Such a test is in the BEST import file (hr-neretva `1-r`, `10-r`), but in the parquet and the Monte Carlo it stays `failed`, because without texture there is no curve.
+- **Uncertain values:** the depths beyond the end of the test (`depth_beyond_test`), the short tests and, at hr-neretva, the final infiltration rate of 5-r (fast pours, `min_pour_seconds`).
 
 For Lönnstorp: 12 fitted tests × 7 indicators = 84 values with sd; the partial test 9-sand has none.
 
@@ -326,10 +343,10 @@ Each cause is visible in `_best.json` → `flags` (and in `flags` of the main fi
 
 - `ok`: BEST fit on a full test;
 - `uncertain`: a short test, or a flagged fit;
-- `partial`: only the values that do not need the fit (porosity, θs, n, m, the infiltration depths);
+- `partial`: only the values that do not need the fit (porosity, θs, n, m, the infiltration depths). At gr-zazari these are the 7 tests with texture but no BEST fit: 5 short tests whose steady line is too poor or too short (`2`, `4`, `6`, `49`, `52`) and 2 with intercept b ≤ 0 (`1`, `46`);
 - `failed`: no BEST at all.
 
-Status per site, run of 2026-12-28 (database rebuilt from scratch, `short_steady_points: 3`, fi-jokioinen with `theta_s: porosity`):
+Status per site, run of 2026-12-29 18:3x (database rebuilt from scratch, `short_steady_points: 3`, fi-jokioinen with `theta_s: porosity`, gr-zazari with Agrolab and i-bec texture):
 
 | Site | Tests | ok | uncertain | partial | failed |
 |---|---|---|---|---|---|
@@ -337,18 +354,18 @@ Status per site, run of 2026-12-28 (database rebuilt from scratch, `short_steady
 | fi-jokioinen 2024 | 6 | 2 | 4 | 0 | 0 |
 | hr-neretva 2024 | 8 | 4 | 0 | 2 | 2 |
 | nl-boermarke-zeijen 2025 | 28 | 8 | 11 | 5 | 4 |
-| gr-zazari 2025 | 31 | 1 | 1 | 2 | 27 |
+| gr-zazari 2025 | 31 | 9 | 12 | 7 | 3 |
 
 Causes:
 
 | Flag | Cause | Example | What to do |
 |---|---|---|---|
 | `theta_s <= theta_0` | Final soil moisture equals the initial one (Δθ = 0). BEST divides by θs − θ0, and with `theta_s: final` θs is the final moisture | fi-jokioinen 2024 with `theta_s: final`: 5 of 6 tests have final = initial moisture in the source workbook (probably copied) | Get the real final moisture; or `theta_s: porosity` for that site (θs = 1 − BD/2.65, a different method). Both jobs now use `porosity` for fi-jokioinen, and all 6 tests get BEST |
-| `no texture from the texture provision` | BEST needs the particle size distribution of the same sample | gr-zazari 2025: 24 of 31 tests. Agrolab analysed mostly 20–50 cm; only 4 Beerkan samples (0–20 cm) have texture. Since 2026-12-29 these tests still get the texture-independent values (porosity, θs, infiltration suction, infiltration depths) in the import file | Topsoil texture for those samples, or another `texture_provision` |
+| `no texture from the texture provision` | BEST needs the particle size distribution of the same sample | hr-neretva `1-r`, `10-r` (not analysed); gr-zazari `59@0-20` (no i-bec topsoil sample; it also has fewer than 2 pours). Before the harmonisation gr-zazari had 24 such tests: Agrolab analysed mostly 20–50 cm. These tests still get the texture-independent values in the import file | Topsoil texture for those samples, or a second provision in `texture_provision_array` |
 | `BEST failed: PSD fractions sum to 0.0` | The texture record exists but all its fractions are 0, probably not analysed. The import stores the zeros as real values | nl-boermarke-zeijen 2025: 4 tests (`10`, `16`, `28`, `29@0-20`). In `AI4SH_observation_agrolab.xlsx` 12 rows have an all-zero texture (nl 7, gb-wls-plynlimon 4, ch-lens 1) | Empty cells or a missing-value code in the source, then re-import |
 | `fewer than 2 pours` | The first pour did not infiltrate within the time limit (3600 s) | gr-zazari `25`, `38`, `59@0-20` | Nothing to fit (very low infiltration). A test with exactly 2 pours gets `too few pours for BEST (2 < 5; fewer than 3 pours for the steady line)` instead: gr-zazari `52`, nl `13@0-20`. The files of the 2026-12-28 run still have the older text `… nRMSE nan on the last 3 …` |
 | `too few pours for BEST (n < 5; nRMSE …)` | A short test whose steady fit is too poor | se-loennstorp `9-sand@0-20` (3 pours, nRMSE 0.143); hr-neretva `8-r@0-20` (4 pours, 0.085 on the last 3); nl `18`, `30@0-20` (0.063, 0.294) | [Short tests][calc_best_short] (`short_steady_points`), with caution |
-| `intercept b <= 0: S and Ks can not be estimated` | A constant rate from the first pour, no transient phase | gr-zazari `1@0-20` (pours 67–72 s) | Not resolvable with BEST-steady |
+| `intercept b <= 0: S and Ks can not be estimated` | A constant rate from the first pour, no transient phase | gr-zazari `1@0-20` (pours 67–72 s), `46@0-20` (4 pours in 24 s) | Not resolvable with BEST-steady |
 
 nRMSE can be fine while the test fails. nRMSE only measures how linear the tail of the curve is; Δθ and texture are separate inputs.
 {: .notice--info}
@@ -406,7 +423,7 @@ The job `ai4sh/project_soil_hydraulics/process/insert/insert_swc_results_se+fi+h
 | `indicator.xlsx` | `wilting point` (quantity `soil water content`) |
 | `provision_indicator.xlsx` | `euptfv2 xspatula` × saturated water content, field capacity, wilting point, plant available water (vol·vol⁻¹) and saturated hydraulic conductivity (m·day⁻¹), analysis method `euptfv2`; `wilting point` for `best-steady xspatula` and `best-slope xspatula` |
 
-The stored BEST values are those of the last insert, from this job or from the BEST calculation job. Since 2026-12-28 the two jobs have the same settings per site (`short_steady_points: 3`; `theta_s: porosity` for fi-jokioinen), so the central values agree; only this job adds the sd. If you change the settings in one job, change them in the other, or the cross-check of cell 1 shows deviations. The settings used are in the provenance row.
+The stored BEST values are those of the last insert, from this job or from the BEST calculation job. Since 2026-12-28 the two jobs have the same BEST settings per site (`short_steady_points: 3`; `theta_s: porosity` for fi-jokioinen), so the central values agree; only this job adds the sd. Both processes also take the texture the same way (`texture_provision_array` + `harmonise`; gr-zazari Agrolab and i-bec), so 3.2.10 and cell 3 store the same BEST fits. Both write `{sampling log}@best-steady xspatula` and the last run wins. If you change the settings in one job, change them in the other, or the cross-check of cell 1 shows deviations. The settings used are in the provenance row.
 {: .notice--info}
 
 ## Cell 4: search the stored results
@@ -437,7 +454,7 @@ if structured_process_D is not None:
 - **Printed:** per observation log its provenance, e.g. `(calculated: xspatula a0a6ca2ba)`, and per indicator unit, n, `n_missing_code`, mean, min, max (without missing-value codes), `n_sd`, `n_uncertain` and `n_samples`. Each row has the columns of [Search observation values][search_values], including `missing_code`.
 - **Saved:** `data/observation/values/ai4sh/values__best-steady-xspatula+euptfv2-xspatula.json|.xlsx` (sheets **values** and **summary**).
 - **Narrowing:** give `campaign`, `sampling_log` or `observation_log`, and filter with `indicator_array` / `sample_array`.
-- The run of 2026-12-28 found 1 044 values in the 10 logs, equal to the rows of the import files, see [the result][search_values_result].
+- The run of 2026-12-29 18:40 found 1 373 values in the 10 logs, equal to the rows of the import files, see [the result][search_values_result].
 
 The `standard_deviation` of saturated hydraulic conductivity is the sd of log10(Ks), not in m/day.
 {: .notice--warning}
@@ -463,3 +480,5 @@ Section 5 of the notebook correlates the stored results with texture and bulk de
 [search_values]: {{ site.baseurl }}/project_db_crud/search_observation_values/
 [search_values_result]: {{ site.baseurl }}/project_db_crud/search_observation_values/#result-the-calculated-soil-water-capacity
 [swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/
+[setup_process]: {{ site.baseurl }}/setup_process/

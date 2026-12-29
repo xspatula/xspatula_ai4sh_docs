@@ -7,7 +7,7 @@ excerpt: "Selecting AI4SoilHealth spectra, indicators and covariates from the da
 permalink: /machine_learning/select_data/
 author_profile: false
 date: 2026-10-19 08:00:00 +0200
-last_modified_at: 2026-12-09 08:00:00 +0100
+last_modified_at: 2026-12-29 19:45:00 +0100
 ---
 
 **Shared process:** the select processes described here are used by every project, not only NeoSpectra. The examples use the files of [Project NeoSpectra]({{ site.baseurl }}/machine_learning/) (`ai4sh/project_neospectra/`); in another project, replace the folder with that project's own (see [Projects]({{ site.baseurl }}/projects/)).
@@ -109,6 +109,17 @@ evaluated and plotted per site later. LUCAS has one campaign; for AI4SH this is 
 | `aggregate` | `average` | How several observations of the same sample *within one observation log* (subsamples and/or replicates) are combined into one value or spectrum: `average`, `median`, `min` or `max` (per band for spectra) |
 | `observation_log_array` | empty | The observation logs (names or tags) to take the data from, per kind of data; empty = all |
 
+`select_indicator_only`, `select_covariate_only` and `compile_dataset_from_db` also take (since 2026-12-29):
+
+| Parameter | Default | Description |
+|---|---|---|
+| `provision_array` | empty | Provisions in priority order (name, alias or tag); unlisted provisions are dropped; empty = all |
+| `provision_scope` | `indicator` | With `provision_array`: `indicator` = per sample and indicator the first listed provision that has it (a sample can combine laboratories; a warning counts such samples); `sample` = per sample one provision of each competing set, kept for all its indicators. With `sample` select one indicator group per job, e.g. texture + bulk density |
+| `harmonise` | `none` | Put the values of different provisions on one analysis method and unit: `none`, `default`, `provision:<name>` or a harmonise JSON path |
+| `harmonise_species` | `soil` | Substance species of the method translations |
+
+Both are described in [Harmonisation of provisions][harmonise]. The companion JSON records `harmonise`, `harmonisation`, `provision_array`, `provision_scope`, `provision_used` and the provision counts, see [The companion JSON][parquet_json].
+
 Aggregation is reported in the log, e.g.:
 
 ```
@@ -128,6 +139,8 @@ analysing the same indicator:
     Set observation_log_array to the names or tags of the observation logs to use (and spectra_preparation_name to
     separate sample preparations, e.g. ds2 and ilmx).
 ```
+
+When two laboratories analysed the same indicator, `provision_array` is the other way out: it keeps per sample the values of the first listed provision (with `provision_scope: sample` for all indicators of that sample).
 
 **Per kind of data, and per indicator.** A listed log restricts only the data it holds: spectral logs restrict
 the spectra, laboratory and field logs the indicators, covariates and classes (e.g. soil texture). An indicator or
@@ -493,3 +506,5 @@ and saves a compiled dataset without separate selections. See
 [ml_settings]: {{ site.baseurl }}/machine_learning/ml_settings/
 [compile_covariates]: {{ site.baseurl }}/machine_learning/compile/#compile-with-covariates
 [ml_model_covariates]: {{ site.baseurl }}/machine_learning/ml_model/covariates/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/
+[parquet_json]: {{ site.baseurl }}/machine_learning/parquet_files/#the-companion-json

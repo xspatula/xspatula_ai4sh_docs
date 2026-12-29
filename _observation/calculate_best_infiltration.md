@@ -8,12 +8,12 @@ excerpt: "Cells 3.2.9 and 3.2.10 of insert_ai4sh_data.ipynb calculate BEST (Beer
 permalink: /observation/calculate_best_infiltration/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-29 16:00:00 +0100
+last_modified_at: 2026-12-29 19:30:00 +0100
 ---
 
 Cells **3.2.9** and **3.2.10** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) derive soil hydraulic properties from the raw Beerkan infiltration tests with BEST (Beerkan Estimation of Soil Transfer parameters):
 
-- **3.2.9 Calculate BEST soil hydraulic properties from the raw Beerkan data** reads the raw tests (cell 3.2.8, table `observation.infiltration_beerkan`) and the texture of the same samples (Agrolab, cell 3.2.1). It writes import-format Excel files, a JSON sidecar and a plot. Nothing is written to the database.
+- **3.2.9 Calculate BEST soil hydraulic properties from the raw Beerkan data** reads the raw tests (cell 3.2.8, table `observation.infiltration_beerkan`) and the texture of the same samples (Agrolab, cell 3.2.1; at gr-zazari also i-bec, cell 3.2.3). It writes import-format Excel files, a JSON sidecar and a plot. Nothing is written to the database.
 - **3.2.10 Load calculated BEST soil hydraulic properties** inserts the Excel files with `insert_tabular_data`.
 
 The results are stored under their own provision, `best-steady xspatula`. They never overwrite the partner's ready-made results (fallback cell 3.2.11, [Insert BEST infiltration data][insert_best]), and the two can be compared.
@@ -23,7 +23,7 @@ In short: the infiltration curve gives how fast water enters the soil, and the t
 ## Prerequisites
 
 - The raw Beerkan tests are loaded ([Insert Beerkan raw infiltration data][insert_beerkan], cell 3.2.8).
-- The texture of the same samples is loaded (`ai4sh-agrolab`, [Insert Agrolab data][insert_agrolab], cell 3.2.1).
+- The texture of the same samples is loaded (`ai4sh-agrolab`, [Insert Agrolab data][insert_agrolab], cell 3.2.1; for gr-zazari also `ai4sh-ibec`, cell 3.2.3).
 - The utility records from [Load utility data] (block 1, cell 1.3), in `ai4sh/import_data/utility/observation/excel/`:
 
 | File | Record |
@@ -137,7 +137,7 @@ if structured_process_D is not None:
     Run_process(structured_process_D, scheme_params_D)
 ```
 
-Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi+hr+nl+gr.json`. It stacks one process per site with Beerkan tests: se-loennstorp 2024, fi-jokioinen 2024, hr-neretva 2024, nl-boermarke-zeijen 2025 and gr-zazari 2025. The blocks differ in `sampling_log` and `output_name` (`best-steady_{site}_{year}`), and fi-jokioinen has `theta_s: porosity` (since 2026-12-28; its final soil moisture equals the initial one, see [Why tests fail][swc_fail]). All use `short_steady_points: 3`. The settings per site are the same as in the [Soil water capacity][swc_job] job. The Lönnstorp block:
+Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi+hr+nl+gr.json`. It stacks one process per site with Beerkan tests: se-loennstorp 2024, fi-jokioinen 2024, hr-neretva 2024, nl-boermarke-zeijen 2025 and gr-zazari 2025. The blocks differ in `sampling_log` and `output_name` (`best-steady_{site}_{year}`), and fi-jokioinen has `theta_s: porosity` (since 2026-12-28; its final soil moisture equals the initial one, see [Why tests fail][swc_fail]). All use `short_steady_points: 3`, `texture_combine: first` and `harmonise: default`. gr-zazari has `texture_provision_array: ["ai4sh-agrolab", "ai4sh-ibec"]`, the others Agrolab only. The settings per site, texture included, are the same as in the [Soil water capacity][swc_job] job. The Lönnstorp block:
 
 ```json
 {
@@ -149,7 +149,10 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi
         "sampling_log": "ai4sh-se-loennstorp 2024",
         "beerkan_observation_log": "",
         "sample_array": "",
-        "texture_provision": "ai4sh-agrolab",
+        "texture_provision_array": ["ai4sh-agrolab"],
+        "texture_combine": "first",
+        "harmonise": "default",
+        "harmonise_species": "soil",
         "variant": "best-steady",
         "theta_s": "final",
         "psd_classes": "all",
@@ -182,7 +185,11 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi
 | `sampling_log` | text | required | Name or tag of the sampling log with the Beerkan tests |
 | `beerkan_observation_log` | text | empty = all | Observation log of the raw Beerkan tests |
 | `sample_array` | array | empty = all | Samples with a Beerkan test |
-| `texture_provision` | text | `ai4sh-agrolab` | Provision (name, alias or tag) of the particle size data |
+| `texture_provision_array` | array | empty | Texture provisions in priority order (name, alias or tag), e.g. `["ai4sh-agrolab", "ai4sh-ibec"]` (since 2026-12-29) |
+| `texture_combine` | text | `first` | `first`: per sample the first provision with a complete texture (clay, silt and sand, directly or as fine + coarse); `mean`: the mean of all complete ones |
+| `texture_provision` | text | `ai4sh-agrolab` | The older single form; read only when `texture_provision_array` is empty |
+| `harmonise` | text | `none` | Put the texture of different provisions on one method and unit: `none`, `default`, `provision:<name>` or a harmonise JSON path, see [Harmonisation of provisions][harmonise] |
+| `harmonise_species` | text | `soil` | Substance species of the method translations |
 | `variant` | text | `best-steady` | `best-steady` (Bagarello et al. 2014) or `best-slope` (Lassabatère et al. 2006) |
 | `theta_s` | text | `final` | θ<sub>s</sub> = `final` soil moisture of the test, or `porosity` (1 − initial bulk density / particle density) |
 | `psd_classes` | text | `all` | `all` (five classes, three if missing) or `three` (clay, silt, sand) |
@@ -219,8 +226,8 @@ In `import_data/infiltration/excel/calculated/`. The folder is inside the gitign
 | File | Content |
 |---|---|
 | `best-steady_se-loennstorp_2024.xlsx` | Observations for `manage_observation`: observation log, sample, subsample, replicate, `observed_at` and one `@<indicator>` column per indicator; uncertain values as `?<value>` |
-| `best-steady_se-loennstorp_2024_observation_log.xlsx` | The observation log for `manage_observation_log`, with `name` `auto`, the provision `best-steady xspatula` and the provenance columns `algorithm_software`, `algorithm_version`, `algorithm_settings` |
-| `best-steady_se-loennstorp_2024.json` | Settings, inputs, diagnostics, flags and status (`ok`, `uncertain`, `partial`, `failed`) of every test |
+| `best-steady_se-loennstorp_2024_observation_log.xlsx` | The observation log for `manage_observation_log`, with `name` `auto`, the provision `best-steady xspatula` and the provenance columns `algorithm_software`, `algorithm_version`, `algorithm_settings` (with the texture keys below) |
+| `best-steady_se-loennstorp_2024.json` | Settings, inputs, diagnostics, flags and status (`ok`, `uncertain`, `partial`, `failed`) of every test, and the texture keys `texture_provision` (joined names), `texture_provision_array`, `texture_combine`, `texture_provision_per_sample`, `harmonise`, `harmonise_species` and `harmonisation`, as in soil_water_capacity |
 | `best-steady_se-loennstorp_2024.png` | I(t) per test with the steady line and the two-term fit |
 
 Each site gets its own set of four files. [soil_water_capacity][swc_best] writes the same json and png (`best_json`, `best_plot`), so the fit can be checked from the Soil Hydraulics project too. se-loennstorp 2024:
@@ -272,7 +279,7 @@ Process file `ai4sh/import_data/infiltration/insert_process/insert_best_xspatula
 A value written as `?<value>` is stored without the `?` and flagged `uncertain` (see [Load observation data][observation]).
 
 - **Re-runs.** With `replace_calculated: true` a re-run of 3.2.9 replaces the stored values, see [Replacing calculated results][insert_replace]. The order matters: the observation-log file first, so the log has its provenance row before its measurements are replaced. A log stored before 2026-12-27 has no provenance row, and gets one from this first block.
-- **Overlap with Soil Water Capacity.** For the sites run through [cell 3 of Soil water capacity][swc_store], that insert writes the same `best-steady xspatula` log, with the Monte Carlo standard deviations. **The last run wins**: run 3.2.10 after SWC cell 3 and the values without sd are back. Since 2026-12-28 the two jobs have the same settings per site, so the central values agree; keep them aligned. The provenance row says which settings were used.
+- **Overlap with Soil Water Capacity.** For the sites run through [cell 3 of Soil water capacity][swc_store], that insert writes the same `best-steady xspatula` log, with the Monte Carlo standard deviations. **The last run wins**: run 3.2.10 after SWC cell 3 and the values without sd are back. Since 2026-12-28 the two jobs have the same settings per site, and since 2026-12-29 the same texture provisions (gr-zazari: Agrolab and i-bec), so the central values agree; keep them aligned. The rerun of 2026-12-29 19:25 gives gr-zazari the same result as SWC: texture i-bec 26, Agrolab 4; status ok 9, uncertain 12, partial 7, failed 3. The provenance row says which settings were used.
 
 ## Indicators
 
@@ -311,3 +318,4 @@ The BEST results are used further in [Project Soil Hydraulics][soil_hydraulics]:
 [insert_replace]: {{ site.baseurl }}/setup_process/insert/#replacing-calculated-results-replace_calculated
 [swc_store]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-3-store-the-results-in-the-database
 [swc_job]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-1-calculate
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

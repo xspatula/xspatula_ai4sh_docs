@@ -163,6 +163,8 @@ observation:
         url: /observation/insert_microbiometer/
       - title: "Insert aggregate stability"
         url: /observation/insert_aggregate_stability/
+      - title: "Harmonisation of provisions"
+        url: /observation/harmonisation/
 
 spectra:
   - title: Load spectral data

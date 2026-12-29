@@ -9,7 +9,7 @@ excerpt: "Field capacity, wilting point and plant available water from the Beerk
 permalink: /project_soil_hydraulics/
 author_profile: false
 date: 2026-12-17 08:00:00 +0100
-last_modified_at: 2026-12-29 16:00:00 +0100
+last_modified_at: 2026-12-29 19:00:00 +0100
 ---
 
 ## Purpose
@@ -35,7 +35,7 @@ Steps 1–3 do not touch the database so you can iterate parameter settings free
 ## Prerequisites
 
 - The raw Beerkan tests and the BEST results are loaded (see [Calculate BEST soil hydraulic properties][calc_best]).
-- Soil texture data loaded in the database.
+- Soil texture data loaded in the database. At gr-zazari 2025 the texture comes from two laboratories (Agrolab and i-bec), put on one method by [harmonisation][harmonise].
 - R with the package euptf2 installed, see [Setup: R and euptf2][setup_r].
 
 ## Project folder and notebook
@@ -101,3 +101,4 @@ Except for 16-a and 20-a (close to the 1:1 line) and the organic-rich 5-organic 
 [swc_search]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-4-search-the-stored-results
 [search_values]: {{ site.baseurl }}/project_db_crud/search_observation_values/
 [swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

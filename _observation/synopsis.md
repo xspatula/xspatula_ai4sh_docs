@@ -8,7 +8,7 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-27 08:00:00 +0100
+last_modified_at: 2026-12-29 19:00:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
@@ -26,6 +26,8 @@ Each cell runs one process file with two (or more) `insert_tabular_data` entries
 
 The observation log must be loaded first, as the observation rows reference it by name. Both are INSERT-only and safe to re-run. The `@` convention and all columns are described in detail for Agrolab on [Translate Agrolab data][translate_agrolab]; the other sources only differ in folder, provision and indicators.
 
+When the same indicator comes from two laboratories (e.g. Agrolab and i-bec at gr-zazari 2025), the values are put on one method and unit before they are combined, see [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/).
+
 Soil texture classes are derived during any observation load whose provision has texture fractions and registered texture indicators — see [Derived soil texture classes](#derived-soil-texture-classes).
 
 ## Cells in block 3.2
@@ -34,7 +36,8 @@ Soil texture classes are derived during any observation load whose provision has
 | Cell | Source | Provision | Indicators | Page |
 |---|---|---|---|---|
 | 3.2.1 | Agrolab wet laboratory | `ai4sh-agrolab` | 15 (pH, EC, organic C, total N, cations, CEC, P, texture fractions) | [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) |
-| 3.2.2–3.2.5 | Veltia, iBEC, SLU, Neiker wet laboratories | — | — | pending, see below |
+| 3.2.3 | i-bec (Interbalkan Environment Center) wet laboratory, gr-zazari 2025 | `ai4sh-ibec` | pH, EC, organic C, total N, CaCO3, texture (clay, silt, sand; Bouyoucos) | jobs in `import_data/wetlab/i-bec/`; combining with Agrolab: [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/) |
+| 3.2.2, 3.2.4, 3.2.5 | Veltia, SLU, Neiker wet laboratories | — | — | pending, see below |
 | 3.2.6 | Digit Soil enzymatic activity | `digit soil sear bob` | 5 enzyme activity rates | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Soil cylinder | `soil cylinder` | water content, bulk density, porosity | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
 | 3.2.8 | Beerkan raw infiltration | `beerkan infiltration` | raw test (table `infiltration_beerkan`): pour times, ring, soil moisture, bulk density | [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
@@ -46,7 +49,7 @@ Soil texture classes are derived during any observation load whose provision has
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
 
-**Pending — 3.2.2 to 3.2.5:** the Veltia, iBEC, SLU and Neiker wet laboratory data are not yet ready for loading (the metadata is missing). They will follow the Agrolab pattern and get one page each when they are added to the notebook.
+**Pending — 3.2.2, 3.2.4 and 3.2.5:** the Veltia, SLU and Neiker wet laboratory data are not yet ready for loading (the metadata is missing). They will follow the Agrolab pattern and get one page each when they are added to the notebook.
 {: .notice--warning}
 
 ## Single step or two steps

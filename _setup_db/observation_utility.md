@@ -7,7 +7,7 @@ excerpt: "The observation_utility schema holds all reference catalogues needed f
 permalink: /setup_db/observation_utility/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-29 19:45:00 +0100
 ---
 
 The `observation_utility` schema holds all reference catalogues needed for FAIR-compliant soil observations. Think of it as the controlled vocabulary layer of the database: every instrument, method, unit, spatial reference etc. used in an observation must first exist here. The `observation` schema tables cannot be populated until the relevant `observation_utility` records exist.
@@ -53,7 +53,7 @@ These tables reference other `observation_utility` tables and must be created af
 
 | File | Tables created | Dependencies |
 |---|---|---|
-| `analysis_method_translate_v10_sql.json` | `analysis_method_translate` | `species`, `analysis_method` |
+| `analysis_method_translate_v10_sql.json` | `analysis_method_translate` | `species`, `analysis_method` — translation from one analysis method to another for a substance species (`factor`, `addon`, `exponent`), used by [harmonisation][harmonise] since 2026-12-29 |
 | `indicator_v10_sql.json` | `indicator`, `indicator_parity` | `quantity` |
 | `indicator_default_unit_v10_sql.json` | `indicator_default_unit` | `species`, `indicator`, `unit` |
 | `juxtaposition_v10_sql.json` | `juxtaposition`, `composition`, `proximity` | `setting_system` |
@@ -64,7 +64,7 @@ These tables reference other `observation_utility` tables and must be created af
 | `detection_limit_v10_sql.json` | `detection_limit_solve`, `detection_limit` | `provision`, `provision_serial_nr`, `indicator`, `unit` — `detection_limit_solve` is a catalogue of replacement functions (`name`, `alias`, `function`, e.g. `dl/2`); `detection_limit` holds the limit per provision, serial nr (default 0 = all instruments), indicator and unit with the function to apply, UNIQUE (provision, serial nr, indicator, unit). Used to replace `<DL` recordings, see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) |
 | `quantity_default_unit_v10_sql.json` | `quantity_default_unit` | `quantity`, `species`, `unit` |
 | `nominal_classification_v10_sql.json` | `nominal_classification` | `indicator`, `analysis_method` — nominal classes derived from numeric observations (e.g. soil texture classes); `name` is unique per indicator and analysis method. Referenced by `observation.observation_classification` |
-| `unit_translate_v10_sql.json` | `unit_translate` | `unit` — mathematical conversion between units (`factor`, `addon`, `exponent`), plus a `process` column (default `'None'`) naming a special conversion process where a plain formula is not enough |
+| `unit_translate_v10_sql.json` | `unit_translate` | `unit` — mathematical conversion between units, value · `factor` + `addon`, to the power `exponent` (e.g. mm → m: 0.001, 0, 1; the xlsx factors were inverted before 2026-12-29), plus a `process` column (default `'None'`) naming a special conversion process where a plain formula is not enough |
 
 ## eDNA method catalogues and method pipelines
 
@@ -102,7 +102,7 @@ A `method_pipeline` hangs off an `analysis_method`, so it plugs into the existin
 
 **Indicator** represents a single measurable result (e.g. soil pH, organic carbon %). Indicators belong to a `quantity` (the physical property type). The same indicator can be delivered by multiple provisions, and one indicator can be declared equivalent to another via `indicator_parity` (`src_indicator_id`/`dst_indicator_id`, both referencing `indicator`) — useful when two differently-named indicators from different sources measure the same thing.
 
-After `manage_indicator` (directly, or through `insert_tabular_data`) has inserted an indicator, the machine learning settings follow automatically: every transformation and standardisation parameter set gets a row for it, and the plot symbol set `targetfeaturesymbols` gets a grey placeholder symbol (`"needs_review": true`) until you give it a colour, label and unit. See [ML settings — New indicators][ml_new_indicators] and [ML setting and model schemas][setup_db_ml].
+After `manage_indicator` (directly, or through `insert_tabular_data`) has inserted an indicator, the machine learning settings follow automatically: every transformation and standardisation parameter set gets a row for it, and the plot symbol set `targetfeaturesymbols` gets a grey placeholder symbol (`"needs_review": true`) until you give it a colour, label and unit. See [ML settings — New indicators]({{ site.baseurl }}/machine_learning/ml_settings/#new-indicators) and [ML setting and model schemas]({{ site.baseurl }}/setup_db/ml_setting/).
 
 [![Indicator schema]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})
 
@@ -114,5 +114,4 @@ After `manage_indicator` (directly, or through `insert_tabular_data`) has insert
 [setup_db_organism_utility]: {{ site.baseurl }}/setup_db/organism_utility/
 [setup_db_edna]: {{ site.baseurl }}/setup_db/edna_metabarcoding/
 [edna_catalogues]: {{ site.baseurl }}/edna/edna_catalogues/
-[ml_new_indicators]: {{ site.baseurl }}/machine_learning/ml_settings/#new-indicators
-[setup_db_ml]: {{ site.baseurl }}/setup_db/ml_setting/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/

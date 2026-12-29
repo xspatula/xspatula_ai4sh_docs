@@ -9,7 +9,7 @@ excerpt: "select_observations saves numeric indicators unaggregated, one row per
 permalink: /project_digit_soil/select_observations/
 author_profile: false
 date: 2026-12-09 08:00:00 +0100
-last_modified_at: 2026-12-11 08:00:00 +0100
+last_modified_at: 2026-12-29 19:35:00 +0100
 ---
 
 The process `select_observations` (root `select_data`, stratum 1) saves numeric indicators as they were observed: one row per observation, not per sample. Each row carries the columns that group observations — dataset, campaign, sampling log and observation log tags, and the serial nr of the instrument — plus a `below_dl` and an `uncertain` flag per indicator. It is the input of [plot_group_scatter][plot_group_scatter], for comparing instruments or logs. It is generic: it works for any provision with numeric indicators, not only Digit Soil (here it selects the BOB enzyme rates for [Instrument bias][instrument_bias]). It is not meant for machine learning. With `exclude_below_dl` and `exclude_uncertain` it can also save a screened selection with only the "good" values.
@@ -80,8 +80,10 @@ The scope is the same as for the ML select processes: `dataset` (required), `cam
 | `output_suffix` | `default` | Appended as `__{output_suffix}`; default = the class filter, `none` = nothing |
 | `exclude_below_dl` | `false` | Leave out values that replace a below-detection-limit recording (`<DL`, `<number`) |
 | `exclude_uncertain` | `false` | Leave out uncertain (imported as `?value`, or a negative recording stored as its absolute value, see [Uncertain values][uncertain_import]) |
+| `harmonise` | `none` | Put the values of different provisions on one analysis method and unit: `none`, `default`, `provision:<name>` or a harmonise JSON path, see [Harmonisation of provisions][harmonise] (since 2026-12-29) |
+| `harmonise_species` | `soil` | Substance species of the method translations |
 
-There is no `aggregate` parameter: nothing is aggregated.
+There is no `aggregate` parameter: nothing is aggregated. There is no `provision_array` either: where a sample has values from two provisions, both observations are kept, see [Keeping both values][harmonise_both]. The companion JSON then also has `harmonise` and `harmonisation`; each source in `harmonisation` names its `provision` (since 2026-12-29), so two laboratories on the same method are two sources.
 
 The output name does not change with `exclude_below_dl` or `exclude_uncertain`. Give an excluded selection its own `output_name`, or it overwrites the full one.
 {: .notice--warning}
@@ -160,3 +162,5 @@ Current result for `bob_enzymes`: 300 observations of 300 samples, 10 serial nrs
 [absolute]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [uncertain_import]: {{ site.baseurl }}/observation/insert_digitsoil/#negative-values-absolute-and-uncertain
 [instrument_bias]: {{ site.baseurl }}/project_digit_soil/instrument_bias/
+[harmonise]: {{ site.baseurl }}/observation/harmonisation/
+[harmonise_both]: {{ site.baseurl }}/observation/harmonisation/#keeping-both-values
