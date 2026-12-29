@@ -9,7 +9,7 @@ excerpt: "Cell 2 of enzyme_edna_correlation.ipynb correlates the enzyme activity
 permalink: /project_digit_soil/enzyme_edna_correlation/
 author_profile: false
 date: 2026-12-18 07:00:00 +0100
-last_modified_at: 2026-12-20 07:00:00 +0100
+last_modified_at: 2026-12-28 20:00:00 +0100
 ---
 
 # 2 Correlations
@@ -210,6 +210,17 @@ Written in `output_root_fp` (here `./project_digit_soil/data/correlation`) when 
 | `show` | boolean | true | Show the plot |
 | `save` | boolean | false | Save the csv, json and plot |
 | `plot_format` | array | `png` | `png`, `pdf`, `svg` or several, e.g. `["png", "pdf"]` |
+| `match_level` | text | `sample` | `sample`: targets and features of the same `sample_id`. `point`: of the same sampling point (sampling log + sample name before `@`); the feature columns are pivoted by depth, e.g. `clay (<0.002 mm)@0-20`, `…@20-50`; no holdout. Indicator features only |
+| `depth_array` | array | `0-20, 20-50` | With `point`: the feature depths used (one depth is fine; empty = every depth). Only the target points are used; columns run from the topmost to the deepest depth (by upper, then lower limit) |
+| `derived_features` | text | "" | Sums of feature columns, e.g. `sand = fine sand … + coarse sand …; silt = …` (NaN if a part is missing), added before the depth pivot |
+| `group_by` | text | `none` | `sampling_log`: also the within-site r (`{method}-within`: site means removed, Spearman ranked within site, permutation p within sites) |
+| `min_group_n` | integer | 6 | A site enters the within-site r of a pair only with this many pairs; all sites stay in the pooled r |
+| `feature_prefix` | text | "" | Put before every feature name (a space is added unless it ends in `_ - @ : .`), e.g. `euptfv2` → `euptfv2 field capacity` |
+| `scatter_array` | array | "" | `"target vs feature"` pairs drawn as scatter plots, coloured by site with `group_by`, a dashed line per site (≥ 3 points) and a black line over all; saved as `{output_name}_scatter` |
+
+The last seven parameters were added 2026-12-28 for [Soil water capacity correlations][swc_corr]; their defaults keep the earlier behaviour. With `group_by: sampling_log` the csv also gets `r_`, `p_`, `q_`, `n_{method}-within` and `n_groups_{method}-within`, and the matrix one panel per method (spearman, pearson, spearman-within, pearson-within). The within-site p is a permutation p (4 999 shuffles within sites), not from the t distribution, see [Pooled and within-site r][swc_within].
+
+A feature column named like a target is dropped only when target and feature come from the **same file**. From another file it is another measurement of the same indicator, e.g. BEST vs euptfv2 field capacity.
 
 ## Results
 
@@ -315,3 +326,5 @@ The Part 2 step 3.1.1 reads `method_pipeline` from the taxa json. A taxa json wr
 [identify_covariates]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
 [select_correlated]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
 [covariate_correlation]: {{ site.baseurl }}/project_digit_soil/enzyme_covariate_correlation/
+[swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/
+[swc_within]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/#pooled-and-within-site-r

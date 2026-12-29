@@ -321,6 +321,8 @@ project_soil_hydraulics:
         url: /project_soil_hydraulics/soil_water_capacity/
       - title: "Plot soil hydraulics"
         url: /project_soil_hydraulics/plot_soil_hydraulics/
+      - title: "Correlations"
+        url: /project_soil_hydraulics/swc_correlations/
 
 project_db_crud:
   - title: Project DB CRUD

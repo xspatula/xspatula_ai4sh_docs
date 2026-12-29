@@ -8,7 +8,7 @@ excerpt: "Cells 3.2.9 and 3.2.10 of insert_ai4sh_data.ipynb calculate BEST (Beer
 permalink: /observation/calculate_best_infiltration/
 author_profile: false
 date: 2026-12-16 08:00:00 +0100
-last_modified_at: 2026-12-28 08:00:00 +0100
+last_modified_at: 2026-12-29 16:00:00 +0100
 ---
 
 Cells **3.2.9** and **3.2.10** of `./ai4sh/import_data/insert_ai4sh_data.ipynb` (see [Load all data][all_data]) derive soil hydraulic properties from the raw Beerkan infiltration tests with BEST (Beerkan Estimation of Soil Transfer parameters):
@@ -85,6 +85,7 @@ The fallback file `AI4SH_Infiltration_tg_cleaned.xlsx` (cell 3.2.11) holds an ol
   - fitted on all pours (a 3-pour test, or `short_steady_points: 4`): `short test (3 < 5 pours), nRMSE 0.052 <= 0.06: BEST on all pours, uncertain`;
   - on the last 3, and passes on all 4 too: `short test (4 < 5 pours), steady state on the last 3 pours, nRMSE 0.008 <= 0.06: uncertain`;
   - on the last 3, but fails on all 4: `short test (4 < 5 pours), steady state on the last 3 pours, nRMSE 0.032 <= 0.06 (fails on the last 4: nRMSE 0.089): uncertain`.
+- **Very fast pours** (since 2026-12-29). When the pours of the steady line take less than `min_pour_seconds` (5 s) on average, the test is flagged uncertain like a short test, and its rate-based values are stored as `?value`. The flag is `fast pours: the last 4 pours take 2.8 s on average (< 5 s), timing error large: uncertain`; the mean is in the diagnostics as `steady_mean_pour_seconds`. In the 5-site run this applies only to hr-neretva 5-r (final infiltration rate 220 m·day⁻¹).
 - A short test that gets no BEST fit says why:
   - 3–4 pours, fit too poor: `too few pours for BEST (3 < 5; nRMSE 0.143 on the last 3, short limit 0.06)`;
   - fewer than max(`short_min_pours`, 3) pours, e.g. 2: `too few pours for BEST (2 < 5; fewer than 3 pours for the steady line)` (since 2026-12-28; before: `… nRMSE nan on the last 3 …`).
@@ -157,6 +158,8 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi
         "min_pours": 5,
         "short_min_pours": 3,
         "short_steady_points": 3,
+        "depth_beyond_test": "uncertain",
+        "min_pour_seconds": 5,
         "short_max_nrmse": 0.06,
         "dst_observation_log": "default",
         "dst_provision": "best-steady xspatula",
@@ -189,6 +192,8 @@ Process file `ai4sh/import_data/infiltration/process/calculate_best_steady_se+fi
 | `min_pours` | integer | 5 | Fewest pours for the BEST fit |
 | `short_min_pours` | integer | 3 | Short tests with `short_min_pours` ≤ pours < `min_pours` get BEST on all pours if nRMSE ≤ `short_max_nrmse` |
 | `short_steady_points` | integer | 3 | Short test: the steady line and its nRMSE on the last k pours, k = max(3, min(`short_steady_points`, pours)), see [Short tests](#short-tests-and-the-uncertain-flag) |
+| `depth_beyond_test` | text | `uncertain` | Infiltration depth at a time after the end of the test (extrapolated from the two-term fit): `uncertain` = stored as `?value`, `extrapolate` = as is (the partner results, the behaviour before 2026-12-29), `none` = left out |
+| `min_pour_seconds` | float | 5 | Pours of the steady line that take less than this on average (s): the rate-based values (final infiltration rate, sorptivity, Ks, hg, FC, WP, PAW) are stored uncertain, because a hand-timed pour of ~3 s has a ±0.5–1 s timing error (15–30 % of the rate). The values themselves are kept. 0 = off (since 2026-12-29) |
 | `short_max_nrmse` | float | 0.06 | Highest nRMSE for a short test; 0 = short tests get no BEST fit |
 | `steady_points` | integer | 4 | Steady state = the last `steady_points` points; 0 = automatic |
 | `steady_min_points` | integer | 3 | Automatic steady state: fewest points of the tail |
@@ -282,9 +287,9 @@ A value written as `?<value>` is stored without the `?` and flagged `uncertain` 
 | `hg water pressure head scale parameter` | m | BEST fit |
 | `field capacity`, `wilting point`, `plant available water` | vol·vol⁻¹ | BEST fit: θ at 330 cm (FC) and 15 000 cm (WP); PAW = FC − WP. `wilting point` since 2026-12-27 |
 | `infiltration suction` | m·day⁻¹ᐟ² | two-term fit: the sorptivity-type term a of I = a·√t + b·t (not a pressure head) |
-| `infiltration depth 100s`, `infiltration depth 1000s` | cm | two-term fit |
+| `infiltration depth 100s`, `infiltration depth 1000s` | cm | two-term fit, evaluated at 100 s and 1000 s. A time after the end of the test is an extrapolation: with `depth_beyond_test: uncertain` (default since 2026-12-29) the value is stored uncertain, with the flag `infiltration depth at 1000 s beyond the end of the test (411 s): extrapolated, uncertain` |
 
-All share the analysis method of the variant, `best-steady` (or `best-slope`). The values marked "BEST fit" are missing for tests without a BEST fit, and flagged uncertain for short tests.
+All share the analysis method of the variant, `best-steady` (or `best-slope`). The values marked "BEST fit" are missing for tests without a BEST fit, and flagged uncertain for short tests. A test without texture (since 2026-12-29) still gets porosity, θs, infiltration suction and the infiltration depths, with status `partial`.
 
 ## Checking
 

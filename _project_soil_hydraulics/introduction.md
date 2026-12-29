@@ -9,7 +9,7 @@ excerpt: "Field capacity, wilting point and plant available water from the Beerk
 permalink: /project_soil_hydraulics/
 author_profile: false
 date: 2026-12-17 08:00:00 +0100
-last_modified_at: 2026-12-28 08:00:00 +0100
+last_modified_at: 2026-12-29 16:00:00 +0100
 ---
 
 ## Purpose
@@ -27,9 +27,10 @@ Starting from the Beerkan tests import and the BEST calculation already in the d
 1. plots the results;
 2. applies the European pedotransfer function euptfv2 (Szabó et al. 2021) to the same samples;
 3. estimates FC, WP and PAW with uncertainty (Monte Carlo of the field inputs) and compares them to the PTF;
-4. stores the BEST and euptfv2 results and standard deviations in the database.
+4. stores the BEST and euptfv2 results and standard deviations in the database;
+5. correlates the stored results with texture and bulk density at 0–20 and 20–50 cm, BEST with euptfv2, and infiltration with the soil moisture of the test (exploratory).
 
-Steps 1–3 do not touch the database so you can iterate parameter settings freely to calibrate your euptfv2 calculations. Step 4 inserts the results of step 3 as **calculated** observation logs: it uses the same table as measured values, plus a provenance row (software, version, settings), see [Measured and calculated observations][db_calculated]. A re-run replaces them.
+Steps 1–3 do not touch the database so you can iterate parameter settings freely to calibrate your euptfv2 calculations. Step 4 inserts the results of step 3 as **calculated** observation logs: it uses the same table as measured values, plus a provenance row (software, version, settings), see [Measured and calculated observations][db_calculated]. A re-run replaces them. Step 5 reads the stored results back from the database.
 
 ## Prerequisites
 
@@ -46,11 +47,13 @@ xspatula_ai4sh/ai4sh/project_soil_hydraulics/
     process/plot/plot_soil_hydraulics_<site(s)>.json
     process/insert/insert_swc_results_<site(s)>.json
     process/search/search_dataset_provision_best+euptfv2-xspatula.json
+    process/select/select_swc_*.json
+    process/correlation/correlate_swc_*.json
     data/                     result files (gitignored)
     data/plot/                figures
 ```
 
-The notebook `soil_water_capacity.ipynb` has an init cell, the cell `scheme_file = '../scheme_ai4sh.json'` and four run cells:
+The notebook `soil_water_capacity.ipynb` has an init cell, the cell `scheme_file = '../scheme_ai4sh.json'`, four run cells and section 5 with seven correlation cells:
 
 | Cell | Process | Job file | Page |
 |---|---|---|---|
@@ -58,8 +61,12 @@ The notebook `soil_water_capacity.ipynb` has an init cell, the cell `scheme_file
 | 2 Plot | `plot_soil_hydraulics` (root `plot`) | `plot_soil_hydraulics_se+fi+hr+nl+gr.json` | [Plot soil hydraulics][plot] |
 | 3 Store the results in the database | `insert_tabular_data` (`replace_calculated`) | `insert_swc_results_se+fi+hr+nl+gr.json` | [Soil water capacity, cell 3][swc_store] |
 | 4 Search the inserted soil water capacity | `search_observation_values` (root `search_data`) | `search_dataset_provision_best+euptfv2-xspatula.json` | [Soil water capacity, cell 4][swc_search], [Search observation values][search_values] |
+| 5.1 Select the data | `select_observations`, `select_indicator_only` | `select_swc_best_targets.json`, `select_swc_euptfv2.json`, `select_swc_soil_features.json` | [Correlations][swc_corr] |
+| 5.2–5.5 Correlations A, B, C and scatter plots | `correlate_features` (root `plot`) | `correlate_swc_*.json` | [Correlations][swc_corr] |
+| 5.6 Soil moisture of the test | `select_beerkan_tests` (root `select_data`), `correlate_features` | `select_swc_beerkan_tests.json`, `correlate_swc_infiltration_vs_beerkan.json` | [Correlations][swc_corr] |
+| 5.7 Sensitivity without uncertain values | `select_observations`, `correlate_features` | `select_swc_best_targets_certain.json`, `correlate_swc_infiltration_vs_soil_certain.json`, `correlate_swc_infiltration_vs_beerkan_certain.json` | [Correlations][swc_corr] |
 
-Each run cell starts with the line `%%script false --no-raise-error`. With the line active the cell is skipped; comment it out (`#%%script ...`) to run the cell. As delivered, cells 1, 2 and 4 run and cell 3 (insert) is off, so *Run all* writes nothing to the database. Iterate with cells 1 and 2, then remove the line of cell 3 to insert the latest results from cell 1, then run cell 4 to check.
+Each run cell starts with the line `%%script false --no-raise-error`. With the line active the cell is skipped; comment it out (`#%%script ...`) to run the cell. As delivered, cells 1, 2 and 4 run and cell 3 (insert) is off, so *Run all* writes nothing to the database. Iterate with cells 1 and 2, then remove the line of cell 3 to insert the latest results from cell 1, then run cell 4 to check. Section 5 runs on what cell 3 stored.
 
 ## Brief discussion on results and interpretation (Lönnstorp)
 
@@ -93,3 +100,4 @@ Except for 16-a and 20-a (close to the 1:1 line) and the organic-rich 5-organic 
 [swc_store]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-3-store-the-results-in-the-database
 [swc_search]: {{ site.baseurl }}/project_soil_hydraulics/soil_water_capacity/#cell-4-search-the-stored-results
 [search_values]: {{ site.baseurl }}/project_db_crud/search_observation_values/
+[swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/

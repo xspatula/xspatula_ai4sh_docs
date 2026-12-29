@@ -9,7 +9,7 @@ excerpt: "soil_water_capacity (root calculate_data) re-runs BEST on the raw Beer
 permalink: /project_soil_hydraulics/soil_water_capacity/
 author_profile: false
 date: 2026-12-17 08:00:00 +0100
-last_modified_at: 2026-12-28 08:00:00 +0100
+last_modified_at: 2026-12-29 16:00:00 +0100
 ---
 
 The process `soil_water_capacity` (root `calculate_data`, stratum 1) estimates the water retention curve, field capacity (FC), wilting point (WP) and plant available water (PAW) from the raw Beerkan tests, with uncertainty, and compares them to the European pedotransfer functions euptfv2. The process itself writes nothing to the database, only files. With `import_files` (default true) it also writes import files, which [cell 3](#cell-3-store-the-results-in-the-database) inserts once you are satisfied with the results.
@@ -129,6 +129,8 @@ Each block has its own `output_name` (`swc_{site}_{year}`). All five run; `"exec
         "min_pours": 5,
         "short_min_pours": 3,
         "short_steady_points": 3,
+        "depth_beyond_test": "uncertain",
+        "min_pour_seconds": 5,
         "short_max_nrmse": 0.06,
         "best_provision": "best-steady xspatula",
         "mc_runs": 500,
@@ -183,6 +185,8 @@ With `overwrite` false, an existing `{output_name}.parquet` is not overwritten a
 | `short_min_pours` | integer | 3 | Tests with `short_min_pours` ≤ pours < `min_pours` get the BEST fit if nRMSE ≤ `short_max_nrmse`; flagged uncertain |
 | `short_steady_points` | integer | 3 | Short test: the steady line and its nRMSE on the last k pours, k = max(3, min(`short_steady_points`, pours)). 3 leaves out the first pour of a 4-pour test; 4 = all pours of a short test; see [Short tests][calc_best_short] |
 | `short_max_nrmse` | float | 0.06 | Highest nRMSE for a short test; 0 = short tests get no BEST fit |
+| `min_pour_seconds` | float | 5 | Pours of the steady line that take less than this on average (s): the rate-based values (final infiltration rate, sorptivity, Ks, hg, FC, WP, PAW) are stored uncertain, because a hand-timed pour of ~3 s has a ±0.5–1 s timing error (15–30 % of the rate). The values themselves are kept. 0 = off (since 2026-12-29); flag `fast pours: the last 4 pours take 2.8 s on average (< 5 s), timing error large: uncertain` |
+| `depth_beyond_test` | text | `uncertain` | Infiltration depth at a time (100 s, 1000 s) after the end of the test, extrapolated from the two-term fit: `uncertain` = stored as `?value` (default, since 2026-12-29), `extrapolate` = stored as is (as in the partner results, the behaviour before), `none` = left out |
 | `steady_points` | integer | 4 | Steady state = the last `steady_points` points; 0 = automatic |
 | `steady_min_points` | integer | 3 | Automatic steady state: fewest points of the tail |
 | `steady_r2` | float | 0.98 | Automatic steady state: lowest r² of the linear fit |
@@ -301,15 +305,18 @@ The `standard_deviation` stored for saturated hydraulic conductivity is in **log
 
 **Not stored**: the euptfv2 van Genuchten set (θs, θr, α, n, m). It is only meaningful as a complete set, θr and α have no indicators, and its curve form differs from BEST's (see [Retention models](#retention-models)). It stays in the parquet and curve files. If it is wanted later, it would get its own provision, e.g. `euptfv2 vg xspatula`, with α and θr indicators.
 
-Rows in the import files of the 5-site run (2026-12-27):
+Rows in the import files of the 5-site run (2026-12-29 12:01, `depth_beyond_test: uncertain`, `min_pour_seconds: 5`, tests without texture included):
 
 | Site | BEST tests | BEST values (with sd, uncertain) | euptfv2 tests (values, all with sd) |
 |---|---|---|---|
-| se-loennstorp 2024 | 13 | 175 (84, 21) | 13 (65) |
-| fi-jokioinen 2024 | 6 | 84 (42, 28) | 6 (30) |
-| hr-neretva 2024 | 6 | 71 (28, 0) | 6 (30) |
-| nl-boermarke-zeijen 2025 | 24 | 303 (133, 78) | 24 (120) |
-| gr-zazari 2025 | 4 | 43 (14, 7) | 4 (20) |
+| se-loennstorp 2024 | 13 | 175 (84, 32) | 13 (65) |
+| fi-jokioinen 2024 | 6 | 84 (42, 31) | 6 (30) |
+| hr-neretva 2024 | 8 | 81 (28, 6) | 6 (30) |
+| nl-boermarke-zeijen 2025 | 24 | 303 (133, 94) | 24 (120) |
+| gr-zazari 2025 | 28 | 163 (14, 31) | 4 (20) |
+
+- **Since 2026-12-29 a test without texture** gets the texture-independent values: porosity, θs, infiltration suction and the infiltration depths. This is `best_infiltration.Run_no_texture`, with the flag `no texture: texture-independent values only (no BEST fit)`. Such a test is in the BEST import file, so gr-zazari has 28 rows instead of 4 and hr-neretva 8 instead of 6. In the parquet and the Monte Carlo it stays `failed`, because without texture there is no curve.
+- **The uncertain count rose** because the depths beyond the end of the test are now uncertain (`depth_beyond_test`), and at hr-neretva also the final infiltration rate of 5-r (fast pours, `min_pour_seconds`).
 
 For Lönnstorp: 12 fitted tests × 7 indicators = 84 values with sd; the partial test 9-sand has none.
 
@@ -337,7 +344,7 @@ Causes:
 | Flag | Cause | Example | What to do |
 |---|---|---|---|
 | `theta_s <= theta_0` | Final soil moisture equals the initial one (Δθ = 0). BEST divides by θs − θ0, and with `theta_s: final` θs is the final moisture | fi-jokioinen 2024 with `theta_s: final`: 5 of 6 tests have final = initial moisture in the source workbook (probably copied) | Get the real final moisture; or `theta_s: porosity` for that site (θs = 1 − BD/2.65, a different method). Both jobs now use `porosity` for fi-jokioinen, and all 6 tests get BEST |
-| `no texture from the texture provision` | BEST needs the particle size distribution of the same sample | gr-zazari 2025: 24 of 31 tests. Agrolab analysed mostly 20–50 cm; only 4 Beerkan samples (0–20 cm) have texture | Topsoil texture for those samples, or another `texture_provision` |
+| `no texture from the texture provision` | BEST needs the particle size distribution of the same sample | gr-zazari 2025: 24 of 31 tests. Agrolab analysed mostly 20–50 cm; only 4 Beerkan samples (0–20 cm) have texture. Since 2026-12-29 these tests still get the texture-independent values (porosity, θs, infiltration suction, infiltration depths) in the import file | Topsoil texture for those samples, or another `texture_provision` |
 | `BEST failed: PSD fractions sum to 0.0` | The texture record exists but all its fractions are 0, probably not analysed. The import stores the zeros as real values | nl-boermarke-zeijen 2025: 4 tests (`10`, `16`, `28`, `29@0-20`). In `AI4SH_observation_agrolab.xlsx` 12 rows have an all-zero texture (nl 7, gb-wls-plynlimon 4, ch-lens 1) | Empty cells or a missing-value code in the source, then re-import |
 | `fewer than 2 pours` | The first pour did not infiltrate within the time limit (3600 s) | gr-zazari `25`, `38`, `59@0-20` | Nothing to fit (very low infiltration). A test with exactly 2 pours gets `too few pours for BEST (2 < 5; fewer than 3 pours for the steady line)` instead: gr-zazari `52`, nl `13@0-20`. The files of the 2026-12-28 run still have the older text `… nRMSE nan on the last 3 …` |
 | `too few pours for BEST (n < 5; nRMSE …)` | A short test whose steady fit is too poor | se-loennstorp `9-sand@0-20` (3 pours, nRMSE 0.143); hr-neretva `8-r@0-20` (4 pours, 0.085 on the last 3); nl `18`, `30@0-20` (0.063, 0.294) | [Short tests][calc_best_short] (`short_steady_points`), with caution |
@@ -435,6 +442,8 @@ if structured_process_D is not None:
 The `standard_deviation` of saturated hydraulic conductivity is the sd of log10(Ks), not in m/day.
 {: .notice--warning}
 
+Section 5 of the notebook correlates the stored results with texture and bulk density and with euptfv2, see [Correlations][swc_corr].
+
 ## References
 
 - Szabó B, Weynants M, Weber TKD (2021). Updated European hydraulic pedotransfer functions with communicated uncertainties in the predicted variables (euptfv2). *Geoscientific Model Development* 14: 151–175. [doi:10.5194/gmd-14-151-2021](https://doi.org/10.5194/gmd-14-151-2021); R package euptf2: [github.com/tkdweber/euptf2](https://github.com/tkdweber/euptf2)
@@ -453,3 +462,4 @@ The `standard_deviation` of saturated hydraulic conductivity is the sd of log10(
 [db_calculated]: {{ site.baseurl }}/setup_db/observation/#measured-and-calculated-observations
 [search_values]: {{ site.baseurl }}/project_db_crud/search_observation_values/
 [search_values_result]: {{ site.baseurl }}/project_db_crud/search_observation_values/#result-the-calculated-soil-water-capacity
+[swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/

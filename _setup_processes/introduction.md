@@ -89,6 +89,7 @@ The `select_data` root holds the processes that read from the database and save 
 | `select/select_observations_v10_sql.json` | `select_observations` | Numeric indicators unaggregated, one row per observation, with group columns, provision serial nr and `below_dl`/`uncertain` flags (not for ML), see [Select observations][select_observations] |
 | `select/select_edna_asv_v10_sql.json` | `select_edna_asv` | eDNA ASV abundances of one method pipeline (e.g. ai4sh-16s, ai4sh-its), long format, one row per observation and ASV (role `edna_asv`), see [Enzymes vs eDNA: select data][edna_select] |
 | `select/identify_covariates_v10_sql.json` | `identify_covariates` | Covariates (measurements, classes, spectra, eDNA) available for the samples of a target with their overlap; for a chosen set the joint sample set, with greedy dropping to reach `min_samples`, see [Identify covariates][identify_cov] |
+| `select/select_beerkan_tests_v10_sql.json` | `select_beerkan_tests` | The raw Beerkan test inputs (initial, final and change of soil moisture, bulk density, n pours, test seconds, ring diameter, water volume), one row per test, see [Soil water capacity correlations][swc_corr] |
 | `select/select_correlated_v10_sql.json` | `select_correlated` | Select features from `correlate_features` outputs and print them as a `covariate_array` for `identify_covariates` (no database), see [Select eDNA features][select_corr] |
 | `select/compile_model_data_v10_sql.json` | `compile_model_data` | The modelling Parquet of one target: rows and `is_test` from an `identify_covariates` sample set, features from `select_correlated` selections ranked by \|r\| and capped to `max_features` (no database), see [Modelling the enzymes][enzyme_model] |
 | `plot/plot_group_scatter_v10_sql.json` | `plot_group_scatter` | Plot a `select_observations` file coloured by serial nr, observation log, sampling log, campaign or dataset (root `plot`), see [Group scatter plot][plot_group_scatter] |
@@ -192,3 +193,4 @@ Key fields:
 [identify_cov]: {{ site.baseurl }}/project_digit_soil/identify_covariates/
 [select_corr]: {{ site.baseurl }}/project_digit_soil/enzyme_select_correlated/
 [enzyme_model]: {{ site.baseurl }}/project_digit_soil/enzyme_model/
+[swc_corr]: {{ site.baseurl }}/project_soil_hydraulics/swc_correlations/
