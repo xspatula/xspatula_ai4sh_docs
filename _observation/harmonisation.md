@@ -8,7 +8,7 @@ excerpt: "When the same indicator is measured by different laboratories or metho
 permalink: /observation/harmonisation/
 author_profile: false
 date: 2026-12-29 19:00:00 +0100
-last_modified_at: 2026-12-29 19:50:00 +0100
+last_modified_at: 2026-12-30 15:45:00 +0100
 ---
 
 ## Why
@@ -20,7 +20,7 @@ The same indicator is often measured by more than one provision (laboratory, ins
   - pH in water at 1:5 (ISO 10390) against 1:2 (i-bec `ph-h2o-mod-2to1`);
   - EC by ISO 11265 against saturated paste;
   - texture by ISO 11277/13320 (five classes) against the Bouyoucos hydrometer (clay, silt, sand).
-- se-loennstorp was also analysed by two laboratories.
+- **se-loennstorp 2024** was analysed by Agrolab and SLU, the Swedish University of Agricultural Sciences (`ai4sh-slu`), on the same 42 samples. Their methods differ for pH, total N, organic C and extractable P and K.
 
 Harmonisation does two things:
 - it translates every value to a **target** method and unit;
@@ -28,7 +28,7 @@ Harmonisation does two things:
 
 **Code:** `src/ai4sh/harmonise.py` (`Harmoniser`, `Values_by_priority`). It is used by `src/ai4sh/select.py` (`_Translate_units`, `_Provision_priority`), `src/ai4sh/calculate_soil_hydraulics.py` (`_Texture_by_priority`, `_Support_predictors`; soil_water_capacity) and `calculate_best_infiltration` (the same texture priority).
 
-All method translations are 1:1 for now (factor 1, addon 0, exponent 1). They are **placeholders** until the duplicate analyses (the same samples analysed by both laboratories) have been compared. Until then a harmonised value equals the recorded one; only the report says which method it came from.
+The **SLU → Agrolab** translations are fitted on the 42 Lönnstorp sample pairs, see [Fitted translations](#fitted-translations-slu--agrolab). The **i-bec → Agrolab** translations are still 1:1 (factor 1, addon 0, exponent 1). They are **placeholders** until the 20 gr-zazari samples analysed by both laboratories have been compared. Until then an i-bec value equals the recorded one; only the report says which method it came from.
 {: .notice--warning}
 
 ## Targets: the parameter `harmonise`
@@ -49,6 +49,7 @@ An indicator that is not in the targets keeps its native method and unit. Excerp
   "harmonise": {
     "clay": {"analysis_method": "clay iso 13320:2009", "unit": "weight percent"},
     "ec": {"analysis_method": "ec iso 11265:1994", "unit": "us*cm^-1"},
+    "p-ext": {"analysis_method": "p-ext iso 11263:1994", "unit": "mg*kg^-1"},
     "ph-h2o": {"analysis_method": "iso ph 10390:2005", "unit": "ph"},
     "sand": {"analysis_method": "iso sand 11277:1998", "unit": "weight percent"},
     ...
@@ -73,17 +74,44 @@ A missing translation stops the process with a prompt: `y` continues without tha
 
 Both are in `ai4sh/import_data/utility/observation/excel/` and are loaded with the observation utilities (cell 1.2 of [insert_ai4sh_data.ipynb][all_data]).
 
-`analysis_method_translate.xlsx`: i-bec → Agrolab, all 1:1.
+`analysis_method_translate.xlsx` (all species soil, exponent 1):
 
-| species | source method | target method | factor | addon | exponent |
+| from | source method | target method | factor | addon |
+|---|---|---|---|---|
+| i-bec | `ph-h2o-mod-2to1` | `iso ph 10390:2005` | 1 | 0 |
+| i-bec | `ec Saturated paste O.B. 1.2.311` | `ec iso 11265:1994` | 1 | 0 |
+| i-bec | `bouyoucos hydrometer` | `clay iso 13320:2009` | 1 | 0 |
+| i-bec | `bouyoucos hydrometer` | `iso sand 11277:1998` | 1 | 0 |
+| i-bec | `bouyoucos hydrometer` | `iso silt 11277:1998` | 1 | 0 |
+| SLU | `ph-h2o slu` | `iso ph 10390:2005` | 0.9932 | −0.0722 |
+| SLU | `n-tot iso 13878:1998` | `n-tot iso 11261:1995` | 0.9263 | 0 |
+| SLU | `c-org fao sop 13:2021` | `c-org iso 10694:1995` | 0.9454 | 0 |
+| SLU | `p-ext al ss 028310:1993 mod` | `p-ext iso 11263:1994` | 0.2599 | 0 |
+| SLU | `k-ext al ss 028310:1993 mod` | `k+ iso 11260:2018` | 0.0255754 (1/39.1) | 0 |
+
+`unit_translate.xlsx`:
+- the length units mm, cm, dm and km → m, e.g. mm → m factor 0.001, addon 0, exponent 1;
+- `mg*hg^-1` (mg/100 g) → `mg*kg^-1`, factor 10. It is used for extractable P, whose target unit is mg/kg.
+
+A unit translation whose `process` column is `none` (any case; also `null` or empty) is a plain formula.
+
+### Fitted translations (SLU → Agrolab)
+
+The fits use the 42 se-loennstorp 2024 samples that both laboratories analysed. Below-DL and uncertain (`?`) values are excluded. Each fit is made in the target unit, because the unit is translated first.
+
+| source → target | n | r | RMSE at 1:1 | translation | RMSE |
 |---|---|---|---|---|---|
-| soil | `ph-h2o-mod-2to1` | `iso ph 10390:2005` | 1 | 0 | 1 |
-| soil | `ec Saturated paste O.B. 1.2.311` | `ec iso 11265:1994` | 1 | 0 | 1 |
-| soil | `bouyoucos hydrometer` | `clay iso 13320:2009` | 1 | 0 | 1 |
-| soil | `bouyoucos hydrometer` | `iso sand 11277:1998` | 1 | 0 | 1 |
-| soil | `bouyoucos hydrometer` | `iso silt 11277:1998` | 1 | 0 | 1 |
+| pH SLU → ISO 10390 | 41 | 0.905 | 0.363 | 0.9932·v − 0.0722 | 0.343 |
+| total N ISO 13878 → ISO 11261 | 42 | 0.997 | 0.021 % | 0.9263·v | 0.012 % |
+| organic C FAO SOP 13 → ISO 10694 | 42 | 0.998 | 0.186 % | 0.9454·v | 0.114 % |
+| P-AL → Olsen P (ISO 11263) | 42 | 0.904 | 61.5 mg/kg | 0.2599·v | 5.41 mg/kg |
 
-`unit_translate.xlsx` has the length units mm, cm, dm and km → m, e.g. mm → m factor 0.001, addon 0, exponent 1.
+- **Contents go through the origin.** Their RMSE is within 5 % of a free linear fit, and a translated content cannot go negative.
+- **pH is linear**, because the two methods differ by an offset.
+- Power fits gave exponents of 1.02–1.05 and were no better.
+- **P-AL is about four times Olsen P.** The AL solution extracts more of the soil P. The correlation is high (0.90), so one factor is enough.
+- **The AL-K row is theoretical.** 1 cmol/kg K = 39.1 mg/100 g, so the factor converts the unit and the method in one step. There is no unit translation before it. The row is in the database but **not used yet**: targets are per indicator, and `k-ext` has no target (SLU's AL-K is kept as `k-ext`, native). On the Lönnstorp pairs the median ratio AL-K / exchangeable K+ is about 37, so AL-K is about 5 % below exchangeable K+.
+- **No translation** for `p-hcl`, `k-hcl` (SLU only) and `c-tot` (no Agrolab equivalent).
 
 **Texture boundary.**
 - The Bouyoucos sand starts at about 0.05 mm (USDA); the ISO indicators start at 0.06 mm.
@@ -183,11 +211,64 @@ The Agrolab values are already on the target method, so they are not translated.
 - The order of the alternatives in `derived_features` of [correlate_features][corr_params] (`sand = fine sand … + coarse sand … | sand (0.06-2.0 mm)`) no longer matters for these samples. It still decides when one laboratory reports both forms.
 - The correlation results did not change: with the fractions first, these samples already used Agrolab sand.
 
+## Extractable P and K
+
+- `p-ext` and `k-ext` are the **plant-available** pools. The extractant is part of the analysis method:
+  - Olsen (sodium bicarbonate) for Agrolab, Veltia and LUCAS P;
+  - ammonium lactate / acetic acid (AL) for SLU;
+  - ammonium acetate for LUCAS K.
+- The hot 2 M HCl extraction is a **reserve** pool. It has its own quantities and indicators: `p-hcl` and `k-hcl`.
+- **Why not one indicator for all three?**
+  - `provision_indicator` is unique per (provision, indicator), so SLU cannot report `p-ext` twice.
+  - AL-P and HCl-P also measure different pools: their r with Agrolab's Olsen P is 0.90 and 0.79.
+
+SLU names the HCl method "Potential ISO 14869-1:2001". That ISO is a total dissolution with HF, not an HCl extraction. The Swedish HCl method is SS 028311, which is the name used (`p-hcl ss 028311`, `k-hcl ss 028311`). This is still **to be confirmed with SLU**, and the method abstract says so.
+{: .notice--info}
+
+The Agrolab `p-ext` was first stored with the unit mg/g by mistake. It is mg/100 g (`mg*hg^-1`, alias `mg/100g`), and the stored values were always right.
+
 ## Keeping both values
 
-`select_observations` writes one row per observation. So where a sample has values from both laboratories, both rows stay, each with its own observation log. That is the material for fitting real translations later.
+`select_observations` writes one row per observation. So where a sample has values from both laboratories, both rows stay, each with its own observation log. That is the material for fitting translations, as done for SLU below.
 
 Example job: `ai4sh/project_db_crud_examples/process/select/select_zazari_wetlab_harmonised.json` selects 11 wet laboratory indicators of gr-zazari 2025 (0–50 cm) with `harmonise: default`. Its report gives, e.g., clay from Agrolab (20 values) and i-bec (66, translated 1:1). Since 2026-12-29 (`56f008c1d`) each source of `select_observations` also has `provision`. So two laboratories with the same method (organic C, total N) are two sources, e.g. `{"analysis_method": "c-org iso 10694:1995", "provision": "ai4sh agrolab", "n": …}` and the same with `"provision": "ai4sh ibec"`. The output quoted above is from before that change, when organic C was one source of 87 values.
+
+### A Lönnstorp example: Agrolab + SLU
+
+`ai4sh/project_db_crud_examples/db_search_examples.ipynb`, cell "Select harmonised indicator (example Lönnstorp, Agrolab + SLU)", runs `process/select/select_loennstorp_wetlab_harmonised.json`. It selects nine indicators of se-loennstorp 2024 at 0–50 cm with `harmonise: default`. Output: `data/observation/ai4sh_se_loennstorp_2024/loennstorp_wetlab_harmonised.json` and `.parquet`, with 84 observations (42 per laboratory) for 42 samples (run 2026-12-30 15:40).
+
+| Indicator | Target (unit) | Agrolab | SLU |
+|---|---|---|---|
+| `p-ext` | `p-ext iso 11263:1994` (mg/kg) | 42, unit ×10 | 42, unit ×10, then ×0.2599 |
+| `ph-h2o` | `iso ph 10390:2005` | 41, native | 42, 0.9932·v − 0.0722 |
+| `n-tot` | `n-tot iso 11261:1995` (%) | 42, native | 42, ×0.9263 |
+| `c-org` | `c-org iso 10694:1995` (%) | 42, native | 42, ×0.9454 |
+| `k+` | `k+ iso 11260:2018` (cmol/kg) | 42, native | — |
+| `k-ext`, `p-hcl`, `k-hcl` (mg/100 g), `c-tot` (%) | native | — | 42, native |
+
+One p-ext source in the report:
+
+```json
+{
+  "analysis_method": "p-ext al ss 028310:1993 mod",
+  "unit": "mg*hg^-1",
+  "n": 42,
+  "unit_translation": {"factor": 10.0, "addon": 0.0, "exponent": 1.0},
+  "method_translation": {"factor": 0.2599, "addon": 0.0, "exponent": 1.0},
+  "provision": "ai4sh slu"
+}
+```
+
+After harmonisation the two laboratories agree on the same samples. These are the means of the paired samples in the parquet:
+
+| Indicator | Agrolab | SLU (translated) | n |
+|---|---|---|---|
+| p-ext (mg/kg) | 18.26 | 18.59 | 42 |
+| ph-h2o | 6.75 | 6.75 | 41 |
+| n-tot (%) | 0.161 | 0.163 | 42 |
+| c-org (%) | 1.76 | 1.78 | 42 |
+
+The means agree closely because the factors were fitted on these same pairs. The RMSE in [Fitted translations](#fitted-translations-slu--agrolab) is the better measure of how well a single sample is translated.
 
 ## Two smaller rules
 

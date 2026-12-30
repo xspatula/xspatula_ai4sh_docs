@@ -7,7 +7,7 @@ excerpt: "The observation_utility schema holds all reference catalogues needed f
 permalink: /setup_db/observation_utility/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-29 19:45:00 +0100
+last_modified_at: 2026-12-30 15:45:00 +0100
 ---
 
 The `observation_utility` schema holds all reference catalogues needed for FAIR-compliant soil observations. Think of it as the controlled vocabulary layer of the database: every instrument, method, unit, spatial reference etc. used in an observation must first exist here. The `observation` schema tables cannot be populated until the relevant `observation_utility` records exist.
@@ -64,7 +64,7 @@ These tables reference other `observation_utility` tables and must be created af
 | `detection_limit_v10_sql.json` | `detection_limit_solve`, `detection_limit` | `provision`, `provision_serial_nr`, `indicator`, `unit` — `detection_limit_solve` is a catalogue of replacement functions (`name`, `alias`, `function`, e.g. `dl/2`); `detection_limit` holds the limit per provision, serial nr (default 0 = all instruments), indicator and unit with the function to apply, UNIQUE (provision, serial nr, indicator, unit). Used to replace `<DL` recordings, see [Below the detection limit]({{ site.baseurl }}/observation/insert_digitsoil/#below-the-detection-limit-dl) |
 | `quantity_default_unit_v10_sql.json` | `quantity_default_unit` | `quantity`, `species`, `unit` |
 | `nominal_classification_v10_sql.json` | `nominal_classification` | `indicator`, `analysis_method` — nominal classes derived from numeric observations (e.g. soil texture classes); `name` is unique per indicator and analysis method. Referenced by `observation.observation_classification` |
-| `unit_translate_v10_sql.json` | `unit_translate` | `unit` — mathematical conversion between units, value · `factor` + `addon`, to the power `exponent` (e.g. mm → m: 0.001, 0, 1; the xlsx factors were inverted before 2026-12-29), plus a `process` column (default `'None'`) naming a special conversion process where a plain formula is not enough |
+| `unit_translate_v10_sql.json` | `unit_translate` | `unit` — mathematical conversion between units, value · `factor` + `addon`, to the power `exponent` (e.g. mm → m: 0.001, 0, 1; the xlsx factors were inverted before 2026-12-29), plus a `process` column naming a special conversion process where a plain formula is not enough; `none`, `null` or empty (any case) means a plain formula. Includes `mg*hg^-1` → `mg*kg^-1` (factor 10) |
 
 ## eDNA method catalogues and method pipelines
 
@@ -105,6 +105,10 @@ A `method_pipeline` hangs off an `analysis_method`, so it plugs into the existin
 After `manage_indicator` (directly, or through `insert_tabular_data`) has inserted an indicator, the machine learning settings follow automatically: every transformation and standardisation parameter set gets a row for it, and the plot symbol set `targetfeaturesymbols` gets a grey placeholder symbol (`"needs_review": true`) until you give it a colour, label and unit. See [ML settings — New indicators]({{ site.baseurl }}/machine_learning/ml_settings/#new-indicators) and [ML setting and model schemas]({{ site.baseurl }}/setup_db/ml_setting/).
 
 [![Indicator schema]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})
+
+**Extractable P and K: one indicator per pool.** `p-ext` and `k-ext` are the plant-available pools; the extractant (Olsen, ammonium lactate (AL), ammonium acetate) is part of the analysis method, not of the indicator. The hot 2 M HCl extraction is a reserve pool with its own quantities and indicators, `p-hcl` and `k-hcl`. `provision_indicator` is unique per (provision, indicator), so a laboratory that reports two extractions of P needs two indicators. See [Extractable P and K]({{ site.baseurl }}/observation/harmonisation/#extractable-p-and-k).
+
+**Unit `mg*hg^-1`** (alias `mg/100g`, milligram per hectogram) is the unit of Agrolab's and SLU's extractable P and K. Agrolab `p-ext` was stored as mg/g by mistake before 2026-12-30.
 
 **Profiling** describes z-dimension sampling profiles (soil cores, sediment cores, ice cores) by specifying depth increments in a given unit. Samples with a profile dimension reference a profiling record.
 {% endcapture %}

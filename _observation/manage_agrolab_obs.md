@@ -8,7 +8,7 @@ excerpt: "Inserting Agrolab wet laboratory observation records into the AI4SH da
 permalink: /observation/manage_agrolab_obs/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-10-19 08:00:00 +0200
+last_modified_at: 2026-12-30 15:45:00 +0100
 ---
 
 Observation records store the actual soil property measurements. Each record links a sample to an observation log and carries the measured values as `@`-prefixed fields that map to provision indicators. One row in the source Excel file produces one observation record per sample.
@@ -96,7 +96,7 @@ Values may be numbers (`2.18`) or numeric strings (`"5.9"`), both stored as numb
 | `k+` | Exchangeable potassium (cmol/kg) |
 | `na+` | Exchangeable sodium (cmol/kg) |
 | `cec` | Cation exchange capacity (cmol/kg) |
-| `p-ext` | Extractable phosphorus (mg/kg) |
+| `p-ext` | Extractable phosphorus, Olsen (mg/100 g, `mg*hg^-1`) |
 | `clay` | Clay fraction (%) |
 | `fine silt` | Fine silt fraction (%) |
 | `coarse silt` | Coarse silt fraction (%) |
