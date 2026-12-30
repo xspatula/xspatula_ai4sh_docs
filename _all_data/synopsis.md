@@ -8,7 +8,7 @@ excerpt: "The complete AI4SH loading pipeline in a single Jupyter notebook, inse
 permalink: /all_data/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-16 08:00:00 +0100
+last_modified_at: 2026-12-30 17:15:00 +0100
 ---
 
 All AI4SH data is loaded from one notebook:
@@ -42,9 +42,9 @@ Two setup cells must run first, every session:
 | 3.1 | Load AI4SH geolocations | `sample/insert_process/insert_geotag_sample.json` | [Insert sample data]({{ site.baseurl }}/sample/insert_sample_data/) |
 | **3.2** | **Laboratory, enzymatic, soil cylinder, infiltration, microbiometer and aggregate stability** | | [Load observation data]({{ site.baseurl }}/observation/) |
 | 3.2.1 | Load Agrolab (wetlab) observation data | `wetlab/agrolab/insert_process/insert_agrolab_observation_log+observation.json` | [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) |
-| 3.2.2 | Load Veltia (wetlab) observation data | not yet completed | — |
-| 3.2.3 | Load iBEC (wetlab) observation data | not yet completed | — |
-| 3.2.4 | Load SLU (wetlab) observation data | not yet completed | — |
+| 3.2.2 | Load Veltia (wetlab) observation data | `wetlab/veltia/insert_process/insert_veltia_observation_log+observation.json` | [Load observation data]({{ site.baseurl }}/observation/) |
+| 3.2.3 | Load iBEC (wetlab) observation data | `wetlab/i-bec/insert_process/insert_ibec_observation_log+observation.json` | [Load observation data]({{ site.baseurl }}/observation/) |
+| 3.2.4 | Load SLU (wetlab) observation data | `wetlab/slu/insert_process/insert_slu_observation_log+observation.json` | [Load observation data]({{ site.baseurl }}/observation/) |
 | 3.2.5 | Load Neiker (wetlab) observation data | not yet completed | — |
 | 3.2.6 | Load Digit Soil enzymatic observation data | `digit_soil/insert_process/insert_digitsoil_observation_log+observation.json` | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Load soil cylinder observation data | `soil_cylinder/insert_process/insert_soil_cylinder_observation_log+observation.json` | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |

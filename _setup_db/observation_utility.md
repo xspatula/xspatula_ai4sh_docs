@@ -7,7 +7,7 @@ excerpt: "The observation_utility schema holds all reference catalogues needed f
 permalink: /setup_db/observation_utility/
 author_profile: false
 date: 2026-03-31 08:00:00 +0200
-last_modified_at: 2026-12-30 15:45:00 +0100
+last_modified_at: 2026-12-30 19:55:00 +0100
 ---
 
 The `observation_utility` schema holds all reference catalogues needed for FAIR-compliant soil observations. Think of it as the controlled vocabulary layer of the database: every instrument, method, unit, spatial reference etc. used in an observation must first exist here. The `observation` schema tables cannot be populated until the relevant `observation_utility` records exist.
@@ -53,7 +53,7 @@ These tables reference other `observation_utility` tables and must be created af
 
 | File | Tables created | Dependencies |
 |---|---|---|
-| `analysis_method_translate_v10_sql.json` | `analysis_method_translate` | `species`, `analysis_method` — translation from one analysis method to another for a substance species (`factor`, `addon`, `exponent`), used by [harmonisation][harmonise] since 2026-12-29 |
+| `analysis_method_translate_v10_sql.json` | `analysis_method_translate` | `species`, `analysis_method` — translation from one analysis method to another for a substance species (`factor`, `addon`, `exponent`, `translate_function`), used by [harmonisation][harmonise] since 2026-12-29. `translate_function` (default `none` = the formula) names a function in `src/ai4sh/translate_functions.py`, e.g. `ece_to_ec15_texture` |
 | `indicator_v10_sql.json` | `indicator`, `indicator_parity` | `quantity` |
 | `indicator_default_unit_v10_sql.json` | `indicator_default_unit` | `species`, `indicator`, `unit` |
 | `juxtaposition_v10_sql.json` | `juxtaposition`, `composition`, `proximity` | `setting_system` |
@@ -107,6 +107,8 @@ After `manage_indicator` (directly, or through `insert_tabular_data`) has insert
 [![Indicator schema]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})]({{ "/assets/media/observation_utility/indicator.png" | relative_url }})
 
 **Extractable P and K: one indicator per pool.** `p-ext` and `k-ext` are the plant-available pools; the extractant (Olsen, ammonium lactate (AL), ammonium acetate) is part of the analysis method, not of the indicator. The hot 2 M HCl extraction is a reserve pool with its own quantities and indicators, `p-hcl` and `k-hcl`. `provision_indicator` is unique per (provision, indicator), so a laboratory that reports two extractions of P needs two indicators. See [Extractable P and K]({{ site.baseurl }}/observation/harmonisation/#extractable-p-and-k).
+
+**Store what the laboratory reports.** Veltia reports soil organic matter, so it is stored in the indicator `soil organic matter` (alias `som`, quantity `soil organic matter content`). The organic carbon derived from it (som / 1.724, van Bemmelen) is stored as `c-org` with its own method, `c-org from som van bemmelen 1.724`. A derived value always gets a method that says how it was derived, like `derived` for the texture classes. See [Organic matter]({{ site.baseurl }}/observation/harmonisation/#organic-matter-store-what-the-lab-reports). The same goes for EC: a saturated paste extract is stored as `ec-e` (`electrical conductivity saturated paste`), not as `ec` (EC 1:5). It reaches `ec` only through a texture-dependent translation, see [EC]({{ site.baseurl }}/observation/harmonisation/#ec-saturated-paste-is-not-ec-15).
 
 **Unit `mg*hg^-1`** (alias `mg/100g`, milligram per hectogram) is the unit of Agrolab's and SLU's extractable P and K. Agrolab `p-ext` was stored as mg/g by mistake before 2026-12-30.
 

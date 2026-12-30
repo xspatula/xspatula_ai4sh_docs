@@ -8,7 +8,7 @@ excerpt: "Block 3.2 of the loading notebook: all AI4SH observations except spect
 permalink: /observation/
 author_profile: false
 date: 2026-06-10 08:00:00 +0200
-last_modified_at: 2026-12-30 15:45:00 +0100
+last_modified_at: 2026-12-30 20:40:00 +0100
 ---
 
 This collection covers block **3.2** of the single loading notebook (see [Load all data][all_data]): all AI4SH observations except spectra and eDNA. Spectra need spectrometer records and signal arrays, and eDNA needs taxa and method pipelines, so they have their own collections ([Load spectral data][spectra], [Load eDNA data][edna]). Everything in block 3.2 is a set of indicator values per sample, and every source is loaded the same way.
@@ -36,9 +36,10 @@ Soil texture classes are derived during any observation load whose provision has
 | Cell | Source | Provision | Indicators | Page |
 |---|---|---|---|---|
 | 3.2.1 | Agrolab wet laboratory | `ai4sh-agrolab` | 15 (pH, EC, organic C, total N, cations, CEC, P, texture fractions) | [Insert Agrolab data]({{ site.baseurl }}/observation/insert_agrolab/) |
-| 3.2.3 | i-bec (Interbalkan Environment Center) wet laboratory, gr-zazari 2025 | `ai4sh-ibec` | pH, EC, organic C, total N, CaCO3, texture (clay, silt, sand; Bouyoucos) | jobs in `import_data/wetlab/i-bec/`; combining with Agrolab: [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/) |
+| 3.2.3 | i-bec (Interbalkan Environment Center) wet laboratory, gr-zazari 2025 | `ai4sh-ibec` | pH, EC (stored as `ec-e`, but probably 1:2, see [harmonisation]({{ site.baseurl }}/observation/harmonisation/#ec-saturated-paste-is-not-ec-15)), organic C, total N, CaCO3, texture (clay, silt, sand; Bouyoucos) | jobs in `import_data/wetlab/i-bec/`; combining with Agrolab: [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/) |
 | 3.2.4 | SLU (Swedish University of Agricultural Sciences) wet laboratory, se-loennstorp 2024 (the same 42 samples as Agrolab) | `ai4sh-slu` | pH, total N, total C, organic C, P-AL, K-AL, P-HCl, K-HCl | jobs in `import_data/wetlab/slu/`; observation log `ai4sh-se-loennstorp 2024@ai4sh slu#ds2`; combining with Agrolab: [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/#fitted-translations-slu--agrolab) |
-| 3.2.2, 3.2.5 | Veltia, Neiker wet laboratories | — | — | pending, see below |
+| 3.2.2 | Veltia Labs (Thessaloniki) wet laboratory, gr-ktima-gerovassiliou 2023 (28 samples) | `ai4sh-veltia` | total N, CEC, texture (sand, silt, clay; Bouyoucos), pH, soil organic matter, organic C (derived), EC (saturated paste, `ec-e`), CaCO3 total and active, N-NO3, Olsen P | jobs in `import_data/wetlab/veltia/`; an existing database needs the [update steps]({{ site.baseurl }}/observation/harmonisation/#updating-an-existing-database-2026-12-30); combining with Agrolab: [Harmonisation of provisions]({{ site.baseurl }}/observation/harmonisation/#organic-matter-store-what-the-lab-reports) |
+| 3.2.5 | Neiker wet laboratory | — | — | pending, see below |
 | 3.2.6 | Digit Soil enzymatic activity | `digit soil sear bob` | 5 enzyme activity rates | [Insert Digit Soil data]({{ site.baseurl }}/observation/insert_digitsoil/) |
 | 3.2.7 | Soil cylinder | `soil cylinder` | water content, bulk density, porosity | [Insert soil cylinder data]({{ site.baseurl }}/observation/insert_soil_cylinder/) |
 | 3.2.8 | Beerkan raw infiltration | `beerkan infiltration` | raw test (table `infiltration_beerkan`): pour times, ring, soil moisture, bulk density | [Insert Beerkan raw infiltration data]({{ site.baseurl }}/observation/insert_beerkan_infiltration/) |
@@ -50,7 +51,7 @@ Soil texture classes are derived during any observation load whose provision has
 
 <div class="notice">{{ notice-2 | markdownify }}</div>
 
-**Pending — 3.2.2 and 3.2.5:** the Veltia and Neiker wet laboratory data are not yet ready for loading (the metadata is missing). They will follow the Agrolab pattern and get one page each when they are added to the notebook.
+**Pending — 3.2.5:** the Neiker wet laboratory data are not yet ready for loading (the metadata is missing). They will follow the Agrolab pattern and get one page each when they are added to the notebook.
 {: .notice--warning}
 
 ## Single step or two steps
